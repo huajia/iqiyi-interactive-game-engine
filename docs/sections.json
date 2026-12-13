@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "catalogSha256": "367084b2aff3b984309f6e0c4fb3d0d45efa352d5e31247e9adfbacec36a1c2f",
+  "catalogSha256": "6fddea00f6df5cae4cd7e8bb39779478b17ecb32e3960007a32c6fb559d1f6f5",
   "documents": [
     {
       "path": "docs/story-flow.md",
@@ -80,7 +80,7 @@
           "title": "一张可以直接用的绑骨 SVG",
           "level": 1,
           "start": 1,
-          "end": 65
+          "end": 77
         },
         {
           "title": "从一张图开始",
@@ -95,20 +95,26 @@
           "end": 47
         },
         {
-          "title": "从角色参数控制动作",
+          "title": "等待时稳稳拿住，选定才递出",
           "level": 2,
           "start": 48,
-          "end": 61
+          "end": 59
+        },
+        {
+          "title": "从角色参数控制动作",
+          "level": 2,
+          "start": 60,
+          "end": 73
         },
         {
           "title": "交付前看四处",
           "level": 2,
-          "start": 62,
-          "end": 65
+          "start": 74,
+          "end": 77
         }
       ],
-      "sha256": "bb75dd79f6804c3de6f889511d4d84d025d0dc3f3fcf3c0221e3b6bb5538a2ca",
-      "lines": 65,
+      "sha256": "645adc430d48008402338b48e061d55178ff45abd07eebe11c9acabe8db5c0b9",
+      "lines": 77,
       "locations": [
         {
           "title": "从一张图开始",
@@ -125,8 +131,8 @@
         {
           "title": "交付前看四处",
           "level": 2,
-          "start": 62,
-          "end": 65
+          "start": 74,
+          "end": 77
         }
       ]
     },
@@ -986,59 +992,59 @@
           "title": "开发经验参考",
           "level": 1,
           "start": 1,
-          "end": 79
+          "end": 83
         },
         {
           "title": "影游里的动作、衔接与验收",
           "level": 2,
           "start": 7,
-          "end": 16
+          "end": 20
         },
         {
           "title": "玩家先玩明白，再逐渐发现",
           "level": 2,
-          "start": 17,
-          "end": 23
+          "start": 21,
+          "end": 27
         },
         {
           "title": "文案服务当下，开发说明留开发侧",
           "level": 2,
-          "start": 24,
-          "end": 32
+          "start": 28,
+          "end": 36
         },
         {
           "title": "人物与故事要留下没说完的部分",
           "level": 2,
-          "start": 33,
-          "end": 41
+          "start": 37,
+          "end": 45
         },
         {
           "title": "AI 开发最常见的偷懒",
           "level": 2,
-          "start": 42,
-          "end": 50
+          "start": 46,
+          "end": 54
         },
         {
           "title": "菜单、选择与原画边框",
           "level": 2,
-          "start": 51,
-          "end": 62
+          "start": 55,
+          "end": 66
         },
         {
           "title": "工程与素材",
           "level": 2,
-          "start": 63,
-          "end": 73
+          "start": 67,
+          "end": 77
         },
         {
           "title": "参考如何使用",
           "level": 2,
-          "start": 74,
-          "end": 79
+          "start": 78,
+          "end": 83
         }
       ],
-      "sha256": "89c4b2709585c72d62bcbd898604b1d8c0a10d07f0e8c70fe77a891cc0907756",
-      "lines": 79,
+      "sha256": "80d3eb9a34d38ea54dbf4cc4af8a4600806362cc0d1317b4a2a371ea4e1c922c",
+      "lines": 83,
       "locations": []
     },
     {

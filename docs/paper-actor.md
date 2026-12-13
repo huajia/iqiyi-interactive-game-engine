@@ -45,6 +45,18 @@ function draw(ctx, seconds) {
 
 示例的招手动作驱动手腕目标。移动目标点时，上臂与前臂一起计算姿势。调用 `actor.sample(null, 0)` 复位。普通 SVG 编辑器可能把路径转成另一种格式，修改后请重新绑骨。其他工具不会自动理解本仓库的元数据约定。
 
+## 等待时稳稳拿住，选定才递出
+
+导出时的招手动作方便检查关节。实际演出可给手腕控制点传偏移量。用同一张邮差 SVG，下面三行分别演示三个时刻，实际绘制时每帧只调用一次。
+
+```js
+actor.sample(null, 0)                           // 放松站立
+actor.sample(null, 0, { ik_hand_r: [24, -16] }) // 稳稳拿住
+actor.sample(null, 0, { ik_hand_r: [42, -45] }) // 向外递出
+```
+
+第三个参数只接受根骨骼的直属 IK 目标，偏移相对本帧采样的位置，使用根骨骼局部单位，向右、向下为正。每帧重新计算，省略偏移就会复位。数值取自这张邮差图，换角色要检查肩高、臂长和手腕落点。[试玩代码](../examples/lantern/play.mjs)用 `letterPose` 在这些位置间平滑过渡。道具跟随实际解算出的手腕，手够不到时也不会从袖口飞出去。
+
 ## 从角色参数控制动作
 
 [绘制模块](../src/paper-actor.mjs)提供两种示例轮廓 `courier` 和 `botanist`。使用 `pose` 选 idle、carry、wave、reach，使用 `mood` 选 smile、blink、focus、surprise。可设置六位十六进制色值 coat、accent、hair、skin，以及视线 look（−1 到 1）、头部倾角 tilt（度）、左右腕目标 left 和 right（256×288 角色坐标）。这些都是示例角色的参数，其他造型可导入自己的素材。

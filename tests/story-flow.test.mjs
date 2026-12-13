@@ -142,3 +142,26 @@ test("the coat outline stays behind both sleeves at every joint", () => {
   assert(!wristPair({ distance: 300 }).contact);
   assert(!wristPair({ release: 0.3 }).contact);
 });
+
+test("resting elbows follow the sleeve from shoulder to wrist, including after release", () => {
+  const idle = paperActor();
+  for (const [id, side] of [
+    ["L", -1],
+    ["R", 1],
+  ]) {
+    const { joint, end } = idle.arms[id];
+    const shoulder = idle.layers.find(
+      (l) => l.slot === id + "_upperarm",
+    ).matrix;
+    const [, , , , x, y] = shoulder;
+    assert((joint.x - x) * side > 0 && (end.x - joint.x) * side > 0);
+    assert(y < joint.y && joint.y < end.y);
+    const deviation =
+      Math.abs((joint.x - x) * (end.y - y) - (joint.y - y) * (end.x - x)) /
+      Math.hypot(end.x - x, end.y - y);
+    assert(deviation < 5, JSON.stringify({ id, deviation }));
+  }
+  const pair = wristPair({ release: 1 });
+  assert.deepEqual(pair.a.arms.R, idle.arms.R);
+  assert.deepEqual(pair.b.arms.L, idle.arms.L);
+});

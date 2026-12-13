@@ -226,7 +226,11 @@ export function bindRigbySprite(
   vectorArt: unknown,
 ): {
   art: unknown;
-  sample(clip: string | null, time: number): void;
+  sample(
+    clip: string | null,
+    time: number,
+    offsets?: Record<string, [number, number]>,
+  ): void;
   bones(): unknown[];
   clips: { name: string; duration: number }[];
 };

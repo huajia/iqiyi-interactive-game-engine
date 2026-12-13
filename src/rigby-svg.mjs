@@ -208,7 +208,10 @@ export function bindRigbySprite(snapshot, vectorArt) {
   }
   if (slots.size !== layerByName.size) throw Error("工程与 SVG 图层数量不匹配");
   const art = { anchor: [...vectorArt.anchor], parts: [] };
-  function sample(clip, time) {
+  const targets = new Map(
+    skeleton.ik.map(({ target }) => [skeleton.bones[target].name, target]),
+  );
+  function sample(clip, time, offsets) {
     if (!Number.isFinite(time)) throw Error("Invalid pose time");
     pose.reset(skeleton);
     if (clip !== null) {
@@ -216,6 +219,21 @@ export function bindRigbySprite(snapshot, vectorArt) {
       if (!anim) throw Error("未知动作：" + clip);
       pose.apply(skeleton, anim, Math.max(0, Math.min(time, anim.duration)), 1);
     }
+    // Offsets are relative to the sampled target in root-local units, Y down.
+    if (offsets)
+      for (const [name, delta] of Object.entries(offsets)) {
+        const i = targets.get(name);
+        if (i === undefined || skeleton.bones[i].parent !== 0)
+          throw Error("Expected a root-level IK target: " + name);
+        if (
+          !Array.isArray(delta) ||
+          delta.length !== 2 ||
+          !delta.every(Number.isFinite)
+        )
+          throw Error("Invalid IK offset");
+        pose.local[i].x += delta[0];
+        pose.local[i].y -= delta[1];
+      }
     pose.updateWorld(skeleton);
     const ordered = [];
     for (const quad of pose.quads(skeleton)) {

@@ -16,7 +16,8 @@ let state = start,
   current = null,
   started = 0,
   busy = false,
-  transitionFrame = null;
+  transitionFrame = null,
+  gesture = null;
 const observations = Object.create(null);
 function load(file, { signal }) {
   if (cache.has(file)) return cache.get(file);
@@ -30,7 +31,38 @@ function load(file, { signal }) {
     },
   );
 }
-function sceneFrame(g, sprite, seconds, scene, flags = state.flags) {
+// A held letter stays at rest until the player chooses an action.
+export function letterPose(seconds, holding, action = null, elapsed = 0) {
+  if (!holding) return [0, 0];
+  const breath = Math.sin(seconds * 2.1);
+  const x = 24,
+    y = -16 + breath * 0.65;
+  if (!action) return [x, y];
+  const [dx, dy] = {
+    send: [42, -45],
+    show: [41, -53],
+    open: [41, -43],
+    keep: [7, -3],
+    leave: [4, -2],
+  }[action] ?? [x, y];
+  // Brief anticipation, then extend and hold through the scene change.
+  const t = Math.min(1, Math.max(0, (elapsed - 0.075) / 0.345));
+  const p = t * t * (3 - 2 * t);
+  const prep =
+    elapsed > 0 && elapsed < 0.15 ? Math.sin((Math.PI * elapsed) / 0.15) : 0;
+  return [
+    x + (dx - x) * p - 1.5 * prep,
+    y + (dy - y) * p + 0.75 * prep - 1.2 * Math.sin(p * Math.PI),
+  ];
+}
+function sceneFrame(
+  g,
+  sprite,
+  seconds,
+  scene,
+  flags = state.flags,
+  motion = null,
+) {
   g.save();
   g.scale(2, 2);
   const sky = g.createLinearGradient(0, 0, 0, 240);
@@ -95,21 +127,28 @@ function sceneFrame(g, sprite, seconds, scene, flags = state.flags) {
     g.fillRect(x, 202, 25, 5);
   }
   g.translate(37, 0);
-  sprite.sample(sprite.clips[0].name, seconds % 1.6);
+  const holding =
+    !scene.end &&
+    ((scene.actor === "courier" && !flags.includes("letter")) ||
+      (scene.actor === "botanist" && flags.includes("letter")));
+  sprite.sample(null, 0, {
+    ik_hand_r: letterPose(
+      seconds,
+      holding,
+      motion?.id,
+      seconds - (motion?.start ?? seconds),
+    ),
+  });
   for (const shape of sprite.art.parts) {
     g.fillStyle = shape.fill;
     g.fill(shape.path, shape.rule);
   }
   g.restore();
-  if (
-    !scene.end &&
-    ((scene.actor === "courier" && !flags.includes("letter")) ||
-      (scene.actor === "botanist" && flags.includes("letter")))
-  ) {
+  if (holding) {
     g.save();
     g.scale(2, 2);
     const grip = sprite.bones().find((b) => b.name === "hand_r").start;
-    g.translate(grip[0] + 37, grip[1]);
+    g.translate(grip[0] + 41, grip[1] + 1);
     g.rotate(-0.16);
     shape("M-7 -18H36V9H-7Z", "#39283b");
     shape("M-4 -15H33V6H-4Z", "#fff3d3");
@@ -128,6 +167,8 @@ function render(now) {
     current,
     Math.max(0, (now - started) / 1000),
     storyScene(story, state),
+    state.flags,
+    gesture,
   );
   if (transitionFrame) {
     const p = Math.min(1, Math.max(0, (now - started) / 210));
@@ -166,6 +207,7 @@ const transition = createStoryTransition({
       transitionFrame = { black: result.cut === "black", old: oldFrame };
     } else transitionFrame = null;
     ctx.drawImage(result.frame, 0, 0);
+    gesture = null;
     started = performance.now();
     const scene = storyScene(story, state);
     $("h1").textContent = scene.title;
@@ -198,6 +240,7 @@ async function pick(id) {
   try {
     const result = id ? chooseStory(story, state, id) : { next: start };
     if (id) {
+      gesture = { id, start: (performance.now() - started) / 1000 };
       document.querySelectorAll("button").forEach((b) => (b.disabled = true));
       const line = $("#event");
       const action = document.createElement("strong");
@@ -217,6 +260,7 @@ async function pick(id) {
     } else $("#event").replaceChildren();
     await transition.switchTo(result);
   } catch {
+    gesture = null;
     $("#event").textContent = "画面暂时没准备好，请重试。";
     const retry = document.createElement("button");
     retry.textContent = "重试";

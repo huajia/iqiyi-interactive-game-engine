@@ -112,12 +112,89 @@ test(
         assert.equal(split.layers, 12);
         assert.equal(split.ik.length, 4);
         assert.equal(split.inferred.length, 2);
+        const [resting] = split.inferred;
+        assert(!resting.extended);
+        assert(resting.palm[0] < resting.elbow[0] && resting.elbow[0] < 192);
+        assert(resting.palm[1] > resting.elbow[1]);
         assert(split.inferred[1].extended);
         assert.equal(split.warnings.length, 0);
         const still = await fs.readFile(split.out, "utf8");
         assert(!still.includes("<image"));
         assert(still.includes("rigby-2d"));
       }
+      const posture = await page.evaluate(async () => {
+        const { bindRiggedSvg } = await import("/src/rigby-svg.mjs");
+        const { letterPose } = await import("./play.mjs");
+        const results = [];
+        for (const file of ["courier", "botanist"]) {
+          const model = bindRiggedSvg(
+            await (await fetch("./" + file + ".svg")).text(),
+          );
+          const joint = (name) =>
+            model.bones().find((b) => b.name === name).start;
+          const left = joint("hand_l"),
+            right = joint("hand_r");
+          let drift = 0,
+            error = 0,
+            fold = 0;
+          for (const action of [
+            null,
+            "send",
+            "show",
+            "open",
+            "keep",
+            "leave",
+          ]) {
+            for (let i = 0; i <= 34; i++) {
+              const t = i / 60;
+              const offset = letterPose(1.5 + t, true, action, t);
+              model.sample(null, 0, { ik_hand_r: offset });
+              const [x, y] = joint("hand_r");
+              const [u, v] = joint("hand_l");
+              const sx = joint("upperarm_r")[0],
+                ex = joint("forearm_r")[0];
+              fold = Math.max(fold, sx - ex, ex - x);
+              drift = Math.max(drift, Math.hypot(u - left[0], v - left[1]));
+              error = Math.max(
+                error,
+                Math.hypot(x - right[0] - offset[0], y - right[1] - offset[1]),
+              );
+            }
+          }
+          model.sample(null, 0);
+          const reset = joint("hand_r").every((v, i) => v === right[i]);
+          let rejected = 0;
+          for (const bad of [{ hand_r: [1, 2] }, { ik_hand_r: [NaN, 2] }]) {
+            try {
+              model.sample(null, 0, bad);
+            } catch {
+              rejected++;
+            }
+          }
+          results.push({ file, drift, error, fold, reset, rejected });
+        }
+        return {
+          results,
+          rest: letterPose(3, false),
+          wait: letterPose(2, true),
+          transfer: letterPose(2, true, "send", 0.5),
+        };
+      });
+      for (const m of posture.results) {
+        assert(
+          m.drift < 0.001 &&
+            m.error < 0.1 &&
+            m.fold === 0 &&
+            m.reset &&
+            m.rejected === 2,
+          JSON.stringify(m),
+        );
+      }
+      assert.deepEqual(posture.rest, [0, 0]);
+      assert(
+        posture.transfer[0] > posture.wait[0] + 12 &&
+          posture.transfer[1] < posture.wait[1] - 20,
+      );
       const snapshot = () =>
         page.evaluate(async () => (await import("./play.mjs")).readPlayback());
       for (const first of ["把信交给园丁", "自己去敲门"]) {

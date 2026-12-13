@@ -146,11 +146,15 @@ def parts(filename):
         palm=centers[i]
         shoulder=np.array(at(s*.12,chin+.04),float)
         outer=(palm[0]-cx)*s/bh
-        # Infer an elbow even on an unbroken, solid-colour sleeve.
-        elbow=np.array(at(s*min(.192,.124+max(0,outer-.19)*.47),min(chin+.145,(palm[1]-y0)/bh-.022)))
+        # For a resting sleeve, keep the elbow close to the shoulder-to-palm
+        # line. A fixed elbow height makes both sleeves fold into the waist.
+        extended=outer>.237
+        if extended:
+            elbow=np.array(at(s*min(.192,.124+max(0,outer-.19)*.47),min(chin+.145,(palm[1]-y0)/bh-.022)))
+        else:
+            elbow=np.rint(shoulder+.54*(palm-shoulder)-[s*.006*bh,0]).astype(int)
         vec=palm-elbow
         if np.linalg.norm(vec)<.036*bh: raise ValueError("Ambiguous arm direction")
-        extended=outer>.237
         wrist=elbow+vec*(.60 if extended else .79)
         def capsule(a,b,r):
             theta=np.arctan2(*(b-a)[::-1])

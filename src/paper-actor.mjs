@@ -7,7 +7,7 @@ const rig = createRig2D({
     ...[-1, 1].flatMap((side) => {
       const id = side < 0 ? "L" : "R";
       return [
-        { id: id + "_upperarm", parent: "root", bind: [128 + side * 31, 161] },
+        { id: id + "_upperarm", parent: "root", bind: [128 + side * 31, 155] },
         { id: id + "_forearm", parent: id + "_upperarm", bind: [36, 0] },
         { id: id + "_hand", parent: id + "_forearm", bind: [34, 0] },
       ];
@@ -15,6 +15,8 @@ const rig = createRig2D({
   ],
   sockets: ["L", "R"].map((id) => ({ id, bone: id + "_hand", offset: [0, 0] })),
 });
+const restLeft = [73, 220.2],
+  restRight = [183, 220.4];
 const ink = "#39283b",
   cream = "#fff4d5",
   gold = "#ffcd65",
@@ -117,15 +119,17 @@ export function paperActor({
     ["L", -1],
     ["R", 1],
   ]) {
-    const base = { x: 128 + side * 31, y: 161 },
+    // A relaxed sleeve falls nearly straight from the shoulder. Shortening
+    // the wrist distance forces a fixed-length arm to fold into the coat.
+    const base = { x: 128 + side * 31, y: 155 },
       point =
         side < 0
-          ? (left ?? [80, 224])
+          ? (left ?? restLeft)
           : (right ??
             {
-              idle: [176, 224],
+              idle: restRight,
               reach: [224, 176],
-              carry: [209, 190],
+              carry: [215, 193],
               wave: [219, 136],
             }[pose]);
     if (
@@ -426,15 +430,19 @@ export function wristPair({
   )
     throw Error("Invalid contact");
   const mid = 128 + distance / 2;
+  const releasePoint = (x, [rx, ry]) => [
+    x + (rx - x) * release,
+    height + (ry - height) * release,
+  ];
   const a = paperActor({
     ...first,
     prop: false,
-    right: [mid - 30 * release, height + 31 * release],
+    right: releasePoint(mid, restRight),
   });
   const b = paperActor({
     style: "botanist",
     ...second,
-    left: [mid - distance + 30 * release, height + 31 * release],
+    left: releasePoint(mid - distance, restLeft),
   });
   const point = a.sockets.R;
   const error = Math.hypot(

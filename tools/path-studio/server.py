@@ -50,7 +50,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         parsed = urlsplit(self.path)
         local = f"127.0.0.1:{self.server.server_port}"
-        if parsed.path not in ("/trace","/rig-vectors") or self.headers.get("Host") != local or self.headers.get("Origin") not in (None,"http://"+local):
+        if parsed.path not in ("/trace","/rig-vectors","/split-actor") or self.headers.get("Host") != local or self.headers.get("Origin") not in (None,"http://"+local):
             return self.send_error(403)
         if not SLOTS.acquire(blocking=False):
             return self.reply(429,"text/plain; charset=utf-8","上一张图正在描摹，请稍后重试。".encode())
@@ -58,6 +58,11 @@ class Handler(BaseHTTPRequestHandler):
             length = int(self.headers.get("Content-Length", "0"))
             if not 0 < length <= 32*1024*1024:
                 return self.send_error(413)
+            if parsed.path=="/split-actor":
+                import io
+                from split_actor import parts
+                vectors=parts(io.BytesIO(self.rfile.read(length)))
+                return self.reply(200,"application/json",json.dumps(vectors,separators=(",",":")).encode())
             if parsed.path=="/rig-vectors":
                 from rig_vectors import read_layers
                 vectors=read_layers(self.rfile.read(length))

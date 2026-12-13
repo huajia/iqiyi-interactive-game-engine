@@ -24,7 +24,7 @@ const operations = {
 
 // Alpha silhouettes are used only to place bones and to embed the editor's textures.
 // In the engine the original curves drive drawing and picking.
-async function measureLayer(layer, scale) {
+async function measureLayer(layer, scale, includeTextures) {
   const c = document.createElement("canvas");
   c.width = Math.max(1, Math.round(layer.width * scale));
   c.height = Math.max(1, Math.round(layer.height * scale));
@@ -40,6 +40,8 @@ async function measureLayer(layer, scale) {
   const pixels = ctx.getImageData(0, 0, c.width, c.height).data,
     data = new Uint8Array(c.width * c.height);
   for (let i = 0; i < data.length; i++) data[i] = pixels[i * 4 + 3];
+  if (!includeTextures)
+    return { alpha: { width: c.width, height: c.height, data } };
   const png = await new Promise((resolve) => c.toBlob(resolve, "image/png"));
   if (!png) throw Error("无法导出部件贴图");
   return {
@@ -48,10 +50,11 @@ async function measureLayer(layer, scale) {
   };
 }
 
-export async function autoRigSvg(file) {
-  const response = await fetch("/rig-vectors", {
+export async function autoRigSvg(file, { archive = true } = {}) {
+  const raster = /\.(png|webp|jpe?g)$/i.test(file.name);
+  const response = await fetch(raster ? "/split-actor" : "/rig-vectors", {
     method: "POST",
-    headers: { "Content-Type": "image/svg+xml" },
+    headers: { "Content-Type": raster ? file.type : "image/svg+xml" },
     body: file,
   });
   if (!response.ok) throw Error(await response.text());
@@ -59,7 +62,7 @@ export async function autoRigSvg(file) {
     doc = new Skeleton(),
     masks = new Map(),
     entries = [];
-  doc.name = file.name.replace(/\.svg$/i, "");
+  doc.name = file.name.replace(/\.(svg|png|jpe?g|webp)$/i, "");
   doc.settings = {
     fps: 30,
     width: Math.round(vectors.width),
@@ -70,7 +73,7 @@ export async function autoRigSvg(file) {
   doc.settingsInFile = true;
   const scale = Math.min(1, 640 / Math.max(vectors.width, vectors.height));
   for (const layer of vectors.layers) {
-    const { alpha, bytes } = await measureLayer(layer, scale);
+    const { alpha, bytes } = await measureLayer(layer, scale, archive);
     if (!alpha.data.some((value) => value >= 64))
       throw Error("部件没有可见像素 " + layer.slot);
     masks.set(layer.slot, alpha);
@@ -91,32 +94,53 @@ export async function autoRigSvg(file) {
     entries.push({ path: "images/" + layer.slot + ".png", bytes });
   }
   const report = autoRig(doc, (name) => masks.get(name));
-  // A deliberately small inspection clip lets an artist see the weights before animating.
-  const part = ["tail", "wing", "ear", "arm", "leg", "head", "torso"]
-    .map((role) => report.parts.find((p) => p.role === role))
-    .find(Boolean);
-  if (part) {
-    const anim = new Animation("试摆 · " + part.name, 2.8);
-    (part.bones ?? [part.bone]).forEach((name, i) => {
-      const track = emptyBoneTimeline(
-        doc.bones.findIndex((b) => b.name === name),
-      );
-      for (let k = 0; k <= 16; k++)
-        track.rotate.push(
-          makeKey(
-            (2.8 * k) / 16,
-            12 * Math.sin((2 * Math.PI * k) / 16 - i * 0.42),
-          ),
+  // A rotation track on an IK-constrained limb is overwritten by the solver.
+  // Animate the target instead, or use a free part when no IK was generated.
+  const hand =
+    report.ik.find((name) => name === "ik_hand_r") ??
+    report.ik.find((name) => name.includes("hand")) ??
+    report.ik[0];
+  const part =
+    ["head", "tail", "wing", "ear", "torso", "arm", "leg"]
+      .map((role) => report.parts.find((p) => p.role === role))
+      .find(Boolean) ?? report.parts[0];
+  const target = hand ?? part?.bone;
+  if (target) {
+    const anim = new Animation(hand?.includes("hand") ? "招手" : "试摆", 1.6);
+    const track = emptyBoneTimeline(
+      doc.bones.findIndex((b) => b.name === target),
+    );
+    for (const [time, amount] of [
+      [0, 0],
+      [0.4, 1],
+      [0.65, 0.7],
+      [0.9, 1],
+      [1.2, 0.72],
+      [1.6, 0],
+    ]) {
+      if (hand)
+        track.translate.push(
+          makeKey(time, [
+            amount * vectors.width * 0.095 * (hand.endsWith("_l") ? -1 : 1),
+            amount * vectors.height * 0.16,
+          ]),
         );
-      anim.bones.push(track);
-    });
+      else track.rotate.push(makeKey(time, amount * 9));
+    }
+    anim.bones.push(track);
     doc.animations.push(anim);
   }
   const snapshot = doc.toObject();
+  if (!archive) return { snapshot, vectors, report };
   entries.push(
     { path: "project.json", bytes: encode(snapshot) },
     { path: "vector-art.json", bytes: encode(vectors) },
-    { path: "artwork.svg", bytes: new Uint8Array(await file.arrayBuffer()) },
+    {
+      path: raster
+        ? "artwork." + file.name.split(".").at(-1).toLowerCase()
+        : "artwork.svg",
+      bytes: new Uint8Array(await file.arrayBuffer()),
+    },
   );
   return { snapshot, vectors, report, bytes: zip(entries) };
 }

@@ -32,9 +32,14 @@ jobs:
       - run: npm run docs:check
       - run: npm run build
       - run: npm run platform:check
+      - run: node tools/build-lantern.mjs
+      - run: |
+          mkdir -p work/pages
+          cp -R dist/island/. work/pages/
+          cp -R dist/lantern work/pages/lantern
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
         with:
-          path: dist/island
+          path: work/pages
   deploy:
     if: github.repository == 'huajia/shenquan-dahuanggou'
     needs: build

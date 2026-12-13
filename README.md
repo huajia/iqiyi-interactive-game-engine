@@ -1,88 +1,76 @@
 # 神犬大黄狗
 
-**[▶ 点击试玩《养一个岛》](https://huajia.github.io/shenquan-dahuanggou/)**
+**用 JavaScript 做互动影游和浏览器小游戏。** 从角色出图、分支切场到压缩验收，按项目需要选用模块。原有播放器、画布和存档都可以继续用。
 
-无需下载或安装，手机和电脑浏览器均可直接玩。首次操作后开启音乐，存档保存在当前浏览器。
+**[试玩《灯塔来信》](https://huajia.github.io/shenquan-dahuanggou/lantern/)**　·　[试玩《养一个岛》](https://huajia.github.io/shenquan-dahuanggou/)　·　[下载正式版](https://github.com/huajia/shenquan-dahuanggou/releases/latest)
 
-Shenquan Dahuanggou · 从小游戏实践整理的开发框架
+[![灯塔来信。邮差拿着一封信站在码头，远处是即将点亮的灯塔。](docs/images/lantern.png)](https://huajia.github.io/shenquan-dahuanggou/lantern/)
 
-我把自己这些年做小游戏积累的一套开发框架放到了 GitHub。它不能帮你想出好玩法，也不能保证你做出好游戏。但如果它能让你少踩几个我踩过的坑，我觉得这件事就有意义。
+## 玩家刚交出去的信，下一场还在谁手里？
 
-这是一套按需引入的 JavaScript 模块与开发工具。你可以阅读、复制、修改核心代码，并放进自己的项目。原有代码和本次公开的自有素材采用 [MIT](LICENSE)；第三方部分保留[各自许可](THIRD_PARTY_NOTICES.md)。
+试着把《灯塔来信》玩两次。第一次把信交给园丁，第二次自己拿着信去敲门。两条路都会到灯塔，门前出现的人、手中的信和能做的事却不同。
 
-## 这套工具能做什么
+做影游时，镜头单看可能都对，连着玩却会出问题。玩家交出了道具，下一幕又凭空拿回来。画面还在加载，第一句台词已经播完。选项改变了存档，玩家却没看到结果。**v0.5.0 把这些问题做成了可运行的示例和检查工具。**
 
-你可以用它搭建浏览器小游戏，管理画面刷新、资源加载和存档，也可以只用其中一个开发工具检查手头的项目。
-
-| 想解决的问题 | 可以怎么做 |
+| 玩家遇到的问题 | 开发时怎么处理 |
 | --- | --- |
-| **视频压小了，哪几秒最糊？** | [画质检查插件](docs/video-quality.md)把新版、旧版分别和母片逐帧比较，可按播放器实际显示的区域评分。报告列出低分镜头和具体秒数，方便直接回看。 |
-| **上传限 20 MB，到底还剩多少空间？** | 提供最终 ZIP 后，插件核对包内文件与当前版本是否一致，再按整个 ZIP 的实际大小计算余量。还没打包时会单独标明估算值。 |
-| **能用几行脚本做个 3D 模型吗？** | 通过[Sculta 接入示例](docs/sculta.md)，把文本脚本转成 GLB 模型、PNG 预览和可读取的网格数据。可以从[六部件信标](examples/sculta/beacon.sculta)开始，改尺寸、颜色或部件位置再导出。 |
-| **换到手机画幅，按钮还能点到吗？** | [本地预览](docs/official-preview.md)可以切换手机、平板与横竖屏，在浏览器里实际操作构建产物，也能让自动测试跑同一套界面。 |
+| 明明选了另一条路，人物却说着同样的话 | [分支与衔接](docs/story-flow.md)按玩家实际拥有的物件、已发生的事件选场景和反应。分支汇合时仍保留差异。 |
+| 点了选项就换场，看不出刚才做成了什么 | 先显示动作和后果，需要时再交代去向。有对白的镜头保留原字幕。用[实走检查](tests/lantern.optional.mjs)查漏反馈、重复提交和串线。 |
+| 新画面没出来，字幕已经走了 | [切场预加载](src/story-flow.mjs)提前准备可达分支。等新场景首帧能画出来再交接，过期的请求不能把玩家拉回上一条路。 |
+| 想补一个递信、招手的小动作，没必要再做一段视频 | 把角色做成[一张绑好骨骼的 SVG](docs/paper-actor.md)，随动作、表情和手腕位置实时绘制。 |
+| 视频压小后，想知道具体哪几秒变糊 | [画质插件](docs/video-quality.md)按显示区域逐帧对照母片，列出低分时间、退步片段和音轨变化。 |
+| 上传限 20 MB，想知道还剩多少空间 | 提供最终 ZIP，插件逐文件核对后按整个压缩包的实际字节计算余量。没打包时会明确标为估算。 |
 
-**关于 Sculta**　[Sculta](https://github.com/wrong-nebula/sculta) 是 **wrong-nebula** 独立开发的开源 3D 建模项目。本仓库提供接入工具和示例，已用 0.4.6 测试。长期使用请到[原作者的 GitHub 仓库](https://github.com/wrong-nebula/sculta)查看新版本、文档和升级说明。
+## 一张图里带着骨骼
 
-以上工具在开发机上使用。仅需试玩时，直接打开页面顶部的链接即可。
+[邮差 SVG](examples/lantern/courier.svg) 和 [园丁 SVG](examples/lantern/botanist.svg) 各自包含画面、骨骼、权重和试摆动作。普通看图软件能打开，引擎读取同一个文件就能播放，不需要配套 JSON。绘制与自动绑骨在本机运行，不调用生成式模型。
 
-## 在本机跑完整示例
+已有分层 SVG 可以直接绑骨。手里只有[平面 PNG](examples/lantern/flat.png) 时，可以试用[自动拆分结果](examples/lantern/inferred.svg)。不需要在原图上画肩线或肘线。适合正面、轮廓清楚、双手双脚可见的平涂 Q 版角色。关节和被挡住的衣服由程序估算，复杂遮挡仍需手工校正。
 
-需要 Node 22.12+，推荐 Node 24。运行时模块在浏览器执行，Node 用于开发和构建。
+## 在本机跑一遍
 
-```sh
-npm ci
-npm run doctor
-npm run dev
-```
-
-打开终端给出的本机网址。完整示例是《养一个岛》的 **48×48 生境模式**：原有 3D 画面、24 种动物、地形编辑、气候、动物行为、存档及自有完整背景音乐都包含在源码中。它与后续 181 种动物的大世界版本有所区别，见[示例说明](docs/island.md)。
+安装 Node.js 22.12 或更高版本，推荐 Node 24。第一次在仓库根目录运行以下命令。
 
 ```sh
-npm test
-npm run build
-npm run preview
+npm ci --ignore-scripts
+npm run lantern
 ```
 
-## 它能帮你规避哪些问题
+浏览器会打开《灯塔来信》。改[剧本](examples/lantern/story.mjs)可以试不同条件，改[播放器](examples/lantern/play.mjs)可以接自己的画面和声音。这个短例子使用程序绘制的场景和真实绑骨 SVG。接入视频时，首帧是否已解码由你的播放器提供。
 
-- 多个循环互相争抢、场景退出后仍在重绘：统一帧宿主与成对清理。
-- 重复载入、取消后迟到结果覆盖当前场景、失败后一直等待：资源优先级、取消与有上限的重试。
-- 一个场景释放了另一个场景还在用的图片或纹理：显式资源租约与引用计数。
-- 存储失败却显示成功、卸载后留下事件：可观察的保存状态与生命周期。
-- 需要骨骼、Pixi 或字体处理时整份复制专用脚本：可选适配器、静态 Pixi 构建、字体子集和缺字检查。
-- 新旧资源缓存混用、打开旧页面后不知道更新：内容地址、资源清单与保存后重新载入。
-- 把本机账号、制作资料和缓存一起发布：源码检查与明确的公开边界。
+要用一张 PNG 做出带骨骼的 SVG，再安装以下开发依赖。也可用 `npm run path-studio` 打开图形界面。
 
-它不承诺快速开发，也不承诺降低所有开发门槛。玩法、故事、美术、操控、设备性能和真人难度都需要你自己判断。轻量绘制入口不等于完整通用渲染引擎；需要场景图、滤镜等功能时，可接入 Pixi 等已有实现。
-
-## 不止这些：按源码查看能力
-
-运行时已有 **115 个模块**，包括 H2D 与空间遮挡、连续地形、物理关系适配、关节/IK/形变、Rigby 分层 SVG、生态与玩法模型、内置输入法、广告回执和排行适配。完整分类、源码入口与各自局限见[能力地图](docs/capabilities.md)。
-
-开发端还提供[工具箱](docs/toolbox.md)：路径工坊、SVG 自动绑骨、自动操作与界面 QA、文案导出、真实媒体解码、裁切与循环音、菜单切图、构建审计及标准 ZIP 强压缩。需要 Python、FFmpeg、模型或浏览器的功能均单独说明依赖。
-
-平台没有 Worker，可直接用页面内协作计算（常说的 Fake Worker）。目标平台打包发现原生 Worker 则报错，不先尝试原生线程。
-
-![养一个岛手机界面](docs/images/island-mobile.png)
-
-## 在自己的项目使用
-
-```js
-import {FrameHost, SceneScope, ResourcePool, PluginRegistry} from './src/index.mjs';
+```sh
+python -m pip install -r tools/path-studio/requirements.txt
+npx playwright install chromium
+npm run actor -- work/my-actor.svg examples/lantern/flat.png
 ```
 
-也可以只复制或引用需要的单个模块。小岛的命名界面、统一调度与资源生命周期展示了实际接法；[架构说明](docs/architecture.md)和[工具指南](docs/tools.md)解释接口与边界。
+## 继续做自己的作品
 
-## 经验也一起公开
+- [《养一个岛》完整示例](docs/island.md)包含 48×48 生境、24 种动物、地形编辑、存档和背景音乐。运行 `npm run dev` 在本地试玩。
+- [能力地图](docs/capabilities.md)按任务列出 117 个运行时模块，涵盖帧调度、资源、动画、输入、存储和平台适配。可从 [src](src) 单独引入。
+- [本地预览](docs/official-preview.md)可以切换手机、平板和横竖屏。桌面浏览器能检查交互和布局，原生客户端的解码、权限与性能还要上机验证。
+- [Sculta 接入工具](docs/sculta.md)可以把文本脚本导出为 GLB、预览图和静态网格。**Sculta 由 wrong-nebula 独立开发**，这里提供适配器和示例，验证版本为 0.4.6。长期使用请到[原作者的 GitHub](https://github.com/wrong-nebula/sculta)获取新版本和升级说明。
+- [开发经验](docs/experience/开发经验参考.md)记录常见的制作与验收问题。每个故事的节奏、美术和玩家动机仍需要创作者自己判断。
 
-[经验文档](docs/experience/开发经验参考.md)保留了首屏、暂停、坐标、素材、叙事、反馈、测试和发布中踩过的坑。它们是方法与案例，不是统一美术或玩法模板；原项目的私有账号、渠道业务和回执不附带。
+## 测试、许可与维护
 
-## 维护边界
+`npm test` 运行常规测试，`npm run build` 构建小岛，`node tools/build-lantern.mjs` 构建影游示例。可选依赖与浏览器测试见[开发工具箱](docs/toolbox.md)。
 
-这是个人维护项目。欢迎范围合理、可复现的 Issue 和 PR；没有响应时限、随叫随到、免费定制或长期兼容承诺。是否处理、何时处理及是否合并，由维护者按时间和项目方向决定。见[贡献说明](CONTRIBUTING.md)。
-
+本仓库原创代码和自有示例素材采用 [MIT](LICENSE)。Rigby2D、Little City 等组件保留[各自许可](THIRD_PARTY_NOTICES.md)。欢迎提交可复现的 Issue 和范围明确的 PR，维护方式见[贡献说明](CONTRIBUTING.md)。
 
 ## 文档导航
+
+<details>
+<summary>展开全部指南、章节位置与检索词</summary>
+
+### 互动影游
+
+| 文档与路径 | 摘要：何时看 | 快速定位 | 检索词 |
+|---|---|---|---|
+| [story-flow.md](docs/story-flow.md) | 用灯塔来信检查分支汇合、首帧切换和选择反馈。 | `写分支和交接` L5–24；`先准备首帧再切场` L25–34；`检查选择是否兑现` L35–42 | 剧情、衔接、选择、预加载、首帧、QA |
+| [paper-actor.md](docs/paper-actor.md) | 从参数、分层图或单张角色图生成带骨骼的 SVG，并在画布播放。 | `从一张图开始` L5–27；`让角色动起来` L28–47；`交付前看四处` L62–65 | 人物、拆图、SVG、Rigby、绑骨、IK |
 
 ### 工具接入
 
@@ -94,14 +82,14 @@ import {FrameHost, SceneScope, ResourcePool, PluginRegistry} from './src/index.m
 | [platform-capability-warnings.md](docs/platform-capability-warnings.md) | 爱奇艺目标能力范围与IndexedDB启动读取预警，包外报告及源码位置，保留通用浏览器目标。 | `何时启用` L3–16；`IndexedDB启动风险` L17–26；`报告与范围` L27–37 | IndexedDB、权限、启动卡顿、预警、warnings、iqiyi |
 | [startup-performance.md](docs/startup-performance.md) | 引擎启动分段诊断、重复尺寸过滤、起始画质、分批准备、位图快照与经典脚本按需加载。 | `公共引擎更新` L3–22；`经典脚本按需加载` L23–45；`开发侧启动采集` L46–63；`验证边界` L64–69 | 启动、首屏、FCP、长任务、initialLevel、分片、位图、取消 |
 | [content-data-and-updates.md](docs/content-data-and-updates.md) | 文字与声音AES封装、Vite资源版本清单、安全更新提示与小岛真实接入。 | `文字与声音数据` L3–30；`内容地址与更新检测` L31–56 | AES、Base64、版本、缓存、声音、台词、release.json、Vite、资源更新 |
-| [toolbox.md](docs/toolbox.md) | 路径工坊、QA、文案、音频循环、素材处理、构建审计与ZIP压缩 | `安装与可选依赖` L5–21；`音频裁切与循环` L54–111；`路径工坊与 SVG 绑骨` L112–121 | QA、循环音、音频、路径工坊、压缩 |
+| [toolbox.md](docs/toolbox.md) | 路径工坊、QA、文案、音频循环、素材处理、构建审计与ZIP压缩 | `安装与可选依赖` L5–23；`音频裁切与循环` L56–113；`路径工坊与 SVG 绑骨` L114–123 | QA、循环音、音频、路径工坊、压缩 |
 | [tools.md](docs/tools.md) | 资源租约、静态 Pixi、字体子集与开发检查 | `Pixi 静态实现` L24–47；`字体子集与缺字` L48–68 | Pixi、字体、插件 |
 
 ### 能力与边界
 
 | 文档与路径 | 摘要：何时看 | 快速定位 | 检索词 |
 |---|---|---|---|
-| [capabilities.md](docs/capabilities.md) | 115 个运行时模块的源码分类、可选适配器和验证边界 | `全部运行时模块` L12–121；`对几个容易低估或高估的点` L122–131 | 骨骼、地形、物理、Fake Worker、能力 |
+| [capabilities.md](docs/capabilities.md) | 117 个运行时模块的源码分类、可选适配器和验证边界 | `全部运行时模块` L12–125；`对几个容易低估或高估的点` L126–135 | 骨骼、地形、物理、Fake Worker、能力 |
 
 ### 架构与边界
 
@@ -125,7 +113,7 @@ import {FrameHost, SceneScope, ResourcePool, PluginRegistry} from './src/index.m
 
 | 文档与路径 | 摘要：何时看 | 快速定位 | 检索词 |
 |---|---|---|---|
-| [开发经验参考.md](docs/experience/开发经验参考.md) | 开发经验参考：项目中的问题、处理方法和验证边界 | L1–69 | 经验、开发、开发经验参考 |
+| [开发经验参考.md](docs/experience/开发经验参考.md) | 开发经验参考：项目中的问题、处理方法和验证边界 | L1–79 | 经验、开发、开发经验参考 |
 | [统一绘制与首屏资源规范.md](docs/experience/统一绘制与首屏资源规范.md) | 统一绘制与首屏资源规范：项目中的问题、处理方法和验证边界 | L1–86 | 经验、开发、统一绘制与首屏资源规范 |
 | [作品变体与无默认外观规范.md](docs/experience/作品变体与无默认外观规范.md) | 作品变体与无默认外观规范：项目中的问题、处理方法和验证边界 | L1–94 | 经验、开发、作品变体与无默认外观规范 |
 | [内置输入法与横屏接入.md](docs/experience/内置输入法与横屏接入.md) | 内置输入法与横屏接入：项目中的问题、处理方法和验证边界 | L1–35 | 经验、开发、内置输入法与横屏接入 |
@@ -145,3 +133,5 @@ node tools/docs-index.mjs --check   # 查漏索引、失效行号、本地链接
 新增文档先在 docs/catalog.json 填写摘要、检索词和常用章节，再执行 --write。修改已有文档也要执行；日常命令提示索引过期；release 与独立 docs:check 会拒绝过期索引。README 的导航表由工具生成，修改摘要请改 catalog，不手填行号。
 
 代码入口：src/ 按需能力；tools/engine.mjs 工作模式；tools/qa/ 开发验收；examples/ 接入例子。docs/ 下的资料与 QA 依赖、报告不进作品上传包。
+
+</details>

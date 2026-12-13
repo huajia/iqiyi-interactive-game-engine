@@ -1,5 +1,13 @@
 # 神犬大黄狗 · 更新记录
 
+## 0.5.0 — 2026-12-14
+
+- 新增可玩的[《灯塔来信》](https://huajia.github.io/shenquan-dahuanggou/lantern/)，演示同一个节点如何记住玩家的不同选择。
+- 新增[影游分支与切场](docs/story-flow.md)。根据事件状态预加载可达路线，等待新场首帧，丢弃迟到请求，检查剧情交接和实际反馈。
+- 新增[单张绑骨 SVG](docs/paper-actor.md)。可从参数出图、从分层 SVG 绑骨，或试用正面平涂 Q 版 PNG 自动拆分。引擎可从图内读取骨骼、权重与动作。
+- 路径工坊增加单张 SVG 输出。参数人物的衣服共用外轮廓，手持物跟随手腕，并提供双人接触示例接口。
+- 重写首页，补充角色与衔接验收经验。Sculta 接入、视频画质插件和最终 ZIP 核验继续可用。
+
 ## 0.4.0 — 2026-12-14
 
 - 新增 [Sculta 接入工具](docs/sculta.md)和六部件信标示例，可导出 GLB、PNG 预览、静态网格和部件报告。Sculta 由 wrong-nebula 独立开发，长期使用请关注[原作者仓库](https://github.com/wrong-nebula/sculta)。

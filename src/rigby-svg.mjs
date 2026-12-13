@@ -225,7 +225,9 @@ export function bindRigbySprite(snapshot, vectorArt) {
       layer.update(quad.positions);
       for (const shape of layer.defs) ordered.push(shape);
     }
-    art.parts = ordered;
+    art.parts = vectorArt.order
+      ? vectorArt.order.map(([i, j]) => slots.get(i).defs[j])
+      : ordered;
   }
   function bones() {
     return skeleton.bones.map((bone, i) => {
@@ -250,12 +252,90 @@ export function bindRigbySprite(snapshot, vectorArt) {
   };
 }
 
+// Vector paths are shared by static SVG viewers and the Rigby player.
+export function readBoundSvg(source) {
+  const root = new DOMParser().parseFromString(
+    source,
+    "image/svg+xml",
+  ).documentElement;
+  const meta = root.querySelector('metadata[id="rigby-2d"]');
+  if (root.localName !== "svg" || !meta)
+    throw Error("Missing Rigby SVG metadata");
+  const { schema, anchor, snapshot, slots } = JSON.parse(meta.textContent);
+  const width = Number(root.getAttribute("width")),
+    height = Number(root.getAttribute("height"));
+  if (
+    schema !== 1 ||
+    width <= 0 ||
+    height <= 0 ||
+    ![width, height].every(Number.isFinite)
+  )
+    throw Error("Invalid Rigby SVG");
+  function pathData(node) {
+    if (node.localName !== "path" || node.hasAttribute("transform"))
+      throw Error("Rebind edited SVG artwork");
+    const commands = [],
+      tokens = node.getAttribute("d").trim().split(/\s+/);
+    for (let i = 0; i < tokens.length; ) {
+      const op = tokens[i++],
+        n = { M: 2, L: 2, C: 6, Q: 4, Z: 0 }[op];
+      if (!Number.isInteger(n) || i + n > tokens.length)
+        throw Error("Rebind edited SVG paths");
+      const coords = tokens.slice(i, i + n).map(Number);
+      if (!coords.every(Number.isFinite)) throw Error("Invalid SVG coordinate");
+      commands.push([op, ...coords]);
+      i += n;
+    }
+    return {
+      color: node.getAttribute("fill"),
+      fillRule: node.getAttribute("fill-rule"),
+      commands,
+    };
+  }
+  if (
+    !Array.isArray(slots) ||
+    !Array.isArray(snapshot?.slots) ||
+    slots.length !== snapshot.slots.length
+  )
+    throw Error("Invalid SVG slots");
+  const layers = slots.map((slot) => ({ slot, width, height, paths: [] }));
+  const order = [];
+  for (const node of root.children) {
+    if (node === meta) continue;
+    const i = Number(node.getAttribute("data-layer")),
+      j = Number(node.getAttribute("data-part"));
+    if (
+      !Number.isInteger(i) ||
+      !layers[i] ||
+      !Number.isInteger(j) ||
+      j !== layers[i].paths.length
+    )
+      throw Error("Invalid SVG part order");
+    layers[i].paths.push(pathData(node));
+    order.push([i, j]);
+  }
+  if (
+    !order.length ||
+    layers.some((l, i) => !l.paths.length || l.slot !== snapshot.slots[i]?.name)
+  )
+    throw Error("Missing SVG artwork");
+  return { snapshot, vectors: { width, height, anchor, layers, order } };
+}
+export function bindRiggedSvg(source) {
+  const { snapshot, vectors } = readBoundSvg(source);
+  return bindRigbySprite(snapshot, vectors);
+}
+
 export const rigbySvgPlugin = {
   id: "rigby-svg",
   apiVersion: 1,
   provides: ["rigby-svg"],
   install() {},
   register(registry) {
-    registry.provide(this.id, "rigby-svg", { bindRigbySprite });
+    registry.provide(this.id, "rigby-svg", {
+      bindRigbySprite,
+      bindRiggedSvg,
+      readBoundSvg,
+    });
   },
 };

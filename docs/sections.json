@@ -1,7 +1,135 @@
 {
   "schema": 1,
-  "catalogSha256": "ca12c61a4c86bf613bce9e91c61cf1004805071ec349176ac96d4774bc6fb0e7",
+  "catalogSha256": "367084b2aff3b984309f6e0c4fb3d0d45efa352d5e31247e9adfbacec36a1c2f",
   "documents": [
+    {
+      "path": "docs/story-flow.md",
+      "group": "互动影游",
+      "summary": "用灯塔来信检查分支汇合、首帧切换和选择反馈。",
+      "keywords": [
+        "剧情",
+        "衔接",
+        "选择",
+        "预加载",
+        "首帧",
+        "QA"
+      ],
+      "sections": [
+        {
+          "title": "从一个选择走到下一场",
+          "level": 1,
+          "start": 1,
+          "end": 42
+        },
+        {
+          "title": "写分支和交接",
+          "level": 2,
+          "start": 5,
+          "end": 24
+        },
+        {
+          "title": "先准备首帧再切场",
+          "level": 2,
+          "start": 25,
+          "end": 34
+        },
+        {
+          "title": "检查选择是否兑现",
+          "level": 2,
+          "start": 35,
+          "end": 42
+        }
+      ],
+      "sha256": "781c73d531b27bc016f46c064abff109e6c818e6b83fb714f53723ec1213fbab",
+      "lines": 42,
+      "locations": [
+        {
+          "title": "写分支和交接",
+          "level": 2,
+          "start": 5,
+          "end": 24
+        },
+        {
+          "title": "先准备首帧再切场",
+          "level": 2,
+          "start": 25,
+          "end": 34
+        },
+        {
+          "title": "检查选择是否兑现",
+          "level": 2,
+          "start": 35,
+          "end": 42
+        }
+      ]
+    },
+    {
+      "path": "docs/paper-actor.md",
+      "group": "互动影游",
+      "summary": "从参数、分层图或单张角色图生成带骨骼的 SVG，并在画布播放。",
+      "keywords": [
+        "人物",
+        "拆图",
+        "SVG",
+        "Rigby",
+        "绑骨",
+        "IK"
+      ],
+      "sections": [
+        {
+          "title": "一张可以直接用的绑骨 SVG",
+          "level": 1,
+          "start": 1,
+          "end": 65
+        },
+        {
+          "title": "从一张图开始",
+          "level": 2,
+          "start": 5,
+          "end": 27
+        },
+        {
+          "title": "让角色动起来",
+          "level": 2,
+          "start": 28,
+          "end": 47
+        },
+        {
+          "title": "从角色参数控制动作",
+          "level": 2,
+          "start": 48,
+          "end": 61
+        },
+        {
+          "title": "交付前看四处",
+          "level": 2,
+          "start": 62,
+          "end": 65
+        }
+      ],
+      "sha256": "bb75dd79f6804c3de6f889511d4d84d025d0dc3f3fcf3c0221e3b6bb5538a2ca",
+      "lines": 65,
+      "locations": [
+        {
+          "title": "从一张图开始",
+          "level": 2,
+          "start": 5,
+          "end": 27
+        },
+        {
+          "title": "让角色动起来",
+          "level": 2,
+          "start": 28,
+          "end": 47
+        },
+        {
+          "title": "交付前看四处",
+          "level": 2,
+          "start": 62,
+          "end": 65
+        }
+      ]
+    },
     {
       "path": "docs/video-quality.md",
       "summary": "逐帧比较可见画面，定位低分时刻，核对音轨和最终 ZIP 大小。",
@@ -400,7 +528,7 @@
     {
       "path": "docs/capabilities.md",
       "group": "能力与边界",
-      "summary": "115 个运行时模块的源码分类、可选适配器和验证边界",
+      "summary": "117 个运行时模块的源码分类、可选适配器和验证边界",
       "keywords": [
         "骨骼",
         "地形",
@@ -413,7 +541,7 @@
           "title": "能力地图与边界",
           "level": 1,
           "start": 1,
-          "end": 137
+          "end": 141
         },
         {
           "title": "如何判断能力属于哪一层",
@@ -425,113 +553,119 @@
           "title": "全部运行时模块",
           "level": 2,
           "start": 12,
-          "end": 121
+          "end": 125
+        },
+        {
+          "title": "影游与角色",
+          "level": 3,
+          "start": 14,
+          "end": 17
         },
         {
           "title": "调度、生命周期与短局状态",
           "level": 3,
-          "start": 14,
-          "end": 23
+          "start": 18,
+          "end": 27
         },
         {
           "title": "资源与共享租约",
           "level": 3,
-          "start": 24,
-          "end": 33
+          "start": 28,
+          "end": 37
         },
         {
           "title": "插件与外部渲染器",
           "level": 3,
-          "start": 34,
-          "end": 41
+          "start": 38,
+          "end": 45
         },
         {
           "title": "绘制、贴图与画质",
           "level": 3,
-          "start": 42,
-          "end": 51
+          "start": 46,
+          "end": 55
         },
         {
           "title": "空间、地形与遮挡",
           "level": 3,
-          "start": 52,
-          "end": 59
+          "start": 56,
+          "end": 63
         },
         {
           "title": "骨骼、形变、动作与接触",
           "level": 3,
-          "start": 60,
-          "end": 67
+          "start": 64,
+          "end": 71
         },
         {
           "title": "物理与规则原语",
           "level": 3,
-          "start": 68,
-          "end": 75
+          "start": 72,
+          "end": 79
         },
         {
           "title": "输入、坐标与演示",
           "level": 3,
-          "start": 76,
-          "end": 83
+          "start": 80,
+          "end": 87
         },
         {
           "title": "存档、宿主与运营接口",
           "level": 3,
-          "start": 84,
-          "end": 91
+          "start": 88,
+          "end": 95
         },
         {
           "title": "页面内协作计算",
           "level": 3,
-          "start": 92,
-          "end": 99
+          "start": 96,
+          "end": 103
         },
         {
           "title": "环境与视觉反馈",
           "level": 3,
-          "start": 100,
-          "end": 107
+          "start": 104,
+          "end": 111
         },
         {
           "title": "玩法与生态模型",
           "level": 3,
-          "start": 108,
-          "end": 115
+          "start": 112,
+          "end": 119
         },
         {
           "title": "内容数据与更新",
           "level": 3,
-          "start": 116,
-          "end": 121
+          "start": 120,
+          "end": 125
         },
         {
           "title": "对几个容易低估或高估的点",
           "level": 2,
-          "start": 122,
-          "end": 131
+          "start": 126,
+          "end": 135
         },
         {
           "title": "工具与验证在哪里",
           "level": 2,
-          "start": 132,
-          "end": 137
+          "start": 136,
+          "end": 141
         }
       ],
-      "sha256": "7e50ba8a91c25b4a56255f62987bad6fdf9ba5b951d59ccb4d33bd34bfc61ecc",
-      "lines": 137,
+      "sha256": "2f2d0304927ad0e5ccbe4e457a8cbd59241c576f6099d0d244aee920d65a2ea3",
+      "lines": 141,
       "locations": [
         {
           "title": "全部运行时模块",
           "level": 2,
           "start": 12,
-          "end": 121
+          "end": 125
         },
         {
           "title": "对几个容易低估或高估的点",
           "level": 2,
-          "start": 122,
-          "end": 131
+          "start": 126,
+          "end": 135
         }
       ]
     },
@@ -551,71 +685,71 @@
           "title": "开发工具箱",
           "level": 1,
           "start": 1,
-          "end": 149
+          "end": 151
         },
         {
           "title": "安装与可选依赖",
           "level": 2,
           "start": 5,
-          "end": 21
+          "end": 23
         },
         {
           "title": "项目工作流",
           "level": 2,
-          "start": 22,
-          "end": 39
+          "start": 24,
+          "end": 41
         },
         {
           "title": "QA、自动操作与文案",
           "level": 2,
-          "start": 40,
-          "end": 53
+          "start": 42,
+          "end": 55
         },
         {
           "title": "音频裁切与循环",
           "level": 2,
-          "start": 54,
-          "end": 111
+          "start": 56,
+          "end": 113
         },
         {
           "title": "路径工坊与 SVG 绑骨",
           "level": 2,
-          "start": 112,
-          "end": 121
+          "start": 114,
+          "end": 123
         },
         {
           "title": "素材、构建、审计与 ZIP",
           "level": 2,
-          "start": 122,
-          "end": 133
+          "start": 124,
+          "end": 135
         },
         {
           "title": "验证入口",
           "level": 2,
-          "start": 134,
-          "end": 149
+          "start": 136,
+          "end": 151
         }
       ],
-      "sha256": "735ba4e109ddc430495ddf0c7ce81083136ccfb413569ae269dd263a9b412a2e",
-      "lines": 149,
+      "sha256": "7ee0db9ab71ffd5b28f4511aff2b7b287207d2706b69c9bb294a4e2bd2fe0159",
+      "lines": 151,
       "locations": [
         {
           "title": "安装与可选依赖",
           "level": 2,
           "start": 5,
-          "end": 21
+          "end": 23
         },
         {
           "title": "音频裁切与循环",
           "level": 2,
-          "start": 54,
-          "end": 111
+          "start": 56,
+          "end": 113
         },
         {
           "title": "路径工坊与 SVG 绑骨",
           "level": 2,
-          "start": 112,
-          "end": 121
+          "start": 114,
+          "end": 123
         }
       ]
     },
@@ -852,53 +986,59 @@
           "title": "开发经验参考",
           "level": 1,
           "start": 1,
-          "end": 69
+          "end": 79
+        },
+        {
+          "title": "影游里的动作、衔接与验收",
+          "level": 2,
+          "start": 7,
+          "end": 16
         },
         {
           "title": "玩家先玩明白，再逐渐发现",
           "level": 2,
-          "start": 7,
-          "end": 13
+          "start": 17,
+          "end": 23
         },
         {
           "title": "文案服务当下，开发说明留开发侧",
           "level": 2,
-          "start": 14,
-          "end": 22
+          "start": 24,
+          "end": 32
         },
         {
           "title": "人物与故事要留下没说完的部分",
           "level": 2,
-          "start": 23,
-          "end": 31
+          "start": 33,
+          "end": 41
         },
         {
           "title": "AI 开发最常见的偷懒",
           "level": 2,
-          "start": 32,
-          "end": 40
+          "start": 42,
+          "end": 50
         },
         {
           "title": "菜单、选择与原画边框",
           "level": 2,
-          "start": 41,
-          "end": 52
+          "start": 51,
+          "end": 62
         },
         {
           "title": "工程与素材",
           "level": 2,
-          "start": 53,
-          "end": 63
+          "start": 63,
+          "end": 73
         },
         {
           "title": "参考如何使用",
           "level": 2,
-          "start": 64,
-          "end": 69
+          "start": 74,
+          "end": 79
         }
       ],
-      "sha256": "de5256fcef10e4cf5a67f785c7f9f34581539b7906e1c51dad7b2b2b58388c5d",
-      "lines": 69,
+      "sha256": "89c4b2709585c72d62bcbd898604b1d8c0a10d07f0e8c70fe77a891cc0907756",
+      "lines": 79,
       "locations": []
     },
     {

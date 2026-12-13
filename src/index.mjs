@@ -13,7 +13,12 @@ export {
   paintBitmapRig,
   rig2DPlugin,
 } from "./rig-2d.mjs";
-export { rigbySvgPlugin, bindRigbySprite } from "./rigby-svg.mjs";
+export {
+  rigbySvgPlugin,
+  bindRigbySprite,
+  bindRiggedSvg,
+  readBoundSvg,
+} from "./rigby-svg.mjs";
 export { pixiRendererPlugin } from "./pixi-adapter.mjs";
 export { createRenderSurface } from "./render-surface.mjs";
 export { bindBuiltInInput, bindTopInputWindow } from "./built-in-input.mjs";
@@ -38,3 +43,18 @@ export {
 export { createReleaseMonitor, validRelease } from "./release-monitor.mjs";
 export { createProtectedAudio, openAudioPacket } from "./protected-audio.mjs";
 export { openTextTable } from "./text-table.mjs";
+export {
+  paperActor,
+  paintActor,
+  actorLayersSvg,
+  wristPair,
+  paintWristPair,
+} from "./paper-actor.mjs";
+export {
+  storyScene,
+  chooseStory,
+  storyObservationId,
+  checkStory,
+  planSceneWindow,
+  createStoryTransition,
+} from "./story-flow.mjs";

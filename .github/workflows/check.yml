@@ -43,7 +43,7 @@ jobs:
         with:
           python-version: '3.13'
       - run: npm ci --ignore-scripts
-      - run: python -m pip install -r tools/qa/requirements.txt
+      - run: python -m pip install -r tools/qa/requirements.txt -r tools/path-studio/requirements.txt
       - run: python tools/install-strong-zip-deps.py
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: npx playwright install --with-deps chromium
@@ -53,4 +53,7 @@ jobs:
           QA_PYTHON: python
       - run: npm run build
       - run: npm run test:browser
+        env:
+          QA_PYTHON: python
+          QA_TEST_RASTER: "1"
       - run: node --test tests/island-controls.optional.mjs

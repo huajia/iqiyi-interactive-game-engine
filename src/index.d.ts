@@ -408,3 +408,119 @@ export function retryResource<T>(
     document?: Document;
   },
 ): Promise<T>;
+export function bindRiggedSvg(
+  source: string,
+): ReturnType<typeof bindRigbySprite>;
+export function readBoundSvg(source: string): {
+  snapshot: unknown;
+  vectors: unknown;
+};
+export interface PaperOptions {
+  style?: "courier" | "botanist";
+  pose?: "idle" | "wave" | "carry" | "reach";
+  mood?: "smile" | "focus" | "blink" | "surprise";
+  left?: [number, number];
+  right?: [number, number];
+  look?: number;
+  tilt?: number;
+  coat?: string;
+  accent?: string;
+  hair?: string;
+  skin?: string;
+  prop?: boolean;
+}
+export interface PaperActor {
+  sockets: RigSample["sockets"];
+  misses: { id: string; error: number }[];
+  width: number;
+  height: number;
+  layers: unknown[];
+}
+export function paperActor(options?: PaperOptions): PaperActor;
+export function actorLayersSvg(actor: PaperActor): string;
+export function paintActor(
+  ctx: CanvasRenderingContext2D,
+  actor: PaperActor,
+  options?: { x?: number; y?: number; scale?: number; skip?: string[] },
+): void;
+export function wristPair(options?: {
+  first?: PaperOptions;
+  second?: PaperOptions;
+  distance?: number;
+  height?: number;
+  release?: number;
+}): {
+  a: PaperActor;
+  b: PaperActor;
+  contact: boolean;
+  error: number;
+  distance: number;
+  point: Point2D;
+};
+export function paintWristPair(
+  ctx: CanvasRenderingContext2D,
+  pair: ReturnType<typeof wristPair>,
+): void;
+export type StoryState = { node: string; flags?: string[] };
+export type StoryGraph = Record<string, Record<string, unknown>>;
+export type StoryResult = {
+  id: string;
+  from: string;
+  next: StoryState;
+  feedback: string;
+  caption: string;
+  bridge: string;
+  action?: string;
+  cut: "dissolve" | "black";
+  failed: boolean;
+  assets: string[];
+};
+export function storyScene(
+  graph: StoryGraph,
+  state: StoryState,
+): Record<string, unknown> & { choices: { id: string; label?: string }[] };
+export function chooseStory(
+  graph: StoryGraph,
+  state: StoryState,
+  id: string,
+): StoryResult;
+export function storyObservationId(state: StoryState, id: string): string;
+export interface SceneWindow {
+  files: string[];
+  nodes: string[];
+  states: number;
+  truncated: boolean;
+}
+export function planSceneWindow(
+  graph: StoryGraph,
+  state: StoryState,
+  options?: { depth?: number; maxStates?: number },
+): SceneWindow;
+export function checkStory(
+  graph: StoryGraph,
+  state: StoryState,
+  options?: { maxStates?: number; observations?: Record<string, unknown> },
+): SceneWindow & {
+  passed: boolean;
+  playbackChecked: boolean;
+  unreachable: string[];
+  findings: { code: string }[];
+  routes: { id: string; trail: string[][]; result: StoryResult }[];
+};
+export type StoryLoad = (
+  file: string,
+  options: { signal: AbortSignal; priority: "current" | "ahead" },
+) => unknown;
+export function createStoryTransition(options: {
+  load: StoryLoad;
+  ready: (
+    result: StoryResult,
+    options: { signal: AbortSignal; priority: "current"; load: StoryLoad },
+  ) => unknown;
+  enter: (result: StoryResult) => void;
+  timeout?: number;
+}): {
+  cancel(): void;
+  prefetch(plan: SceneWindow): Promise<unknown[]>;
+  switchTo(result: StoryResult): Promise<boolean>;
+};

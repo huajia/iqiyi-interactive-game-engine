@@ -147,6 +147,12 @@ export function buildDocsIndex(root = ownRoot) {
       "## 文档导航",
       "",
     );
+  if (catalog.readmeIntro)
+    lines.push(
+      "<details>",
+      "<summary>展开全部指南、章节位置与检索词</summary>",
+      "",
+    );
   for (const group of [...new Set(records.map((r) => r.group))]) {
     lines.push(
       "### " + group,
@@ -181,6 +187,7 @@ export function buildDocsIndex(root = ownRoot) {
     "代码入口：src/ 按需能力；tools/engine.mjs 工作模式；tools/qa/ 开发验收；examples/ 接入例子。docs/ 下的资料与 QA 依赖、报告不进作品上传包。",
     "",
   );
+  if (catalog.readmeIntro) lines.push("</details>", "");
   const data = {
     schema: 1,
     catalogSha256: hash(fs.readFileSync(catalogPath)),

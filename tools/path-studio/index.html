@@ -267,17 +267,16 @@
     </div>
     <p id="status" role="status">导入一张图片。留空选区可提取整张图。</p>
     <section class="panel" style="padding: 14px">
-      <h2>分层 SVG 自动绑骨</h2>
+      <h2>单张角色图自动绑骨</h2>
       <p class="note">
-        导入已有命名部件的 SVG，导出可继续编辑的 Rigby
-        工程；请检查骨骼、权重和遮挡。
+        导入命名分层 SVG，或试用正面 Q 版全身图自动拆分。平面图请留纯色或透明背景，露出双手和双脚。关节由程序估算，导出后请复核。
       </p>
       <input
         id="rigfile"
         type="file"
-        accept="image/svg+xml,.svg"
-        aria-label="导入分层SVG"
-      /><button id="rigout">导出绑骨工程</button>
+        accept="image/svg+xml,.svg,image/png,image/webp,image/jpeg"
+        aria-label="导入角色图"
+      /><select id="rigformat" aria-label="绑骨文件格式"><option value="svg">单张 SVG</option><option value="rigby">Rigby 工程</option></select><button id="rigout">自动绑骨并导出</button>
       <p id="rigstatus" role="status"></p>
     </section>
   </main>
@@ -612,27 +611,30 @@
       .catch(() => {});
   </script>
   <script type="module">
+    import { boundSvg } from "/tools/path-studio/bound-svg.mjs";
     import { autoRigSvg } from "/tools/path-studio/autorig-svg.mjs";
     const button = document.getElementById("rigout"),
       status = document.getElementById("rigstatus");
     button.onclick = async () => {
       const file = document.getElementById("rigfile").files[0];
       if (!file) {
-        status.textContent = "先选择分层 SVG";
+        status.textContent = "先选择角色图";
         return;
       }
       button.disabled = true;
       try {
-        const result = await autoRigSvg(file);
+        status.textContent="正在拆分图层并计算关节…";
+        const svg = document.getElementById("rigformat").value==="svg";
+        const result = await autoRigSvg(file,{archive:!svg});
         const url = URL.createObjectURL(
-          new Blob([result.bytes], { type: "application/octet-stream" }),
+          new Blob([svg ? boundSvg(result) : result.bytes], { type: svg?"image/svg+xml":"application/octet-stream" }),
         );
         const link = document.createElement("a");
         link.href = url;
-        link.download = file.name.replace(/\.svg$/i, "") + ".rigby";
+        link.download = file.name.replace(/\.(svg|png|jpe?g|webp)$/i, "") + (svg?".rig.svg":".rigby");
         link.click();
         setTimeout(() => URL.revokeObjectURL(url), 30000);
-        status.textContent = "已导出，请在 Rigby 编辑器检查动作。";
+        status.textContent = "已导出 "+result.report.bones.length+" 根骨骼，请复核关节和遮挡。";
       } catch (error) {
         status.textContent = error.message;
       } finally {

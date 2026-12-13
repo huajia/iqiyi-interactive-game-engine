@@ -30,3 +30,5 @@ The local preview tool can fetch the pinned iQIYI creator preview implementation
 [Sculta 0.4.6](https://www.npmjs.com/package/sculta-3d/v/0.4.6) is a separately installed authoring tool developed by [wrong-nebula](https://github.com/wrong-nebula/sculta). Follow the upstream repository for updates. Its package declares GPL-3.0-or-later and includes its own LICENSE. The repository includes an adapter, a sample script and a file hash manifest. The Sculta package and WASM binary stay outside the repository and the island build.
 
 Video quality checks use the user's local FFmpeg and FFprobe executables with [libvmaf](https://github.com/Netflix/vmaf). No codec binaries, scoring models or test footage are distributed here.
+
+The original Lantern Letter demo, its character drawings and the generated example artwork are provided under the root MIT license. The browser player uses the Rigby2D components listed above and retains their MIT notice. Optional single-image splitting uses locally installed OpenCV and NumPy. No trained model or third-party image is included in that feature.

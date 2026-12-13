@@ -1,16 +1,33 @@
-# 神犬大黄狗
+# 神犬大黄狗 · 互动影游引擎
 
-**用 JavaScript 做互动影游和浏览器小游戏。** 从角色出图、分支切场到压缩验收，按项目需要选用模块。原有播放器、画布和存档都可以继续用。
+**用 JavaScript 制作爱奇艺互动影游和浏览器小游戏。** 引擎能记住玩家的选择，提前加载下一场，在切场前显示选择的结果，还能逐帧检查视频压缩后的画质。项目由社区独立开发，与爱奇艺官方无隶属关系。
 
-**[试玩《灯塔来信》](https://huajia.github.io/shenquan-dahuanggou/lantern/)**　·　[试玩《养一个岛》](https://huajia.github.io/shenquan-dahuanggou/)　·　[下载正式版](https://github.com/huajia/shenquan-dahuanggou/releases/latest)
+## 用爱奇艺 App 扫码体验三部作品
 
-[![灯塔来信。邮差拿着一封信站在码头，远处是即将点亮的灯塔。](docs/images/lantern.png)](https://huajia.github.io/shenquan-dahuanggou/lantern/)
+**请用爱奇艺 App 内的「扫一扫」扫下方二维码。** 点击二维码可放大。点击封面会打开分享页，网页里无法直接游玩。
 
-## 玩家刚交出去的信，下一场还在谁手里？
+<table>
+<tr>
+  <td align="center"><a href="https://m.iqiyi.com/m5/interactive/channel.html?shareId=NzUzNDQ0MjkzMjY2NDU3MA%3D%3D&amp;tvid=7534442932664570&amp;type=0&amp;rpage=sharepage_new&amp;v=MTg0MjQ5MTAyNQ%3D%3D&amp;social_platform=wechat_friend"><img src="docs/images/iqiyi-anxin.png" width="180" alt="安欣的潜入:狂飙 封面"><br><strong>安欣的潜入:狂飙</strong></a></td>
+  <td align="center"><a href="https://m.iqiyi.com/m5/interactive/channel.html?shareId=NDg1NjgxMzM1ODczNDU3MA%3D%3D&amp;tvid=4856813358734570&amp;type=0&amp;rpage=sharepage_new&amp;v=MTg0MjQ5MTAyNQ%3D%3D&amp;social_platform=wechat_friend"><img src="docs/images/iqiyi-panda.png" width="180" alt="熊猫有忧虑 封面"><br><strong>熊猫有忧虑</strong></a></td>
+  <td align="center"><a href="https://m.iqiyi.com/m5/interactive/channel.html?shareId=NzI3MDUzMDM3MTI5NDU3MA%3D%3D&amp;tvid=7270530371294570&amp;type=0&amp;rpage=sharepage_new&amp;v=MTg0MjQ5MTAyNQ%3D%3D&amp;social_platform=wechat_friend"><img src="docs/images/iqiyi-suwuming.png" width="180" alt="狠狠控制苏无名 封面"><br><strong>狠狠控制苏无名</strong></a></td>
+</tr>
+<tr>
+  <td align="center"><a href="docs/images/qr-anxin.png"><img src="docs/images/qr-anxin.png" width="180" alt="用爱奇艺 App 扫码玩《安欣的潜入:狂飙》"></a></td>
+  <td align="center"><a href="docs/images/qr-panda.png"><img src="docs/images/qr-panda.png" width="180" alt="用爱奇艺 App 扫码玩《熊猫有忧虑》"></a></td>
+  <td align="center"><a href="docs/images/qr-suwuming.png"><img src="docs/images/qr-suwuming.png" width="180" alt="用爱奇艺 App 扫码玩《狠狠控制苏无名》"></a></td>
+</tr>
+</table>
 
-试着把《灯塔来信》玩两次。第一次把信交给园丁，第二次自己拿着信去敲门。两条路都会到灯塔，门前出现的人、手中的信和能做的事却不同。
+## 在浏览器试玩开源示例
 
-做影游时，镜头单看可能都对，连着玩却会出问题。玩家交出了道具，下一幕又凭空拿回来。画面还在加载，第一句台词已经播完。选项改变了存档，玩家却没看到结果。**在《灯塔来信》里，玩家选定交信后，邮差才把信递出去。下个镜头，信就在园丁手中。**
+**[玩《灯塔来信》](https://huajia.github.io/iqiyi-interactive-game-engine/lantern/)**　·　[玩《养一个岛》](https://huajia.github.io/iqiyi-interactive-game-engine/)　·　[查看示例源码](examples/lantern)　·　[下载最新源码](https://github.com/huajia/iqiyi-interactive-game-engine/archive/refs/heads/main.zip)
+
+[![灯塔来信。邮差拿着一封信站在码头，远处是即将点亮的灯塔。](docs/images/lantern.png)](https://huajia.github.io/iqiyi-interactive-game-engine/lantern/)
+
+### 玩家刚交出去的信，下一场还在谁手里？
+
+先把信交给园丁，再重玩一次，选自己去敲门。两条路都通往灯塔。第一次，园丁已经拿着信等在门前。第二次，守灯人会向你要凭证。试完可以直接改[这四个剧情节点](examples/lantern/story.mjs)。
 
 | 玩家遇到的问题 | 开发时怎么处理 |
 | --- | --- |
@@ -19,7 +36,7 @@
 | 新画面没出来，字幕已经走了 | [切场预加载](src/story-flow.mjs)提前准备可达分支。等新场景首帧能画出来再交接，过期的请求不能把玩家拉回上一条路。 |
 | 想补一个递信、招手的小动作，没必要再做一段视频 | 把角色做成[一张绑好骨骼的 SVG](docs/paper-actor.md)，随动作、表情和手腕位置实时绘制。 |
 | 视频压小后，想知道具体哪几秒变糊 | [画质插件](docs/video-quality.md)按显示区域逐帧对照母片，列出低分时间、退步片段和音轨变化。 |
-| 上传限 20 MB，想知道还剩多少空间 | 提供最终 ZIP，插件逐文件核对后按整个压缩包的实际字节计算余量。没打包时会明确标为估算。 |
+| 最终 ZIP 限 20 MB，想知道还剩多少空间 | 提供最终 ZIP，插件逐文件核对后按整个压缩包的实际字节计算余量。没打包时会明确标为估算。 |
 
 ## 一张图里带着骨骼
 
@@ -37,6 +54,19 @@ npm run lantern
 ```
 
 浏览器会打开《灯塔来信》。改[剧本](examples/lantern/story.mjs)可以试不同条件，改[播放器](examples/lantern/play.mjs)可以接自己的画面和声音。这个短例子使用程序绘制的场景和真实绑骨 SVG。接入视频时，首帧是否已解码由你的播放器提供。
+
+### 用爱奇艺预览组件检查构建结果
+
+```sh
+npm run build:lantern
+npm run view:lantern
+```
+
+打开终端里的地址，选择“官方预览组件”。首次使用需要联网。预览直接读取构建结果，无须登录或上传。安装[自动检查所需的依赖](docs/story-flow.md#自动走完四条路线)后，运行 `npm run qa:lantern`，检查横竖屏下四条路线的选择反馈、后续选项和结局。
+
+[构建、替换素材与打包说明](docs/story-flow.md#构建和预览爱奇艺影游示例)　·　[项目配置](examples/lantern/project.json)　·　[本地预览的适用范围](docs/official-preview.md)
+
+### 从一张图做一个角色
 
 要用一张 PNG 做出带骨骼的 SVG，再安装以下开发依赖。也可用 `npm run path-studio` 打开图形界面。
 
@@ -56,9 +86,9 @@ npm run actor -- work/my-actor.svg examples/lantern/flat.png
 
 ## 测试、许可与维护
 
-`npm test` 运行常规测试，`npm run build` 构建小岛，`node tools/build-lantern.mjs` 构建影游示例。可选依赖与浏览器测试见[开发工具箱](docs/toolbox.md)。
+`npm test` 运行常规测试，`npm run build` 构建小岛，`npm run build:lantern` 构建并检查影游示例。可选依赖与浏览器测试见[开发工具箱](docs/toolbox.md)。
 
-本仓库原创代码和自有示例素材采用 [MIT](LICENSE)。Rigby2D、Little City 等组件保留[各自许可](THIRD_PARTY_NOTICES.md)。欢迎提交可复现的 Issue 和范围明确的 PR，维护方式见[贡献说明](CONTRIBUTING.md)。
+本仓库原创代码和自有示例素材采用 [MIT](LICENSE)。三部爱奇艺作品及其封面仅作展示，相关权利归各自权利人，未随示例授权。Rigby2D、Little City 等组件保留[各自许可](THIRD_PARTY_NOTICES.md)。[查看正式版本](https://github.com/huajia/iqiyi-interactive-game-engine/releases)。欢迎提交可复现的 Issue 和范围明确的 PR，维护方式见[贡献说明](CONTRIBUTING.md)。
 
 ## 文档导航
 
@@ -69,7 +99,7 @@ npm run actor -- work/my-actor.svg examples/lantern/flat.png
 
 | 文档与路径 | 摘要：何时看 | 快速定位 | 检索词 |
 |---|---|---|---|
-| [story-flow.md](docs/story-flow.md) | 用灯塔来信检查分支汇合、首帧切换和选择反馈。 | `写分支和交接` L5–24；`先准备首帧再切场` L25–34；`检查选择是否兑现` L35–42 | 剧情、衔接、选择、预加载、首帧、QA |
+| [story-flow.md](docs/story-flow.md) | 用《灯塔来信》检查分支衔接和选择反馈，构建后在爱奇艺预览组件中走完四条路线。 | `写分支和交接` L5–24；`先准备首帧再切场` L25–34；`检查选择是否兑现` L35–42；`构建和预览爱奇艺影游示例` L43–73 | 剧情、衔接、选择、预加载、首帧、QA |
 | [paper-actor.md](docs/paper-actor.md) | 从参数、分层图或单张角色图生成带骨骼的 SVG，并在画布播放。 | `从一张图开始` L5–27；`让角色动起来` L28–47；`交付前看四处` L74–77 | 人物、拆图、SVG、Rigby、绑骨、IK |
 
 ### 工具接入
@@ -78,7 +108,7 @@ npm run actor -- work/my-actor.svg examples/lantern/flat.png
 |---|---|---|---|
 | [video-quality.md](docs/video-quality.md) | 逐帧比较可见画面，定位低分时刻，核对音轨和最终 ZIP 大小。 | `准备清单` L5–24；`运行与读分` L25–40；`接入自动验收` L41–48 | 画质、VMAF、SSIM、FFmpeg、ZIP、video-quality |
 | [sculta.md](docs/sculta.md) | 接入 wrong-nebula 的 Sculta，用信标示例导出模型、预览图和网格。 | `安装和试跑` L5–16；`在制作脚本中调用` L17–37；`跟进上游更新` L38–43 | Sculta、3D、建模、GLB、网格 |
-| [official-preview.md](docs/official-preview.md) | 官方网页预览组件、ZIP校验和Service Worker在本地运行，无须登录上传，自动QA与iPhone/iPad横竖屏。 | `使用` L3–14；`实际复用的代码` L15–27；`自动 QA` L28–47；`范围` L48–53 | 官方预览、本地预览、Service Worker、ZIP、iPhone、iPad、QA |
+| [official-preview.md](docs/official-preview.md) | 官方网页预览组件、ZIP校验和Service Worker在本地运行，无须登录上传，自动QA与iPhone/iPad横竖屏。 | `使用` L3–19；`实际复用的代码` L20–32；`自动 QA` L33–52；`范围` L53–58 | 官方预览、本地预览、Service Worker、ZIP、iPhone、iPad、QA |
 | [platform-capability-warnings.md](docs/platform-capability-warnings.md) | 爱奇艺目标能力范围与IndexedDB启动读取预警，包外报告及源码位置，保留通用浏览器目标。 | `何时启用` L3–16；`IndexedDB启动风险` L17–26；`报告与范围` L27–37 | IndexedDB、权限、启动卡顿、预警、warnings、iqiyi |
 | [startup-performance.md](docs/startup-performance.md) | 引擎启动分段诊断、重复尺寸过滤、起始画质、分批准备、位图快照与经典脚本按需加载。 | `公共引擎更新` L3–22；`经典脚本按需加载` L23–45；`开发侧启动采集` L46–63；`验证边界` L64–69 | 启动、首屏、FCP、长任务、initialLevel、分片、位图、取消 |
 | [content-data-and-updates.md](docs/content-data-and-updates.md) | 文字与声音AES封装、Vite资源版本清单、安全更新提示与小岛真实接入。 | `文字与声音数据` L3–30；`内容地址与更新检测` L31–56 | AES、Base64、版本、缓存、声音、台词、release.json、Vite、资源更新 |

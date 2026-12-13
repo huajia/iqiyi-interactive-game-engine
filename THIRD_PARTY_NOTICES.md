@@ -2,6 +2,8 @@
 
 Original framework code, documentation, island gameplay and the island artwork included here are released by huajia under the root MIT license. The island artwork belongs to the maintainer; this release does not grant rights to unrelated commercial works or real people's likenesses.
 
+The three cover images (`docs/images/iqiyi-*.png`) identify works available on iQIYI. They are displayed for reference only. Their respective rights holders retain the artwork and character rights. The repository's MIT license does not cover these images or the linked works.
+
 Vendored components retain their own notices and are not relicensed by the root license:
 
 | Component   | Source / version                                                                                                                    | License                         | Included notice                                              |

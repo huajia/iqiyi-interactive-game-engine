@@ -21,7 +21,7 @@ let state = start,
 const observations = Object.create(null);
 function load(file, { signal }) {
   if (cache.has(file)) return cache.get(file);
-  return fetch(new URL(file, import.meta.url), { signal }).then(
+  return fetch(new URL(file, document.baseURI), { signal }).then(
     async (response) => {
       if (!response.ok) throw Error("角色资源载入失败");
       const sprite = bindRiggedSvg(await response.text());
@@ -273,7 +273,7 @@ async function pick(id) {
 export function readPlayback() {
   return structuredClone({ state, observations, busy });
 }
-await pick(null);
+void pick(null);
 const host = new FrameHost({
   draw: render,
   policy: () => ({ fps: 30, covered: document.hidden, idleMs: 200 }),

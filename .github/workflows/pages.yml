@@ -1,4 +1,4 @@
-name: Play island on GitHub Pages
+name: Publish both games on GitHub Pages
 on:
   push:
     branches: [main]
@@ -32,7 +32,7 @@ jobs:
       - run: npm run docs:check
       - run: npm run build
       - run: npm run platform:check
-      - run: node tools/build-lantern.mjs
+      - run: npm run build:lantern
       - run: |
           mkdir -p work/pages
           cp -R dist/island/. work/pages/
@@ -41,7 +41,7 @@ jobs:
         with:
           path: work/pages
   deploy:
-    if: github.repository == 'huajia/shenquan-dahuanggou'
+    if: github.repository == 'huajia/iqiyi-interactive-game-engine'
     needs: build
     runs-on: ubuntu-latest
     permissions:

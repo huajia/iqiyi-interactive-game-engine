@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "catalogSha256": "6fddea00f6df5cae4cd7e8bb39779478b17ecb32e3960007a32c6fb559d1f6f5",
+  "catalogSha256": "d3f845d5a155c49e07a1594bf9fbb35e77e265832b95e818babd51f8f7ba42b9",
   "documents": [
     {
       "path": "docs/story-flow.md",
       "group": "互动影游",
-      "summary": "用灯塔来信检查分支汇合、首帧切换和选择反馈。",
+      "summary": "用《灯塔来信》检查分支衔接和选择反馈，构建后在爱奇艺预览组件中走完四条路线。",
       "keywords": [
         "剧情",
         "衔接",
@@ -19,7 +19,7 @@
           "title": "从一个选择走到下一场",
           "level": 1,
           "start": 1,
-          "end": 42
+          "end": 73
         },
         {
           "title": "写分支和交接",
@@ -38,10 +38,28 @@
           "level": 2,
           "start": 35,
           "end": 42
+        },
+        {
+          "title": "构建和预览爱奇艺影游示例",
+          "level": 2,
+          "start": 43,
+          "end": 73
+        },
+        {
+          "title": "自动走完四条路线",
+          "level": 3,
+          "start": 56,
+          "end": 67
+        },
+        {
+          "title": "换成自己的作品",
+          "level": 3,
+          "start": 68,
+          "end": 73
         }
       ],
-      "sha256": "781c73d531b27bc016f46c064abff109e6c818e6b83fb714f53723ec1213fbab",
-      "lines": 42,
+      "sha256": "cbd2281ebfa9a9dd49e0cec993d857baef51d36e1b878184c81c8c484aae8015",
+      "lines": 73,
       "locations": [
         {
           "title": "写分支和交接",
@@ -60,6 +78,12 @@
           "level": 2,
           "start": 35,
           "end": 42
+        },
+        {
+          "title": "构建和预览爱奇艺影游示例",
+          "level": 2,
+          "start": 43,
+          "end": 73
         }
       ]
     },
@@ -266,31 +290,31 @@
           "title": "官方预览代码在本地运行",
           "level": 1,
           "start": 1,
-          "end": 53
+          "end": 58
         },
         {
           "title": "使用",
           "level": 2,
           "start": 3,
-          "end": 14
+          "end": 19
         },
         {
           "title": "实际复用的代码",
           "level": 2,
-          "start": 15,
-          "end": 27
+          "start": 20,
+          "end": 32
         },
         {
           "title": "自动 QA",
           "level": 2,
-          "start": 28,
-          "end": 47
+          "start": 33,
+          "end": 52
         },
         {
           "title": "范围",
           "level": 2,
-          "start": 48,
-          "end": 53
+          "start": 53,
+          "end": 58
         }
       ],
       "keywords": [
@@ -302,32 +326,32 @@
         "iPad",
         "QA"
       ],
-      "sha256": "43ed38651b5c80ce04843bf56ca964be1e5c49a3c08e8a5f23f02ecdbdb889ce",
-      "lines": 53,
+      "sha256": "c42ff6984fcad676c3374032cfab4ee6e916a279f135623b2e35b15919a1bf28",
+      "lines": 58,
       "locations": [
         {
           "title": "使用",
           "level": 2,
           "start": 3,
-          "end": 14
+          "end": 19
         },
         {
           "title": "实际复用的代码",
           "level": 2,
-          "start": 15,
-          "end": 27
+          "start": 20,
+          "end": 32
         },
         {
           "title": "自动 QA",
           "level": 2,
-          "start": 28,
-          "end": 47
+          "start": 33,
+          "end": 52
         },
         {
           "title": "范围",
           "level": 2,
-          "start": 48,
-          "end": 53
+          "start": 53,
+          "end": 58
         }
       ]
     },
@@ -946,7 +970,7 @@
           "end": 56
         }
       ],
-      "sha256": "512583bd7f8535914eab1511a71e48da113e18c50d91f7027c628deefc61ecae",
+      "sha256": "2b2ebbf6c4af8bb5e06b02ef34fabf7032b79f40b6702f85f453171329d39f79",
       "lines": 56,
       "locations": [
         {

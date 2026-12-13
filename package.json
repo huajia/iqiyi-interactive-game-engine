@@ -2,13 +2,13 @@
   "name": "shenquan-dahuanggou",
   "version": "0.5.1",
   "private": true,
-  "description": "神犬大黄狗：从小游戏开发实践整理的模块、工具与经验，附完整小岛示例",
+  "description": "神犬大黄狗 · 支持爱奇艺互动影游和浏览器小游戏的独立 JavaScript 开源引擎",
   "type": "module",
   "license": "MIT",
   "author": "huajia",
   "repository": {
     "type": "git",
-    "url": "https://github.com/huajia/shenquan-dahuanggou.git"
+    "url": "https://github.com/huajia/iqiyi-interactive-game-engine.git"
   },
   "exports": {
     ".": {
@@ -44,6 +44,9 @@
     "pretest:browser": "node tools/prepare-work.mjs",
     "view": "node tools/preview.mjs --project examples/island/project.json",
     "lantern": "vite --host 127.0.0.1 --open /examples/lantern/",
+    "build:lantern": "node tools/engine.mjs preview --project examples/lantern/project.json",
+    "view:lantern": "node tools/preview.mjs --project examples/lantern/project.json",
+    "qa:lantern": "node tools/qa/cli.mjs run --project examples/lantern/project.json",
     "actor": "node tools/paper-actor.mjs"
   },
   "devDependencies": {

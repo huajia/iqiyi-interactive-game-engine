@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "root": "../..",
+  "target": "iqiyi",
+  "runtime": "dist/lantern",
+  "reports": "work/lantern-workflow",
+  "delivery": "delivery",
+  "versionFile": "package.json",
+  "build": {
+    "script": "tools/build-lantern.mjs",
+    "args": []
+  },
+  "pack": {
+    "script": "tools/pack.mjs",
+    "args": ["dist/lantern", "delivery/lantern.zip", "--profile", "iqiyi"]
+  },
+  "testArgs": ["--test", "tests/story-flow.test.mjs"],
+  "qa": {
+    "config": "examples/lantern/qa.json"
+  }
+}

@@ -87,6 +87,46 @@
       font-size: 13px;
       color: #abd2da;
     }
+    @media (orientation: landscape) and (max-height: 640px) {
+      main {
+        display: grid;
+        width: min(94vw, 980px);
+        grid-template-columns: minmax(0, 1fr) minmax(260px, 1fr);
+        grid-template-rows: auto auto auto 1fr;
+        column-gap: 3vw;
+        padding: 8px 0;
+        font-size: clamp(14px, 2vw, 17px);
+      }
+      header {
+        grid-area: 1 / 1;
+      }
+      canvas {
+        grid-area: 2 / 1 / 5 / 2;
+        align-self: center;
+        justify-self: center;
+        width: min(100%, calc((100svh - 64px) * 1.62));
+        margin: 6px 0 0;
+      }
+      h1,
+      #line,
+      nav,
+      #event {
+        grid-column: 2;
+      }
+      h1 {
+        margin: 0 0 6px;
+        font-size: 24px;
+      }
+      nav {
+        margin-top: 10px;
+      }
+      button {
+        padding: 10px 6px;
+      }
+      footer {
+        display: none;
+      }
+    }
   </style>
   <main>
     <header>灯塔来信<span id="place"></span></header>

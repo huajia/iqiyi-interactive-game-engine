@@ -1,0 +1,21 @@
+{
+  "output": "work/lantern-qa",
+  "textSources": [
+    "examples/lantern/story.mjs",
+    "examples/lantern/play.mjs",
+    "examples/lantern/index.html"
+  ],
+  "browserAdapter": "examples/lantern/qa-browser.mjs",
+  "browsers": {
+    "chromium": {}
+  },
+  "viewports": [
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "trace": false,
+  "previewPage": true,
+  "hostContainers": ["official-preview", "official-device"]
+}

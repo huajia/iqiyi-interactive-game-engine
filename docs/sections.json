@@ -1,7 +1,128 @@
 {
   "schema": 1,
-  "catalogSha256": "3b4156b73cf41f0c4ef30310a0ae7f993676961f8922b30d6dd92255ae3907ca",
+  "catalogSha256": "ca12c61a4c86bf613bce9e91c61cf1004805071ec349176ac96d4774bc6fb0e7",
   "documents": [
+    {
+      "path": "docs/video-quality.md",
+      "summary": "逐帧比较可见画面，定位低分时刻，核对音轨和最终 ZIP 大小。",
+      "group": "工具接入",
+      "sections": [
+        {
+          "title": "视频画质与 ZIP 体积检查",
+          "level": 1,
+          "start": 1,
+          "end": 48
+        },
+        {
+          "title": "准备清单",
+          "level": 2,
+          "start": 5,
+          "end": 24
+        },
+        {
+          "title": "运行与读分",
+          "level": 2,
+          "start": 25,
+          "end": 40
+        },
+        {
+          "title": "接入自动验收",
+          "level": 2,
+          "start": 41,
+          "end": 48
+        }
+      ],
+      "keywords": [
+        "画质",
+        "VMAF",
+        "SSIM",
+        "FFmpeg",
+        "ZIP",
+        "video-quality"
+      ],
+      "sha256": "31b2f577754b3e59fcf9fc6cea9f0caf9b918f859a978e5939e2d922810ace8f",
+      "lines": 48,
+      "locations": [
+        {
+          "title": "准备清单",
+          "level": 2,
+          "start": 5,
+          "end": 24
+        },
+        {
+          "title": "运行与读分",
+          "level": 2,
+          "start": 25,
+          "end": 40
+        },
+        {
+          "title": "接入自动验收",
+          "level": 2,
+          "start": 41,
+          "end": 48
+        }
+      ]
+    },
+    {
+      "path": "docs/sculta.md",
+      "summary": "接入 wrong-nebula 的 Sculta，用信标示例导出模型、预览图和网格。",
+      "group": "工具接入",
+      "sections": [
+        {
+          "title": "用 Sculta 脚本生成 3D 模型",
+          "level": 1,
+          "start": 1,
+          "end": 43
+        },
+        {
+          "title": "安装和试跑",
+          "level": 2,
+          "start": 5,
+          "end": 16
+        },
+        {
+          "title": "在制作脚本中调用",
+          "level": 2,
+          "start": 17,
+          "end": 37
+        },
+        {
+          "title": "跟进上游更新",
+          "level": 2,
+          "start": 38,
+          "end": 43
+        }
+      ],
+      "keywords": [
+        "Sculta",
+        "3D",
+        "建模",
+        "GLB",
+        "网格"
+      ],
+      "sha256": "d7365b3d05b157c6a6e62323c5f9dc20631ccde8bba1db410a4d3da40cfb2d81",
+      "lines": 43,
+      "locations": [
+        {
+          "title": "安装和试跑",
+          "level": 2,
+          "start": 5,
+          "end": 16
+        },
+        {
+          "title": "在制作脚本中调用",
+          "level": 2,
+          "start": 17,
+          "end": 37
+        },
+        {
+          "title": "跟进上游更新",
+          "level": 2,
+          "start": 38,
+          "end": 43
+        }
+      ]
+    },
     {
       "path": "docs/official-preview.md",
       "summary": "官方网页预览组件、ZIP校验和Service Worker在本地运行，无须登录上传，自动QA与iPhone/iPad横竖屏。",
@@ -430,71 +551,71 @@
           "title": "开发工具箱",
           "level": 1,
           "start": 1,
-          "end": 147
+          "end": 149
         },
         {
           "title": "安装与可选依赖",
           "level": 2,
           "start": 5,
-          "end": 19
+          "end": 21
         },
         {
           "title": "项目工作流",
           "level": 2,
-          "start": 20,
-          "end": 37
+          "start": 22,
+          "end": 39
         },
         {
           "title": "QA、自动操作与文案",
           "level": 2,
-          "start": 38,
-          "end": 51
+          "start": 40,
+          "end": 53
         },
         {
           "title": "音频裁切与循环",
           "level": 2,
-          "start": 52,
-          "end": 109
+          "start": 54,
+          "end": 111
         },
         {
           "title": "路径工坊与 SVG 绑骨",
           "level": 2,
-          "start": 110,
-          "end": 119
+          "start": 112,
+          "end": 121
         },
         {
           "title": "素材、构建、审计与 ZIP",
           "level": 2,
-          "start": 120,
-          "end": 131
+          "start": 122,
+          "end": 133
         },
         {
           "title": "验证入口",
           "level": 2,
-          "start": 132,
-          "end": 147
+          "start": 134,
+          "end": 149
         }
       ],
-      "sha256": "b69e2370414f8f5f47f04b9b987dfb143da29c64fcc8234b2dd76d3187cfdea9",
-      "lines": 147,
+      "sha256": "735ba4e109ddc430495ddf0c7ce81083136ccfb413569ae269dd263a9b412a2e",
+      "lines": 149,
       "locations": [
         {
           "title": "安装与可选依赖",
           "level": 2,
           "start": 5,
-          "end": 19
+          "end": 21
         },
         {
           "title": "音频裁切与循环",
           "level": 2,
-          "start": 52,
-          "end": 109
+          "start": 54,
+          "end": 111
         },
         {
           "title": "路径工坊与 SVG 绑骨",
           "level": 2,
-          "start": 110,
-          "end": 119
+          "start": 112,
+          "end": 121
         }
       ]
     },

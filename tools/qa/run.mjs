@@ -106,6 +106,28 @@ export async function runQuality(
     report: "media-encoding.json",
     scope: media.scope,
   };
+  if (config.qa?.videoQuality !== undefined) {
+    try {
+      const { runVideoQuality } = await import("./video-quality.mjs");
+      const quality = runVideoQuality({ root, config });
+      report.videoQuality = {
+        passed: quality.passed,
+        summary: quality.summary,
+        budget: quality.budget,
+        report: quality.report,
+      };
+      for (const f of quality.findings)
+        findings.push(
+          issue("VIDEO_" + f.code, f.severity, f.detail, { file: f.file }),
+        );
+      if (quality.unlisted)
+        report.gaps.push(
+          quality.unlisted + " MP4 files outside video-quality scope",
+        );
+    } catch (error) {
+      findings.push(issue("VIDEO_CHECK_FAILED", "error", error.message));
+    }
+  }
   if (options.contractAdapter) {
     try {
       const module = await import(

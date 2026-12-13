@@ -7,6 +7,8 @@
 | 用途                           | 安装                                                          | 运行环境                                 |
 | ------------------------------ | ------------------------------------------------------------- | ---------------------------------------- |
 | 构建、静态审计、文案与规则检查 | `npm ci --ignore-scripts`                                     | Node                                     |
+| [Sculta 脚本建模](sculta.md) | 依照指南单独安装 sculta-3d 0.4.6 | Node 24+ |
+| [视频画质与 ZIP 检查](video-quality.md) | Python 标准库、FFmpeg 和 FFprobe | Node + Python 3.10+，需 libvmaf |
 | 浏览器 QA                      | `npx playwright install chromium`                             | Node + Playwright Chromium               |
 | 图集、菜单切图、媒体与音频     | `python -m pip install -r tools/qa/requirements.txt`          | Python 3.12+；音视频另需 FFmpeg、FFprobe |
 | 字体子集                       | `python -m pip install -r tools/font-requirements.txt`        | Python                                   |

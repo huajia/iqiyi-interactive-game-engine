@@ -24,3 +24,9 @@ Optional content-data encryption uses @noble/ciphers 2.4.0 under MIT, installed 
 # Optional official preview runtime
 
 The local preview tool can fetch the pinned iQIYI creator preview implementation and its Vue/icon dependencies directly from their upstream static URLs. These downloaded files remain under ignored `work/official-preview-runtime/`; they are not distributed by this repository or included in uploaded works. Their original ownership and licenses apply. The provenance manifest records source URLs, hashes, dependency extraction and the local header image URL adjustment. This repository's MIT license does not relicense those upstream files. See [the preview guide](docs/official-preview.md).
+
+# Optional authoring and video analysis tools
+
+[Sculta 0.4.6](https://www.npmjs.com/package/sculta-3d/v/0.4.6) is a separately installed authoring tool developed by [wrong-nebula](https://github.com/wrong-nebula/sculta). Follow the upstream repository for updates. Its package declares GPL-3.0-or-later and includes its own LICENSE. The repository includes an adapter, a sample script and a file hash manifest. The Sculta package and WASM binary stay outside the repository and the island build.
+
+Video quality checks use the user's local FFmpeg and FFprobe executables with [libvmaf](https://github.com/Netflix/vmaf). No codec binaries, scoring models or test footage are distributed here.

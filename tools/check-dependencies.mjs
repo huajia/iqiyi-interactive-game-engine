@@ -11,6 +11,27 @@ export function checkDependencies({
   lock = null,
   hashes = true,
 } = {}) {
+  if (!lock && groups.includes("sculta")) {
+    const modelLock = JSON.parse(
+      fs.readFileSync(path.join(root, "tools/sculta.lock.json"), "utf8"),
+    );
+    const model = checkDependencies({
+      root,
+      groups: ["sculta"],
+      lock: modelLock,
+      hashes,
+    });
+    const other = groups.filter((group) => group !== "sculta");
+    if (!other.length) return model;
+    const base = checkNpmDependencies(root, other);
+    return {
+      passed: base.passed && model.passed,
+      groups,
+      checked: [...base.checked, ...model.checked],
+      issues: [...base.issues, ...model.issues],
+      scope: base.scope + " Sculta: " + model.scope,
+    };
+  }
   if (!lock) return checkNpmDependencies(root, groups);
   const issues = [],
     checked = [];
@@ -72,7 +93,8 @@ export function checkDependencies({
           ...failure,
           group,
           name: pkg.name,
-          install: "python " + spec.install[0],
+          install:
+            group === "sculta" ? spec.install[0] : "python " + spec.install[0],
         });
     }
   }

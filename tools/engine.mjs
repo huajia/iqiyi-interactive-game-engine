@@ -17,6 +17,7 @@ export const modes = Object.freeze({
   view: "打开可操作的本机设备与容器预览，不构建或导包",
   verify: "运行项目测试，再审计当前产物，不生成ZIP",
   qa: "自动通关、界面、资源与性能验收，不生成上传包",
+  "video-quality": "检查视频可见区域、音轨和 ZIP 体积，只写报告",
   audit: "只审计当前产物，不生成ZIP",
   release: "校验真实大版本记录后构建、审计、打包",
   archive: "加密已有交付文件，不生成上传ZIP",
@@ -130,7 +131,7 @@ export async function runEngine(
   if (mode === "help" || mode === "--help") {
     print({
       usage:
-        "node tools/engine.mjs MODE --project examples/island/project.json [--dry-run] [--milestone FILE]",
+        "node tools/engine.mjs MODE --project examples/island/project.json [--dry-run] [--milestone FILE] [--plan VIDEO_PLAN]",
       modes,
     });
     return;
@@ -138,7 +139,15 @@ export async function runEngine(
   if (!Object.hasOwn(modes, mode)) throw Error("Unknown mode: " + mode);
   let documentation = null;
   if (
-    ["doctor", "preview", "verify", "qa", "audit", "release"].includes(mode)
+    [
+      "doctor",
+      "preview",
+      "verify",
+      "qa",
+      "video-quality",
+      "audit",
+      "release",
+    ].includes(mode)
   ) {
     documentation = checkDocsIndex();
     if (!documentation.passed) {
@@ -164,6 +173,7 @@ export async function runEngine(
         "--milestone",
         "--input",
         "--output",
+        ...(mode === "video-quality" ? ["--plan"] : []),
       ].includes(key) ||
       options[key] !== undefined
     )
@@ -208,6 +218,16 @@ export async function runEngine(
     version = JSON.parse(
       fs.readFileSync(within(root, config.versionFile), "utf8"),
     ).version;
+  if (mode === "video-quality") {
+    const { runVideoQuality } = await import("./qa/video-quality.mjs");
+    const result = runVideoQuality({ root, config }, options["--plan"], {
+      dryRun: !!options["--dry-run"],
+    });
+    print(result);
+    if (!result.dryRun && !result.passed)
+      throw Error("Video quality checks failed. See " + result.report);
+    return;
+  }
   if (mode === "view") {
     const { createPreviewServer } = await import("./preview.mjs");
     const preview = createPreviewServer({

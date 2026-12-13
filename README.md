@@ -10,6 +10,21 @@ Shenquan Dahuanggou · 从小游戏实践整理的开发框架
 
 这是一套按需引入的 JavaScript 模块与开发工具。你可以阅读、复制、修改核心代码，并放进自己的项目。原有代码和本次公开的自有素材采用 [MIT](LICENSE)；第三方部分保留[各自许可](THIRD_PARTY_NOTICES.md)。
 
+## 这套工具能做什么
+
+你可以用它搭建浏览器小游戏，管理画面刷新、资源加载和存档，也可以只用其中一个开发工具检查手头的项目。
+
+| 想解决的问题 | 可以怎么做 |
+| --- | --- |
+| **视频压小了，哪几秒最糊？** | [画质检查插件](docs/video-quality.md)把新版、旧版分别和母片逐帧比较，可按播放器实际显示的区域评分。报告列出低分镜头和具体秒数，方便直接回看。 |
+| **上传限 20 MB，到底还剩多少空间？** | 提供最终 ZIP 后，插件核对包内文件与当前版本是否一致，再按整个 ZIP 的实际大小计算余量。还没打包时会单独标明估算值。 |
+| **能用几行脚本做个 3D 模型吗？** | 通过[Sculta 接入示例](docs/sculta.md)，把文本脚本转成 GLB 模型、PNG 预览和可读取的网格数据。可以从[六部件信标](examples/sculta/beacon.sculta)开始，改尺寸、颜色或部件位置再导出。 |
+| **换到手机画幅，按钮还能点到吗？** | [本地预览](docs/official-preview.md)可以切换手机、平板与横竖屏，在浏览器里实际操作构建产物，也能让自动测试跑同一套界面。 |
+
+**关于 Sculta**　[Sculta](https://github.com/wrong-nebula/sculta) 是 **wrong-nebula** 独立开发的开源 3D 建模项目。本仓库提供接入工具和示例，已用 0.4.6 测试。长期使用请到[原作者的 GitHub 仓库](https://github.com/wrong-nebula/sculta)查看新版本、文档和升级说明。
+
+以上工具在开发机上使用。仅需试玩时，直接打开页面顶部的链接即可。
+
 ## 在本机跑完整示例
 
 需要 Node 22.12+，推荐 Node 24。运行时模块在浏览器执行，Node 用于开发和构建。
@@ -73,11 +88,13 @@ import {FrameHost, SceneScope, ResourcePool, PluginRegistry} from './src/index.m
 
 | 文档与路径 | 摘要：何时看 | 快速定位 | 检索词 |
 |---|---|---|---|
+| [video-quality.md](docs/video-quality.md) | 逐帧比较可见画面，定位低分时刻，核对音轨和最终 ZIP 大小。 | `准备清单` L5–24；`运行与读分` L25–40；`接入自动验收` L41–48 | 画质、VMAF、SSIM、FFmpeg、ZIP、video-quality |
+| [sculta.md](docs/sculta.md) | 接入 wrong-nebula 的 Sculta，用信标示例导出模型、预览图和网格。 | `安装和试跑` L5–16；`在制作脚本中调用` L17–37；`跟进上游更新` L38–43 | Sculta、3D、建模、GLB、网格 |
 | [official-preview.md](docs/official-preview.md) | 官方网页预览组件、ZIP校验和Service Worker在本地运行，无须登录上传，自动QA与iPhone/iPad横竖屏。 | `使用` L3–14；`实际复用的代码` L15–27；`自动 QA` L28–47；`范围` L48–53 | 官方预览、本地预览、Service Worker、ZIP、iPhone、iPad、QA |
 | [platform-capability-warnings.md](docs/platform-capability-warnings.md) | 爱奇艺目标能力范围与IndexedDB启动读取预警，包外报告及源码位置，保留通用浏览器目标。 | `何时启用` L3–16；`IndexedDB启动风险` L17–26；`报告与范围` L27–37 | IndexedDB、权限、启动卡顿、预警、warnings、iqiyi |
 | [startup-performance.md](docs/startup-performance.md) | 引擎启动分段诊断、重复尺寸过滤、起始画质、分批准备、位图快照与经典脚本按需加载。 | `公共引擎更新` L3–22；`经典脚本按需加载` L23–45；`开发侧启动采集` L46–63；`验证边界` L64–69 | 启动、首屏、FCP、长任务、initialLevel、分片、位图、取消 |
 | [content-data-and-updates.md](docs/content-data-and-updates.md) | 文字与声音AES封装、Vite资源版本清单、安全更新提示与小岛真实接入。 | `文字与声音数据` L3–30；`内容地址与更新检测` L31–56 | AES、Base64、版本、缓存、声音、台词、release.json、Vite、资源更新 |
-| [toolbox.md](docs/toolbox.md) | 路径工坊、QA、文案、音频循环、素材处理、构建审计与ZIP压缩 | `安装与可选依赖` L5–19；`音频裁切与循环` L52–109；`路径工坊与 SVG 绑骨` L110–119 | QA、循环音、音频、路径工坊、压缩 |
+| [toolbox.md](docs/toolbox.md) | 路径工坊、QA、文案、音频循环、素材处理、构建审计与ZIP压缩 | `安装与可选依赖` L5–21；`音频裁切与循环` L54–111；`路径工坊与 SVG 绑骨` L112–121 | QA、循环音、音频、路径工坊、压缩 |
 | [tools.md](docs/tools.md) | 资源租约、静态 Pixi、字体子集与开发检查 | `Pixi 静态实现` L24–47；`字体子集与缺字` L48–68 | Pixi、字体、插件 |
 
 ### 能力与边界

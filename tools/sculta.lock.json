@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "nodeMajorMin": 24,
+  "groups": {
+    "sculta": {
+      "directory": "work/sculta-deps/node_modules",
+      "install": [
+        "npm install --prefix work/sculta-deps --no-save --ignore-scripts --no-audit --no-fund sculta-3d@0.4.6"
+      ],
+      "packages": [
+        {
+          "name": "sculta-3d",
+          "version": "0.4.6",
+          "tarball": "https://registry.npmjs.org/sculta-3d/-/sculta-3d-0.4.6.tgz",
+          "integrity": "sha512-RX7CRVzm3YJAaUkHTI7aRFLA+DwK/mBAJDiuO6fm9vUTT/U7Yosb4D7TSc0BLl2ytF/lDrQ+Mni5nTBeM0BETw==",
+          "license": "GPL-3.0-or-later",
+          "dependencies": {},
+          "files": {
+            "AGENTS.md": "7a761ecbc720ebcf1060034f3742f8a793cb08a16a172d2b204ae6b483e6668d",
+            "bin/blend-bridge.mjs": "b288daeb505759e64e5f10b5dae15ecbca3ea566e2b612350a18bef1c9b6b451",
+            "bin/sculta-mcp.mjs": "cab88469e388df94e1f0cd349abe5886c1923e19a6fbc653905981686d1385c8",
+            "bin/sculta.mjs": "400d1d9256c8f22156babce7c170d29d1be823c2570b9d26a72c36a8f2e0bde8",
+            "docs/agent-setup.md": "4e56e7728d9ecc03d50996e09b580f9a54beefcc1b6f415c8c20153bcc2246d3",
+            "docs/AUTORESEARCH_HILLCLIMB.md": "c32902d7c61570706f97d7c4eb669247ac8986f60d5e63e4e2e334e9559a59b3",
+            "docs/explanation/architecture.md": "7c672e30f6641f5727f9100ef6539ceaff8b9575a8777723a1f0cd5ab96f260d",
+            "docs/explanation/why-sculta.md": "5d7c00156e22c3e96d6d8f1f8d010e4cdc194ceabbbd8b86c9b7c1f927a6a12d",
+            "docs/EXTENDED_BENCHMARK_REPORT.md": "efb3496fff46bf4ab7255f01c46d730f971ddd59ccdba08d70226d51292d3989",
+            "docs/how-to/connect-ai-agents.md": "5e6cea2fcf967c681f7bd8ded785dceb85428520a828114417845246eb8aaf2b",
+            "docs/how-to/deploy-http-server.md": "9651f2f149f3a5c002bd8a8c9b4b3abd5abbf40691b99a2d2910365b09e54151",
+            "docs/how-to/embed-wasm-js.md": "0c479afca45c14ef495ff0d10e32011c4d38856d8bb2f72be05d0824013fb051",
+            "docs/how-to/transparent-glb-materials.md": "fed077fb3f0049fdd37968a7a5f96da2278d25bfb039ab32f643e089a24d0064",
+            "docs/how-to/units-and-mesh-processing.md": "def37865568a673be09f41669166c61fe44d44413051071b3dcc89225d1be36b",
+            "docs/PHASE1_ARCHITECTURE_AUDIT.md": "d6f039f0f49214a34695ba403c6c7021b38fb27ba717168dd3826ef571cc384a",
+            "docs/PHASE1_BASELINE_REPORT.md": "7401fb439160281d53b85555714c6dc10a2c44118844dd4c5774140b58cb8a7c",
+            "docs/PHASE2_LANGUAGE_ABLATION.md": "f651c7bf66f2ac2945362f0c505feb2038c604089c78f4571ac95e4198ad7b32",
+            "docs/README.md": "44349cf5ae158e0261ba95dd5a321c074c0f954d5634f6fd5c7340ab6971080b",
+            "docs/reference/apis.md": "d0f5ceca8d5483f60d83223b357b3deb6d21df3bcfb1f47ce935bf97297a537e",
+            "docs/reference/cli.md": "c5ea291aa4b7d5237f5e92f47ce06fce167732166167aec9dc84d0981df2d678",
+            "docs/reference/language-and-formats.md": "0e1052720fb180caded8c713e55a32a1757973c1ffcac8088da63cf698f0409a",
+            "docs/showcase.html": "c0f67a7f6e5aaea19564e5aec055b5d5a31874b6014a24b609628631631b5e2b",
+            "docs/tutorials/first-part.md": "974dc34a8e7d309b1ec14ddf7f079cda334f821cddb320e6d183ae6deec961af",
+            "docs/VERIFICATION_REPORT.md": "d3dfa24a363f88715ef847420ef2fa1be083e6b5429b08070d6fc9c963342a8b",
+            "grammar/sculta_pipe.gbnf": "d97cdc76fd82740d24c61cca218b92d62ab8b9168bd5bff0f38c34d56df11e50",
+            "lib/edge.mjs": "4c73b5e9549e013d5504ea6e3fe70de6c7cf0b5a159bd4196a613e59f2d7ee1f",
+            "lib/index.d.ts": "088be1d6963e09cf6469cab717486bae4e208988c639ed8928fe0e29147100d9",
+            "lib/index.mjs": "ea8bf5ed94d6e9ab26a75b762e4c8164b5fc46aab882f284df094b10e6070ed8",
+            "lib/wasm.d.ts": "88c07cdb8de118a48ddff2f8f356ad8a672ce16de5689d5897a88ae39354b9ee",
+            "lib/workerd.mjs": "1e132e6c7a7f37299e0327ca53f80830d0f2ebed3a4248a455733c1b4e1065b7",
+            "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+            "llms.txt": "d475c0babc2d3107477d6c1bae54a013cdb88c69a429dc682b145a6069f172ff",
+            "package.json": "a531bab3a6a91e0fbec517b322293192df16d3985949501b98ae953d0db5d3a4",
+            "README.md": "b9f8c1ed38569608534af031e78a540bb500aa9ef0a4c9c149ab6859344436ae",
+            "SKILL.md": "906a6b87e6e1a4014a2b830030138823d9a5bbb0fd7c63512170600256738cd7",
+            "wasm/sculta.wasm": "ecc2059dc9b40a2a5a0be4de0147a12227dbd45405714ecfccac6bb23f4513d3"
+          }
+        }
+      ]
+    }
+  }
+}

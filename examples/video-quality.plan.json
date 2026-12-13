@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "maxZipBytes": 20000000,
+  "workers": 2,
+  "h264": true,
+  "faststart": true,
+  "audioChange": "error",
+  "minimumGain": { "vmaf": 0, "p05": 0, "ssim": 0 },
+  "clips": [
+    {
+      "file": "media/sample.mp4",
+      "reference": "masters/sample.mp4",
+      "previous": "baseline/sample.mp4"
+    }
+  ]
+}

@@ -4,7 +4,8 @@ import {
   makeSlot,
   makeAttachment,
 } from "../../vendor/rigby2d-0.5.0/core/model.js";
-import { transform } from "../../vendor/rigby2d-0.5.0/core/math.js";
+import { Pose } from "../../vendor/rigby2d-0.5.0/core/pose.js";
+import { transform, toAffine } from "../../vendor/rigby2d-0.5.0/core/math.js";
 import {
   Animation,
   emptyBoneTimeline,
@@ -48,6 +49,61 @@ async function measureLayer(layer, scale, includeTextures) {
     alpha: { width: c.width, height: c.height, data },
     bytes: new Uint8Array(await png.arrayBuffer()),
   };
+}
+
+// Short, round cuffs can have their measured long axis reversed. The splitter
+// already knows which end meets the palm. Keep these pivots through binding.
+function fitInferredArms(doc, vectors) {
+  if (!vectors.inferred?.length) return;
+  const old = new Pose(doc);
+  const changed = new Set();
+  const point = ([x, y]) => [x, vectors.height - y];
+  const index = (name) => doc.bones.findIndex((b) => b.name === name);
+  for (const arm of vectors.inferred) {
+    const side = arm.side.toLowerCase();
+    const [a, b, c, d] = [arm.shoulder, arm.elbow, arm.wrist, arm.palm].map(
+      point,
+    );
+    const target = index("ik_hand_" + side);
+    const constraint = doc.ik.find((c) => c.target === target);
+    if (!constraint || target < 0) throw Error("Missing inferred hand");
+    let frame = old.world[doc.bones[constraint.bones[0]].parent];
+    for (const [part, from, to] of [
+      ["upperarm", a, b],
+      ["forearm", b, c],
+      ["hand", c, d],
+    ]) {
+      const i = index(part + "_" + side);
+      const dx = to[0] - from[0],
+        dy = to[1] - from[1];
+      const length = Math.hypot(dx, dy);
+      if (i < 0 || !(length > 0)) throw Error("Invalid inferred limb");
+      const bone = doc.bones[i];
+      bone.length = length;
+      bone.setup = transform(
+        ...frame.inverse().apply(from),
+        (Math.atan2(dy, dx) * 180) / Math.PI - frame.rotation(),
+      );
+      frame = frame.mul(toAffine(bone.setup));
+      changed.add(i);
+    }
+    doc.bones[target].setup = transform(...c);
+    constraint.bendPositive =
+      (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]) > 0;
+  }
+  const updated = new Pose(doc);
+  for (const slot of doc.slots) {
+    if (!changed.has(slot.bone)) continue;
+    for (const attachment of slot.attachments) {
+      if (attachment.type !== "region")
+        throw Error("Expected an independent arm layer");
+      const world = old.world[slot.bone].mul(toAffine(attachment.offset));
+      attachment.offset = updated.world[slot.bone]
+        .inverse()
+        .mul(world)
+        .decompose();
+    }
+  }
 }
 
 export async function autoRigSvg(file, { archive = true } = {}) {
@@ -94,6 +150,7 @@ export async function autoRigSvg(file, { archive = true } = {}) {
     entries.push({ path: "images/" + layer.slot + ".png", bytes });
   }
   const report = autoRig(doc, (name) => masks.get(name));
+  fitInferredArms(doc, vectors);
   // A rotation track on an IK-constrained limb is overwritten by the solver.
   // Animate the target instead, or use a free part when no IK was generated.
   const hand =
@@ -110,6 +167,26 @@ export async function autoRigSvg(file, { archive = true } = {}) {
     const track = emptyBoneTimeline(
       doc.bones.findIndex((b) => b.name === target),
     );
+    const sign = hand?.endsWith("_l") ? -1 : 1;
+    let dx = vectors.width * 0.095 * sign,
+      dy = vectors.height * 0.16;
+    const inferred = vectors.inferred?.find(
+      (arm) => hand === "ik_hand_" + arm.side.toLowerCase(),
+    );
+    if (inferred) {
+      // Swing within reach even if the reference is already holding something out.
+      const {
+        shoulder: [sx, sy],
+        elbow: [ex, ey],
+        wrist: [wx, wy],
+      } = inferred;
+      const reach = Math.hypot(ex - sx, ey - sy) + Math.hypot(wx - ex, wy - ey);
+      const angle = Math.atan2(wy - sy, (wx - sx) * sign);
+      const end = inferred.extended ? angle - 0.57 : angle - 1.12;
+      const fraction = inferred.extended ? 0.976 : 0.86;
+      dx = sign * reach * fraction * Math.cos(end) - (wx - sx);
+      dy = wy - sy - reach * fraction * Math.sin(end);
+    }
     for (const [time, amount] of [
       [0, 0],
       [0.4, 1],
@@ -118,13 +195,7 @@ export async function autoRigSvg(file, { archive = true } = {}) {
       [1.2, 0.72],
       [1.6, 0],
     ]) {
-      if (hand)
-        track.translate.push(
-          makeKey(time, [
-            amount * vectors.width * 0.095 * (hand.endsWith("_l") ? -1 : 1),
-            amount * vectors.height * 0.16,
-          ]),
-        );
+      if (hand) track.translate.push(makeKey(time, [amount * dx, amount * dy]));
       else track.rotate.push(makeKey(time, amount * 9));
     }
     anim.bones.push(track);

@@ -121,6 +121,39 @@ test(
         const still = await fs.readFile(split.out, "utf8");
         assert(!still.includes("<image"));
         assert(still.includes("rigby-2d"));
+        const alignment = await page.evaluate(
+          async ({ still, arms }) => {
+            const { bindRiggedSvg } = await import("/src/rigby-svg.mjs");
+            const model = bindRiggedSvg(still);
+            const dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+            const start = (name) =>
+              model.bones().find((b) => b.name === name).start;
+            let maxError = 0;
+            for (const arm of arms) {
+              const suffix = "_" + arm.side.toLowerCase();
+              maxError = Math.max(
+                maxError,
+                dist(start("upperarm" + suffix), arm.shoulder),
+                dist(start("forearm" + suffix), arm.elbow),
+                dist(start("hand" + suffix), arm.wrist),
+              );
+            }
+            for (let frame = 0; frame <= 32; frame++) {
+              model.sample("招手", frame * 0.05);
+              maxError = Math.max(
+                maxError,
+                dist(start("hand_r"), start("ik_hand_r")),
+              );
+            }
+            return maxError;
+          },
+          { still, arms: split.inferred },
+        );
+        assert(
+          alignment < 0.05,
+          "Original joints and animated hand must match their targets: " +
+            alignment,
+        );
       }
       const posture = await page.evaluate(async () => {
         const { bindRiggedSvg } = await import("/src/rigby-svg.mjs");

@@ -51,17 +51,38 @@ def parts(filename):
         return cols[counts.argmax()]
     skin=mode((abs(u)<.062)&(t>.33)&(t<.44))
     ink=mode((rgb.max(axis=2)<100)&(t<.58))
-    cloth=mode((abs(u)>.075)&(abs(u)<.15)&(t>.60)&(t<.715))
     is_skin=(np.linalg.norm(rgb.astype(float)-skin,axis=2)<28)&fg
-    yy,_=np.where(is_skin&(t<.585)&(abs(u)<.09))
+    # A cream collar or cuff can match the face palette. Use the largest
+    # connected patch in the middle of the face, not the lowest matching pixel.
+    n,face_ids,face_stats,_=cv2.connectedComponentsWithStats((is_skin&(t<.585)&(abs(u)<.17)).astype("uint8"))
+    if n<2:raise ValueError("Cannot locate face")
+    face_id=1+np.argmax(face_stats[1:,4])
+    yy,_=np.where((face_ids==face_id)&(abs(u)<.09))
     if len(yy)<bh*bh*.01:raise ValueError("Cannot locate face")
     chin=(int(yy.max())-y0)/bh+.016
     if not .42<chin<.61: raise ValueError("Unsupported head proportions")
     # Use the actual chin curve as the top of the jacket. The upper torso overlaps it.
     head=(t<chin-.065)|((t<chin-1.8*u*u)&(abs(u)<.195))
+    cloth=mode((abs(u)>.06)&(abs(u)<.165)&(t>chin)&(t<.83)&~head)
     # Retain the lower edge of longer hair at the side of the head.
     if (fg&(t>chin-.059)&(t<chin-.032)&(abs(u)>.201)).sum()>.002*bh*bh:
         head |= (t<chin+.018)&(abs(u)>.171)&(abs(u)<.27)
+    # Retain a contrasting ribbon behind the shoulders, separate from the
+    # head. Use only components spanning from the collar to the outer margin.
+    trim=(fg&(t>chin-.047)&(t<chin+.115)&(abs(u)>.087)
+          &((rgb.max(axis=2)-rgb.min(axis=2))>90)
+          &(np.linalg.norm(rgb.astype(float)-cloth,axis=2)>80)
+          &(np.linalg.norm(rgb.astype(float)-skin,axis=2)>60))
+    n,trim_ids,stats,_=cv2.connectedComponentsWithStats(trim.astype("uint8"))
+    ribbon=np.zeros_like(fg)
+    for k in range(1,n):
+        if stats[k,4]<.0015*bh*bh:continue
+        patch=trim_ids==k
+        if abs(u[patch]).max()<.225 or abs(u[patch]).min()>.16:continue
+        ribbon|=cv2.dilate(patch.astype("uint8"),np.ones((2*round(.014*bh)+1,)*2,np.uint8))>0
+    if ribbon.any():
+        ribbon &= fg & (t>chin-.04)
+        head &= ~ribbon
     hem=.844
     rows=[]
     for row in range(y0+int(.77*bh),y0+int(.91*bh)):
@@ -112,7 +133,7 @@ def parts(filename):
     palette=[]
     for k in np.argsort(-counts):
         if counts[k]<max(5,bh**2*.00005):break
-        if all(np.linalg.norm(colors[k].astype(float)-prev)>23 for prev in palette):palette.append(colors[k])
+        if all(np.linalg.norm(colors[k].astype(float)-prev)>(12 if colors[k].min()>170 else 23) for prev in palette):palette.append(colors[k])
         if len(palette)>=32:break
     palette=np.array(palette)
     labels=np.full((h,w),-1,np.int16)
@@ -130,12 +151,19 @@ def parts(filename):
         trace(p,(u*s>=0)&(t>=hem-.011)&(abs(u)<.152)&(t<.945))
         trace(layer(id+'_foot'),(u*s>=0)&(t>.922))
     torso=layer("torso")
-    torso(ink,poly([at(-.14,chin-.046),at(.14,chin-.046),at(.188,hem-.035),at(.09,hem),at(-.09,hem),at(-.188,hem-.035)]))
-    torso(cloth,poly([at(-.13,chin-.046),at(.13,chin-.046),at(.17,hem-.05),at(.09,hem-.02),at(-.09,hem-.02),at(-.17,hem-.05)]))
+    if ribbon.any():trace(torso,ribbon)
+    underlay=len(layers[-1]['paths'])
+    torso(ink,poly([at(-.114,chin-.026),at(.114,chin-.026),at(.188,hem-.035),at(.09,hem),at(-.09,hem),at(-.188,hem-.035)]))
+    torso(cloth,poly([at(-.108,chin-.018),at(.108,chin-.018),at(.17,hem-.05),at(.09,hem-.02),at(-.09,hem-.02),at(-.17,hem-.05)]))
     # Keep the original centre panel. Reconstruct both covered edges under the arms.
     torso(cloth,poly([at(-.15,hem-.08),at(.15,hem-.08),at(.166,hem-.04),at(.10,hem-.018),at(-.1,hem-.018),at(-.166,hem-.04)]))
-    interior=(abs(u)<.102)|((t>hem-.082)&(abs(u)<.13))
-    trace(torso,interior&(t>chin-.045)&(t<hem-.007)&~head,cloth)
+    interior=(abs(u)<.102)|((t>hem-.076)&(abs(u)<(.174 if hem-chin>.36 else .145)))
+    # Keep a wider strip of the belt and hem inside the inferred silhouette.
+    interior |= (t>chin+.08)&(t<hem-.075)&(abs(u)<.105+.016*np.clip((t-chin-.08)/.2,0,1))
+    # A raised forearm must not leave behind a stationary hand or cuff.
+    cuff_limit=hem-(.081 if hem-chin>.36 else .036)
+    interior &= ~((abs(u)>.105)&(t<cuff_limit)&(t>chin+.093)&(is_skin|((rgb.max(axis=2)>180)&(rgb.min(axis=2)>90))))
+    trace(torso,interior&(t>chin-.045)&(t<hem-.007)&~head&~ribbon,cloth)
     details=[]
     skin_mask=(is_skin&(t>.57)&(t<hem+.022)&(abs(u)>.13)).astype('uint8')
     n,_,stats,centers=cv2.connectedComponentsWithStats(skin_mask)
@@ -166,9 +194,13 @@ def parts(filename):
             p(ink,capsule(a,b,.055*bh));p(cloth,capsule(a,b,.041*bh))
             if name=='forearm':
                 # Keep flat-colour cuff details near the wrist.
-                region=(np.hypot(x-wrist[0],y-wrist[1])<.05*bh)&(u*s>.13)&(t<hem)
+                # The cuff may be close to skin colour. Keep a pale band
+                # only on the sleeve side of the wrist, away from fingers.
+                along=((x-wrist[0])*vec[0]+(y-wrist[1])*vec[1])/np.linalg.norm(vec)
+                across=((x-wrist[0])*vec[1]-(y-wrist[1])*vec[0])/np.linalg.norm(vec)
+                region=(abs(across)<.045*bh)&(along<-.007*bh)&(along>-.066*bh)&(u*s>.117)&(t<hem)
                 for k,c in enumerate(palette):
-                    if c.min()>50 and c.max()>180 and np.linalg.norm(c.astype(float)-skin)>26:
+                    if c.min()>50 and c.max()>180 and np.linalg.norm(c.astype(float)-skin)>12:
                         m=(labels==k)&region
                         if m.sum()>bh*bh*.00018:
                             for ct in cv2.findContours(m.astype('uint8'),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)[0]:
@@ -182,13 +214,17 @@ def parts(filename):
         else:
             region=(np.hypot(x-palm[0],y-palm[1])<bh*.047)&(u*s>.125)
         trace(hand,region)
-        details.append(dict(side=id,palm=palm.tolist(),elbow=elbow.tolist(),extended=bool(extended)))
+        details.append(dict(side=id,shoulder=shoulder.tolist(),palm=palm.tolist(),
+                            elbow=elbow.tolist(),wrist=wrist.tolist(),extended=bool(extended)))
     trace(layer('head'),head)
     if any(not row['paths'] for row in layers): raise ValueError("Incomplete piece")
     def rank(item):
         i,j=item
         name=layers[i]["slot"]
         if name=="torso" or name.endswith(("_upperarm","_forearm")):
+            if name=="torso":
+                if j<underlay:return -1
+                j-=underlay
             return j if j<2 else 2 if name=="torso" else 3
         if name.endswith("_hand"):return 4
         return 5 if name=="head" else -1

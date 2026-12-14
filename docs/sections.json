@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "catalogSha256": "f036dbca3d74c6457f5a61cf2886486e365b67a76bbbc0cf2e453187c54992e3",
+  "catalogSha256": "5a522daebed9cb0a01bfaeee2300e8656a375b4a25b2e46a85c4b4aba38903a4",
   "documents": [
     {
       "path": "docs/xiaoman.md",
@@ -46,7 +46,7 @@
           "end": 46
         }
       ],
-      "sha256": "6ffbba945e2b6e79243c91f1a9f2f079ea8fc415781d3c47627513f4b590c6ff",
+      "sha256": "df19d4cdbeeef4d2784e79b09a9746ce6b1212e56ac3da92ee4d117175c31ab3",
       "lines": 46,
       "locations": [
         {

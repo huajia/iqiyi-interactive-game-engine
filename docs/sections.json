@@ -1,7 +1,80 @@
 {
   "schema": 1,
-  "catalogSha256": "d3f845d5a155c49e07a1594bf9fbb35e77e265832b95e818babd51f8f7ba42b9",
+  "catalogSha256": "f036dbca3d74c6457f5a61cf2886486e365b67a76bbbc0cf2e453187c54992e3",
   "documents": [
+    {
+      "path": "docs/xiaoman.md",
+      "group": "互动影游",
+      "summary": "用《小满客栈》把手势预览、连续盖章和旧选择的后果接到同一场戏。",
+      "keywords": [
+        "小满客栈",
+        "滑动",
+        "盖章",
+        "Q 版",
+        "分支",
+        "QA"
+      ],
+      "sections": [
+        {
+          "title": "小满客栈 · 今夜谁值班",
+          "level": 1,
+          "start": 1,
+          "end": 46
+        },
+        {
+          "title": "试玩和控制",
+          "level": 2,
+          "start": 5,
+          "end": 17
+        },
+        {
+          "title": "手指移动时",
+          "level": 2,
+          "start": 18,
+          "end": 23
+        },
+        {
+          "title": "选择落定后",
+          "level": 2,
+          "start": 24,
+          "end": 34
+        },
+        {
+          "title": "构建和验证",
+          "level": 2,
+          "start": 35,
+          "end": 46
+        }
+      ],
+      "sha256": "6ffbba945e2b6e79243c91f1a9f2f079ea8fc415781d3c47627513f4b590c6ff",
+      "lines": 46,
+      "locations": [
+        {
+          "title": "试玩和控制",
+          "level": 2,
+          "start": 5,
+          "end": 17
+        },
+        {
+          "title": "手指移动时",
+          "level": 2,
+          "start": 18,
+          "end": 23
+        },
+        {
+          "title": "选择落定后",
+          "level": 2,
+          "start": 24,
+          "end": 34
+        },
+        {
+          "title": "构建和验证",
+          "level": 2,
+          "start": 35,
+          "end": 46
+        }
+      ]
+    },
     {
       "path": "docs/story-flow.md",
       "group": "互动影游",

@@ -29,6 +29,7 @@ jobs:
       - run: python tools/tests/test_fonts.py
       - run: npm run build
       - run: npm run build:lantern
+      - run: npm run build:xiaoman
       - run: npm run platform:check
       - run: npm run docs:check
       - run: npm run source:check
@@ -54,11 +55,15 @@ jobs:
           QA_PYTHON: python
       - run: npm run build
       - run: npm run build:lantern
+      - run: npm run build:xiaoman
       - run: npm run test:browser
         env:
           QA_PYTHON: python
           QA_TEST_RASTER: "1"
       - run: npm run qa:lantern
+        env:
+          QA_PYTHON: python
+      - run: npm run qa:xiaoman
         env:
           QA_PYTHON: python
       - run: node --test tests/island-controls.optional.mjs

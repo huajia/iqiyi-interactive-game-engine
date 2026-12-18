@@ -22,7 +22,7 @@ test("packaging blocks U+FFE5 without enabling optional words", (t) => {
     );
   }
   fs.writeFileSync(path.join(root, "￥.txt"), "ok");
-  fs.writeFileSync(entry, "<html>&#xffe5; %EF%BF%A5</html>");
+  fs.writeFileSync(entry, "<html>&#xffe5; %EF%BF%A5%ff</html>");
   fs.writeFileSync(
     path.join(root, "app.js"),
     'const value="\\uFFE5", texts=' +
@@ -31,7 +31,12 @@ test("packaging blocks U+FFE5 without enabling optional words", (t) => {
   );
   fs.writeFileSync(
     path.join(root, "label.css"),
-    '.cost::after{content:"\\ffe5"}',
+    '.cost::after{content:"\\ffe5 \\00ffe51"}',
+  );
+  const icon = Buffer.from("<svg><text>￥</text></svg>").toString("base64");
+  fs.writeFileSync(
+    path.join(root, "icon.js"),
+    'const icon = "data:image/svg+xml;base64,' + icon + '";',
   );
   const policy = policyFor("browser");
   const { issues } = auditRelease(root, {
@@ -41,7 +46,7 @@ test("packaging blocks U+FFE5 without enabling optional words", (t) => {
   const hits = issues.filter((i) => i.code === "FORBIDDEN_WORD");
   assert.deepEqual(
     hits.map((i) => i.word),
-    Array(5).fill("￥"),
+    Array(7).fill("￥"),
   );
   assert.ok(hits.some((i) => i.textIndex === 1));
 });

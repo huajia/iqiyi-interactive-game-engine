@@ -1,4 +1,4 @@
-name: Publish game examples on GitHub Pages
+name: Publish both games on GitHub Pages
 on:
   push:
     branches: [main]
@@ -33,12 +33,10 @@ jobs:
       - run: npm run build
       - run: npm run platform:check
       - run: npm run build:lantern
-      - run: npm run build:xiaoman
       - run: |
           mkdir -p work/pages
           cp -R dist/island/. work/pages/
           cp -R dist/lantern work/pages/lantern
-          cp -R dist/xiaoman work/pages/xiaoman
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
         with:
           path: work/pages

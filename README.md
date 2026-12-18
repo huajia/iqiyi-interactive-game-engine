@@ -21,16 +21,6 @@
 
 ## 在浏览器试玩开源示例
 
-**[玩《小满客栈》](https://huajia.github.io/iqiyi-interactive-game-engine/xiaoman/)**　·　[查看示例源码](examples/xiaoman)　·　[打开制作说明](docs/xiaoman.md)
-
-[![小满客栈。试探小橘，盖完三张假条，轮到掌柜打盹时小橘拿着闭关牌来救场。](docs/images/xiaoman.png)](https://huajia.github.io/iqiyi-interactive-game-engine/xiaoman/)
-
-### 小橘值夜睡着了，你给它放假，还是扣它的鸡腿？
-
-按住印章往右挪，看看它怎么护住鸡腿。拉回中间再逗它两次，松手前随时能改主意。选“准他睡”，亲手盖完三张假条。等掌柜也打起瞌睡，看看小橘会带什么回来。三个决定，八种结局。
-
-### 另两款开源示例
-
 **[玩《灯塔来信》](https://huajia.github.io/iqiyi-interactive-game-engine/lantern/)**　·　[玩《养一个岛》](https://huajia.github.io/iqiyi-interactive-game-engine/)　·　[查看示例源码](examples/lantern)　·　[下载最新源码](https://github.com/huajia/iqiyi-interactive-game-engine/archive/refs/heads/main.zip)
 
 [![灯塔来信。邮差拿着一封信站在码头，远处是即将点亮的灯塔。](docs/images/lantern.png)](https://huajia.github.io/iqiyi-interactive-game-engine/lantern/)
@@ -60,21 +50,19 @@
 
 ```sh
 npm ci --ignore-scripts
-npm run xiaoman
+npm run lantern
 ```
 
-浏览器会打开《小满客栈》。改[剧情和条件](examples/xiaoman/rounds.mjs)可以替换整场事件，改[动作](examples/xiaoman/acting.mjs)可以调整小橘的反应。[制作说明](docs/xiaoman.md)包含构建和试玩检查。
-
-运行 `npm run lantern` 打开《灯塔来信》。改[剧本](examples/lantern/story.mjs)可以试不同条件，改[播放器](examples/lantern/play.mjs)可以接自己的画面和声音。这个短例子使用程序绘制的场景和真实绑骨 SVG。接入视频时，首帧是否已解码由你的播放器提供。
+浏览器会打开《灯塔来信》。改[剧本](examples/lantern/story.mjs)可以试不同条件，改[播放器](examples/lantern/play.mjs)可以接自己的画面和声音。这个短例子使用程序绘制的场景和真实绑骨 SVG。接入视频时，首帧是否已解码由你的播放器提供。
 
 ### 用爱奇艺预览组件检查构建结果
 
 ```sh
-npm run build:xiaoman
-npm run view:xiaoman
+npm run build:lantern
+npm run view:lantern
 ```
 
-打开终端里的地址，选择“官方预览组件”。首次使用需要联网。预览直接读取构建结果，无须登录或上传。《灯塔来信》对应的命令是 `npm run build:lantern` 和 `npm run view:lantern`。安装[自动检查所需的依赖](docs/story-flow.md#自动走完四条路线)后，运行 `npm run qa:xiaoman` 检查小满的两条代表路线，或用 `npm run qa:lantern` 检查灯塔的四条路线。
+打开终端里的地址，选择“官方预览组件”。首次使用需要联网。预览直接读取构建结果，无须登录或上传。安装[自动检查所需的依赖](docs/story-flow.md#自动走完四条路线)后，运行 `npm run qa:lantern`，检查横竖屏下四条路线的选择反馈、后续选项和结局。
 
 [构建、替换素材与打包说明](docs/story-flow.md#构建和预览爱奇艺影游示例)　·　[项目配置](examples/lantern/project.json)　·　[本地预览的适用范围](docs/official-preview.md)
 
@@ -98,7 +86,7 @@ npm run actor -- work/my-actor.svg examples/lantern/flat.png
 
 ## 测试、许可与维护
 
-`npm test` 运行常规测试，`npm run build` 构建小岛，`npm run build:xiaoman` 和 `npm run build:lantern` 分别构建并检查两款影游示例。可选依赖与浏览器测试见[开发工具箱](docs/toolbox.md)。
+`npm test` 运行常规测试，`npm run build` 构建小岛，`npm run build:lantern` 构建并检查影游示例。可选依赖与浏览器测试见[开发工具箱](docs/toolbox.md)。
 
 本仓库原创代码和自有示例素材采用 [MIT](LICENSE)。三部爱奇艺作品及其封面仅作展示，相关权利归各自权利人，未随示例授权。Rigby2D、Little City 等组件保留[各自许可](THIRD_PARTY_NOTICES.md)。[查看正式版本](https://github.com/huajia/iqiyi-interactive-game-engine/releases)。欢迎提交可复现的 Issue 和范围明确的 PR，维护方式见[贡献说明](CONTRIBUTING.md)。
 
@@ -111,7 +99,6 @@ npm run actor -- work/my-actor.svg examples/lantern/flat.png
 
 | 文档与路径 | 摘要：何时看 | 快速定位 | 检索词 |
 |---|---|---|---|
-| [xiaoman.md](docs/xiaoman.md) | 用《小满客栈》把手势预览、连续盖章和旧选择的后果接到同一场戏。 | `试玩和控制` L5–17；`手指移动时` L18–23；`选择落定后` L24–34；`构建和验证` L35–46 | 小满客栈、滑动、盖章、Q 版、分支、QA |
 | [story-flow.md](docs/story-flow.md) | 用《灯塔来信》检查分支衔接和选择反馈，构建后在爱奇艺预览组件中走完四条路线。 | `写分支和交接` L5–24；`先准备首帧再切场` L25–34；`检查选择是否兑现` L35–42；`构建和预览爱奇艺影游示例` L43–73 | 剧情、衔接、选择、预加载、首帧、QA |
 | [paper-actor.md](docs/paper-actor.md) | 从参数、分层图或单张角色图生成带骨骼的 SVG，并在画布播放。 | `从一张图开始` L5–27；`让角色动起来` L28–47；`交付前看四处` L74–77 | 人物、拆图、SVG、Rigby、绑骨、IK |
 

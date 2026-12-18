@@ -1,3 +1,5 @@
+export const requiredPackageWords = ["￥"];
+
 export function findProjectWords(
   source,
   {
@@ -7,10 +9,11 @@ export function findProjectWords(
     protectedAudio = [],
   } = {},
 ) {
+  words = [...new Set([...requiredPackageWords, ...words])];
   let text = source,
     map = Array.from({ length: source.length }, (_, i) => i);
   const escape =
-    /\\u\{([a-f\d]{1,6})\}|\\u([a-f\d]{4})|\\x([a-f\d]{2})|&#x([a-f\d]+);?|&#(\d+);?|(?:%[a-f\d]{2})+/gi;
+    /\\u\{([a-f\d]{1,6})\}|\\u([a-f\d]{4})|\\x([a-f\d]{2})|&#x([a-f\d]+);?|&#(\d+);?|(?:%[a-f\d]{2})+|\\(0{0,2}ffe5)(?![a-f\d])/gi;
   for (let layer = 0; layer < 3; layer++) {
     let next = "",
       indices = [],
@@ -25,7 +28,7 @@ export function findProjectWords(
         } catch {}
       } else {
         const n = parseInt(
-          m[1] || m[2] || m[3] || m[4] || m[5],
+          m[1] || m[2] || m[3] || m[4] || m[5] || m[6],
           m[5] ? 10 : 16,
         );
         if (n <= 0x10ffff) decoded = String.fromCodePoint(n);

@@ -44,13 +44,9 @@
     "pretest:browser": "node tools/prepare-work.mjs",
     "view": "node tools/preview.mjs --project examples/island/project.json",
     "lantern": "vite --host 127.0.0.1 --open /examples/lantern/",
-    "xiaoman": "vite --host 127.0.0.1 --open /examples/xiaoman/",
     "build:lantern": "node tools/engine.mjs preview --project examples/lantern/project.json",
-    "build:xiaoman": "node tools/engine.mjs preview --project examples/xiaoman/project.json",
     "view:lantern": "node tools/preview.mjs --project examples/lantern/project.json",
-    "view:xiaoman": "node tools/preview.mjs --project examples/xiaoman/project.json",
     "qa:lantern": "node tools/qa/cli.mjs run --project examples/lantern/project.json",
-    "qa:xiaoman": "node tools/qa/cli.mjs run --project examples/xiaoman/project.json",
     "actor": "node tools/paper-actor.mjs"
   },
   "devDependencies": {

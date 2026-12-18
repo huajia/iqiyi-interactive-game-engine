@@ -99,12 +99,15 @@ export function readTextPacket(packet) {
 }
 export function reviewProtectedStrings(
   table,
-  { file = "app.js", enforceWords = true } = {},
+  { file = "app.js", enforceWords = true, words } = {},
 ) {
   const issues = [],
     currency = [];
   for (const [textIndex, text] of table.entries()) {
-    for (const hit of enforceWords ? findProjectWords(text, { file }) : [])
+    for (const hit of findProjectWords(text, {
+      file,
+      words: enforceWords ? words : [],
+    }))
       issues.push({ code: "FORBIDDEN_WORD", file, textIndex, ...hit });
     for (const hit of findPseudoProtocols(text))
       issues.push({
@@ -253,7 +256,7 @@ export async function protectRuntimeText(
 }
 export function inspectProtectedText(
   source,
-  { file = "app.js", enforceWords = true } = {},
+  { file = "app.js", enforceWords = true, words } = {},
 ) {
   const packets = [],
     issues = [];
@@ -276,6 +279,7 @@ export function inspectProtectedText(
           review = reviewProtectedStrings(decoded.table, {
             file,
             enforceWords,
+            words,
           });
         packets.push({
           file,

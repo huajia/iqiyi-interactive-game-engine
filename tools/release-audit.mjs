@@ -8,7 +8,10 @@ import {
   capabilitySummary,
 } from "./platform-capability-check.mjs";
 import { isExternalAuthorizationDirectory } from "./runtime-files.mjs";
-import { findProjectWords } from "./project-word-check.mjs";
+import {
+  findProjectWords,
+  requiredPackageWords,
+} from "./project-word-check.mjs";
 import { inspectProtectedText } from "./protected-text.mjs";
 import { inspectProtectedAudio } from "./protected-audio.mjs";
 import { auditReleaseUpdate } from "./release-update.mjs";
@@ -56,14 +59,13 @@ export function auditRelease(
     add = (code, file, detail, extra = {}) =>
       issues.push({ code, file, detail, ...extra }),
     allowed = new Set(policy.official.allowedExtensions),
-    forbiddenWord = policy.project.forbiddenWords.length
-      ? new RegExp(
-          policy.project.forbiddenWords
-            .map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
-            .join("|"),
-          "giu",
-        )
-      : /(?!)/g,
+    words = [
+      ...new Set([...requiredPackageWords, ...policy.project.forbiddenWords]),
+    ],
+    forbiddenWord = new RegExp(
+      words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"),
+      "giu",
+    ),
     forbiddenPath =
       /(?:^|[\\/])(?:src|source|node_modules|\.git|\.svn|\.hg|tests?|__tests__|\.cache|coverage|__pycache__|\.vscode|\.idea|\.next|\.turbo)(?:[\\/]|$)|\.map$/iu;
   function walk(dir, relative = "") {
@@ -189,7 +191,7 @@ export function auditRelease(
         warnings.push(...findPlatformCapabilityWarnings(text, { file: rel }));
       const protectedText = inspectProtectedText(text, {
           file: rel,
-          enforceWords: policy.project.forbiddenWords.length > 0,
+          words,
         }),
         protectedAudio = inspectProtectedAudio(text, { file: rel });
       protectedTextPackets.push(...protectedText.packets);
@@ -204,7 +206,7 @@ export function auditRelease(
       for (const hit of findProjectWords(text, {
         file: rel,
         officialIdentifiers,
-        words: policy.project.forbiddenWords,
+        words,
         protectedAudio: protectedAudio.spans,
       })) {
         wordFindings.push({

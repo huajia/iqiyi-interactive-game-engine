@@ -13,6 +13,7 @@ import { encodeZipEntry } from "./zip-entry.mjs";
 import { fileURLToPath } from "node:url";
 import { projectVariant } from "./project-variant.mjs";
 import fs from "node:fs";
+import { findProjectWords } from "./project-word-check.mjs";
 import { protectRuntimeText } from "./protected-text.mjs";
 import { protectedAudioPlugin } from "./protected-audio.mjs";
 
@@ -122,6 +123,11 @@ export async function compactRuntime({
     (a, b) => a.zipPayloadBytes - b.zipPayloadBytes || a.bytes - b.bytes,
   );
   const selected = candidates.find((c) => c.eligible);
+  const [blocked] = findProjectWords(selected.code, { words: [] });
+  if (blocked)
+    throw Error(
+      "FORBIDDEN_WORD in compiled JavaScript: " + JSON.stringify(blocked),
+    );
   const unsupported = findUnsupportedWorkers(selected.code, {
     file: "bundle.js",
   });

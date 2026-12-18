@@ -127,7 +127,7 @@ python tools/path-studio/server.py
 - `build-texture-atlas.mjs` / `texture-atlas.py`、`subset-fonts.py`、`compact-model-json.mjs`、`pixi-static-build.mjs`：见[原工具指南](tools.md)。
 - `modern-build.mjs`：可导入 compactRuntime，传入 esbuild、terser、root、entryPoint、targets；比较正常 JavaScript 构建候选，保留许可，不用运行时解码器。projectVariant 提供可复现的项目标识符分配，不是加密或防抄保障。
 - `release-audit.mjs` / `platform-audit.mjs`：文件实际格式、入口、体积、重复大小写路径、开发文件、脚本伪协议、动态执行与原生 Worker 检查。Fake Worker 协作调度是页面内能力，可以使用。
-- `official-policy-audit.mjs POLICY.json REPORT.json`：可选平台源码检查，配置显式 sources 和 sdk.path/sdk.sha256；SDK 由使用者合法取得。检查声明源码与 SDK 哈希，不代表平台认证。历史平台格式配置保存于 iqiyi-package-policy.json；提交前核对官方最新规则。词汇限制是项目自选规则，默认不禁止“游戏/game”。
+- `official-policy-audit.mjs POLICY.json REPORT.json`：可选平台源码检查，配置显式 sources 和 sdk.path/sdk.sha256；SDK 由使用者合法取得。检查声明源码与 SDK 哈希，不代表平台认证。历史平台格式配置保存于 iqiyi-package-policy.json；提交前核对官方最新规则。浏览器和爱奇艺打包都强制排除全角符号 `￥`（U+FFE5）。压缩入口、包名、文件路径、运行文本和加密台词原文均会检查，命中时停止并报告位置。此限制来自项目要求。其他自选词表默认不禁止“游戏/game”。
 - `release-fingerprint.mjs`：按公开相对路径、版本和实际字节计算发布指纹。
 - `pack.mjs RUNTIME OUTPUT.zip --profile browser --milestone RECORD.json`：真实发布时才运行。profile 省略时选历史 iqiyi 配置；标准 ZIP 的 STORE/DEFLATE，文本可用 Zopfli 强压缩缓存，逐文件校验解压字节、CRC 和 SHA256；保留许可目录，不改图片/音频质量。适合小型作品包，不支持 ZIP64。
 

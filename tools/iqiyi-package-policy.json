@@ -34,7 +34,8 @@
     "maxFiles": 500
   },
   "project": {
-    "forbiddenWords": [],
+    "forbiddenWords": ["￥"],
+    "wordAuthority": "U+FFE5 is a required project packaging restriction for both profiles.",
     "forbiddenSchemes": ["javascript", "vbscript"],
     "officialIdentifiers": [],
     "requiredLicenseNotices": [],

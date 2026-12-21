@@ -99,7 +99,9 @@ export async function qaCli(argv) {
   }
   if (command === "media-audit") {
     const { auditMedia } = await import("./media-audit.mjs");
-    return auditMedia(runtime, path.join(out, "media-encoding.json"));
+    return auditMedia(runtime, path.join(out, "media-encoding.json"), {
+      scanImages: true,
+    });
   }
   if (command === "audio" || command === "audio-loop") {
     if (!options["--plan"]) throw Error(command + " requires --plan");

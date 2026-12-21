@@ -23,6 +23,69 @@ export class PhysicsRelations {
     this.M.Composite.add(this.engine.world, items);
     return items[0];
   }
+  compound(parts, options = {}) {
+    if (this.closed) return null;
+    if (
+      !Array.isArray(parts) ||
+      parts.length < 2 ||
+      parts.length > 128 ||
+      options.parts ||
+      options.position
+    )
+      throw Error("Invalid compound");
+    const components = parts.map((p) => {
+      const { x, y, angle = 0 } = p;
+      if (![x, y, angle].every(Number.isFinite))
+        throw Error("Invalid component");
+      if (p.kind === "disk" && Number.isFinite(p.radius) && p.radius > 0)
+        return this.M.Bodies.circle(x, y, p.radius);
+      if (
+        p.kind === "box" &&
+        [p.width, p.height].every((n) => Number.isFinite(n) && n > 0)
+      )
+        return this.M.Bodies.rectangle(x, y, p.width, p.height, { angle });
+      throw Error("Unsupported component");
+    });
+    return this.add(this.M.Body.create({ ...options, parts: components }));
+  }
+  connect(
+    id,
+    bodyA,
+    bodyB,
+    {
+      pointA = { x: 0, y: 0 },
+      pointB = { x: 0, y: 0 },
+      length,
+      stiffness = 0.9,
+      damping = 0.08,
+    } = {},
+  ) {
+    if (this.closed) return null;
+    if (
+      this.relations.has(id) ||
+      !bodyA?.position ||
+      !bodyB?.position ||
+      bodyA === bodyB ||
+      ![pointA.x, pointA.y, pointB.x, pointB.y].every(Number.isFinite) ||
+      ![stiffness, damping].every(
+        (n) => Number.isFinite(n) && n >= 0 && n <= 1,
+      ) ||
+      (length !== undefined && (!Number.isFinite(length) || length < 0))
+    )
+      throw Error("Invalid joint");
+    const joint = this.M.Constraint.create({
+      bodyA,
+      bodyB,
+      pointA: { ...pointA },
+      pointB: { ...pointB },
+      length,
+      stiffness,
+      damping,
+    });
+    this.add(joint);
+    this.relations.set(id, joint);
+    return joint;
+  }
   pin(id, body, point) {
     if (this.closed) return null;
     if (

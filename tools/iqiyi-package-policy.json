@@ -34,6 +34,8 @@
     "maxFiles": 500
   },
   "project": {
+    "imageText": ["game", "¥", "￥", "$"],
+    "blockedVideoCodecs": ["av1"],
     "forbiddenWords": ["￥"],
     "wordAuthority": "U+FFE5 is a required project packaging restriction for both profiles.",
     "forbiddenSchemes": ["javascript", "vbscript"],

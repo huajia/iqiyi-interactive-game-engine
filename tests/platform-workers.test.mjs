@@ -27,7 +27,9 @@ test("native workers, service registration, aliases and unreachable creation are
   ])
     assert.deepEqual(findUnsupportedWorkers(code), []);
 });
-test("page-local tasks start directly, clone queued data and stop scheduled work", async () => {
+test("page-local tasks start directly, clone queued data and stop scheduled work", async (t) => {
+  // Real channel delivery can be delayed on a busy CI host. Control only the timer.
+  t.mock.timers.enable({ apis: ["setTimeout"] });
   let cleaned = 0;
   const modes = [];
   const task = new CooperativeTask(
@@ -54,6 +56,7 @@ test("page-local tasks start directly, clone queued data and stop scheduled work
   } finally {
     task.terminate();
   }
+  t.mock.timers.tick(201);
   assert.equal(cleaned, 1);
   assert.deepEqual(modes, ["main", "stopped"]);
   const source = fs.readFileSync(

@@ -34,3 +34,9 @@ The local preview tool can fetch the pinned iQIYI creator preview implementation
 Video quality checks use the user's local FFmpeg and FFprobe executables with [libvmaf](https://github.com/Netflix/vmaf). No codec binaries, scoring models or test footage are distributed here.
 
 The original Lantern Letter demo, its character drawings and the generated example artwork are provided under the root MIT license. The browser player uses the Rigby2D components listed above and retains their MIT notice. Optional single-image splitting uses locally installed OpenCV and NumPy. No trained model or third-party image is included in that feature.
+
+## Optional 1.0 integrations
+
+The scene adapter accepts the caller's Three.js instance. Geometry simplification uses the meshoptimizer module supplied by the pinned Three.js development dependency. Physics tests use Matter.js 0.20.0. The authoring tools and tests reference these packages without copying the libraries into this repository.
+
+Local image inspection uses RapidOCR 3.3.1 with the bundled PP-OCRv4 detector and recognizer, ONNX Runtime and resvg-py. Install them separately using the QA requirements. Model weights, native binaries and downloaded fonts are not distributed in the engine archive. Check the installed packages and model notices for their own licenses.

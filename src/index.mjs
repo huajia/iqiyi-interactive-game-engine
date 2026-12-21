@@ -58,3 +58,27 @@ export {
   planSceneWindow,
   createStoryTransition,
 } from "./story-flow.mjs";
+export { PhysicsRelations } from "./physics-relations.mjs";
+export { FrameMonitor } from "./frame-monitor.mjs";
+export { FramePressure } from "./frame-pressure.mjs";
+export { ActionBuffer } from "./action-buffer.mjs";
+export { ResidentCache } from "./resident-cache.mjs";
+export { SweepWorld } from "./sweep-world.mjs";
+export { prepareStaticSceneAsset } from "./scene-asset.mjs";
+export { openSceneAsset } from "./scene-loader.mjs";
+export { mountSceneAsset } from "./three-scene.mjs";
+export { createTracers } from "./three-tracers.mjs";
+export { createInteractionFeedbackVisuals } from "./three-interaction-feedback.mjs";
+export { InteractionFeedback } from "./interaction-feedback.mjs";
+export { createMotionTimeline, MotionClock } from "./motion-timeline.mjs";
+export { DampedSpring } from "./damped-spring.mjs";
+export { createMotionPreference } from "./motion-preference.mjs";
+export { GridNavigation } from "./grid-navigation.mjs";
+export { StationContact } from "./station-contact.mjs";
+export {
+  CarryTransfers,
+  carryArc,
+  carryItemHeight,
+  carryStackOffset,
+} from "./carry-transfer.mjs";
+export { createCarryVisuals } from "./three-carry-visuals.mjs";

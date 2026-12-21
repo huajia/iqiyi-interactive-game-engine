@@ -33,6 +33,13 @@ fs.writeFileSync(reportPath, JSON.stringify(before, null, 2));
 if (blocking.length)
   throw Error("Release audit rejected package: " + JSON.stringify(blocking));
 printCapabilityWarnings(before.warnings);
+const media = auditMedia(root, target + ".encoding.json", { scanImages: true });
+if (!media.passed)
+  throw Error(
+    "Actual media encoding rejected package: " +
+      JSON.stringify(media.findings.slice(0, 20)),
+  );
+
 const standardZipBytes =
   22 +
   runtimeFiles(root).reduce(
@@ -64,11 +71,6 @@ const audit = spawnSync(
 );
 if (audit.status !== 0)
   throw Error("Release audit rejected package: " + audit.stdout + audit.stderr);
-const media = auditMedia(root, target + ".encoding.json");
-if (!media.passed)
-  throw Error(
-    "Actual media encoding rejected package: " + JSON.stringify(media.findings),
-  );
 const structural = JSON.parse(fs.readFileSync(reportPath, "utf8"));
 if (
   media.files.length !== structural.fileHashes.length ||
@@ -161,6 +163,7 @@ fs.mkdirSync(path.dirname(target), { recursive: true });
 fs.writeFileSync(target, zip);
 
 const result = {
+  contentAudit: media.contentAudit,
   platformCapabilities: approved.platformCapabilities,
   capabilityWarnings: approved.warnings,
   capabilityReport: path.basename(reportPath),

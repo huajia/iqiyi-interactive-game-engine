@@ -1,7 +1,93 @@
 {
   "schema": 1,
-  "catalogSha256": "d3f845d5a155c49e07a1594bf9fbb35e77e265832b95e818babd51f8f7ba42b9",
+  "catalogSha256": "9b60b2e62f18ab2ccb5c3284ab130d82fb7ed9b532b7366bc4ad61eddbcafce0",
   "documents": [
+    {
+      "path": "docs/release-1.0.md",
+      "group": "版本汇报",
+      "summary": "1.0 的交付内容、升级步骤、批量模型制作、图片文字与 AV1 视频检查及测试边界。",
+      "keywords": [
+        "1.0",
+        "升级",
+        "引擎包",
+        "OCR",
+        "AV1",
+        "GLB",
+        "帧耗时"
+      ],
+      "sections": [
+        {
+          "title": "神犬大黄狗 1.0 版本汇报",
+          "level": 1,
+          "start": 1,
+          "end": 84
+        },
+        {
+          "title": "这一版交付了什么",
+          "level": 2,
+          "start": 7,
+          "end": 17
+        },
+        {
+          "title": "下载与升级",
+          "level": 2,
+          "start": 18,
+          "end": 29
+        },
+        {
+          "title": "批量制作与运行",
+          "level": 2,
+          "start": 30,
+          "end": 54
+        },
+        {
+          "title": "图片文字和视频编码检查",
+          "level": 2,
+          "start": 55,
+          "end": 78
+        },
+        {
+          "title": "验收与限制",
+          "level": 2,
+          "start": 79,
+          "end": 84
+        }
+      ],
+      "sha256": "45b9fa781fbe10c61d2516496ea3a0f9f576589fdf13cbc054756ed1a46c173e",
+      "lines": 84,
+      "locations": [
+        {
+          "title": "这一版交付了什么",
+          "level": 2,
+          "start": 7,
+          "end": 17
+        },
+        {
+          "title": "下载与升级",
+          "level": 2,
+          "start": 18,
+          "end": 29
+        },
+        {
+          "title": "批量制作与运行",
+          "level": 2,
+          "start": 30,
+          "end": 54
+        },
+        {
+          "title": "图片文字和视频编码检查",
+          "level": 2,
+          "start": 55,
+          "end": 78
+        },
+        {
+          "title": "验收与限制",
+          "level": 2,
+          "start": 79,
+          "end": 84
+        }
+      ]
+    },
     {
       "path": "docs/story-flow.md",
       "group": "互动影游",
@@ -258,7 +344,7 @@
         "GLB",
         "网格"
       ],
-      "sha256": "d7365b3d05b157c6a6e62323c5f9dc20631ccde8bba1db410a4d3da40cfb2d81",
+      "sha256": "ee1724eebc304310b5454106f67acc753a26e676dbdfe08e03cca4eff597f04c",
       "lines": 43,
       "locations": [
         {

@@ -188,6 +188,7 @@ export function buildDocsIndex(root = ownRoot) {
     "",
   );
   if (catalog.readmeIntro) lines.push("</details>", "");
+  if (catalog.readmeFooter) lines.push(catalog.readmeFooter, "");
   const data = {
     schema: 1,
     catalogSha256: hash(fs.readFileSync(catalogPath)),

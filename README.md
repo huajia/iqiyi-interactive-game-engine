@@ -2,6 +2,22 @@
 
 **用 JavaScript 制作爱奇艺互动影游和浏览器小游戏。** 引擎能记住玩家的选择，提前加载下一场，在切场前显示选择的结果，还能逐帧检查视频压缩后的画质。项目由社区独立开发，与爱奇艺官方无隶属关系。
 
+## 1.0 更新了什么
+
+1.0 把建模、动作、碰撞和打包检查整理成可单独接入的构件。项目仍然可以沿用原来的 JavaScript、Canvas 或 WebGL 渲染方式。
+
+| 制作时遇到的问题 | 1.0 提供的能力 |
+| --- | --- |
+| 导入后部件错位、纹理丢失 | 读取 GLB 节点层级、旋转和矩阵，保留 UV、材质、骨骼和动画，按清单检查缺少的部件与挂点 |
+| 高速物体穿过边界、连续点按容易漏掉 | 连续圆体碰撞、复合刚体、约束和按通道保存的短时输入 |
+| 道具搬运、命中反馈和镜头动作反复重写 | 搬运动画、批量射线、弹簧、时间轴和交互反馈 |
+| 不知道卡顿发生在哪一步 | 记录更新、绘制和输入到提交绘制的耗时，复用静态实例并按预算管理缓存 |
+| 图片里的文字、视频内部编码难检查 | 正式打包前离线识别图片上的 `game`、`￥`、`¥`、`$`，按视频流拦截 AV1 |
+
+[阅读 1.0 版本汇报和迁移说明](docs/release-1.0.md) · [下载纯引擎 ZIP](https://github.com/huajia/iqiyi-interactive-game-engine/releases/download/v1.0.0/shenquan-dahuanggou-engine-1.0.0.zip) · [查看发布记录](https://github.com/huajia/iqiyi-interactive-game-engine/releases/tag/v1.0.0)
+
+纯引擎 ZIP 只提供构件、制作与检查工具、必要依赖说明和测试。想试玩《灯塔来信》和《养一个岛》，可以继续使用下方的原有入口。
+
 ## 用爱奇艺 App 扫码体验三部作品
 
 **请用爱奇艺 App 内的「扫一扫」扫下方二维码。** 点击二维码可放大。点击封面会打开分享页，网页里无法直接游玩。
@@ -95,6 +111,12 @@ npm run actor -- work/my-actor.svg examples/lantern/flat.png
 <details>
 <summary>展开全部指南、章节位置与检索词</summary>
 
+### 版本汇报
+
+| 文档与路径 | 摘要：何时看 | 快速定位 | 检索词 |
+|---|---|---|---|
+| [release-1.0.md](docs/release-1.0.md) | 1.0 的交付内容、升级步骤、批量模型制作、图片文字与 AV1 视频检查及测试边界。 | `这一版交付了什么` L7–17；`下载与升级` L18–29；`批量制作与运行` L30–54；`图片文字和视频编码检查` L55–78；`验收与限制` L79–84 | 1.0、升级、引擎包、OCR、AV1、GLB、帧耗时 |
+
 ### 互动影游
 
 | 文档与路径 | 摘要：何时看 | 快速定位 | 检索词 |
@@ -165,3 +187,11 @@ node tools/docs-index.mjs --check   # 查漏索引、失效行号、本地链接
 代码入口：src/ 按需能力；tools/engine.mjs 工作模式；tools/qa/ 开发验收；examples/ 接入例子。docs/ 下的资料与 QA 依赖、报告不进作品上传包。
 
 </details>
+
+## Star 趋势
+
+如果这些构件帮你完成了项目，欢迎给[这个仓库](https://github.com/huajia/iqiyi-interactive-game-engine)点一颗 Star。
+
+[![神犬大黄狗的 GitHub Star 历史趋势](https://api.star-history.com/svg?repos=huajia/iqiyi-interactive-game-engine&type=Date)](https://www.star-history.com/#huajia/iqiyi-interactive-game-engine&Date)
+
+图表由 [Star History](https://www.star-history.com/) 提供，显示累计星标数。

@@ -2,12 +2,16 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { checkDependencies } from "./check-dependencies.mjs";
+import { readSceneGLB } from "./scene-glb.mjs";
 import { readScultaMesh } from "./sculta-mesh.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 
 // Return one evaluated scene. A failed script never produces a partial asset.
-export async function compileSculta(script, { size = 512, view = "iso" } = {}) {
+export async function compileSculta(
+  script,
+  { size = 512, view = "iso", scene = false } = {},
+) {
   if (!Number.isInteger(size) || size < 16 || size > 2048)
     throw Error("Preview size must be 16–2048");
   const setup = checkDependencies({ root, groups: ["sculta"] });
@@ -34,7 +38,13 @@ export async function compileSculta(script, { size = 512, view = "iso" } = {}) {
       !png.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))
     )
       throw Error("Incomplete model export");
-    return { glb, png, mesh: readScultaMesh(glb), observation };
+    return {
+      glb,
+      png,
+      mesh: readScultaMesh(glb),
+      observation,
+      ...(scene ? { scene: readSceneGLB(glb) } : {}),
+    };
   } finally {
     session.free();
   }

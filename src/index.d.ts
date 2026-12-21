@@ -52,6 +52,9 @@ export interface FramePolicy {
 }
 export class FrameHost {
   constructor(options?: {
+    monitor?: FrameMonitor;
+    pressure?: FramePressure;
+    now?: () => number;
     update?: (time: number) => void;
     draw?: (time: number) => void;
     policy?: () => FramePolicy;
@@ -528,3 +531,447 @@ export function createStoryTransition(options: {
   prefetch(plan: SceneWindow): Promise<unknown[]>;
   switchTo(result: StoryResult): Promise<boolean>;
 };
+
+export interface NavigationPoint {
+  x: number;
+  z: number;
+}
+export interface NavigationObstacle extends NavigationPoint {
+  width: number;
+  depth: number;
+}
+export interface NavigationOptions {
+  minX?: number;
+  maxX?: number;
+  minZ?: number;
+  maxZ?: number;
+  cell?: number;
+  radius?: number;
+  obstacles?: NavigationObstacle[];
+}
+export class GridNavigation {
+  constructor(options?: NavigationOptions);
+  revision: number;
+  obstacles: NavigationObstacle[];
+  setObstacles(obstacles: NavigationObstacle[]): void;
+  clear(x: number, z: number): boolean;
+  segment(from: NavigationPoint, to: NavigationPoint): boolean;
+  path(from: NavigationPoint, to: NavigationPoint): NavigationPoint[] | null;
+  nearest(
+    point: NavigationPoint,
+    options?: { maxDistance?: number },
+  ): NavigationPoint | null;
+  move(
+    actor: NavigationPoint & {
+      route?: NavigationPoint[] | null;
+      routeKey?: string | null;
+    },
+    to: NavigationPoint,
+    distance: number,
+  ): boolean;
+}
+export class CarryTransfers {
+  constructor(options?: {
+    duration?: number;
+    stagger?: number;
+    maxFlights?: number;
+  });
+  clear(): void;
+  queue(event: {
+    actorId: string;
+    item: string;
+    count?: number;
+    kind?: "pickup" | "drop";
+    position: { x: number; y: number; z: number };
+    base?: number;
+    origin?: { x: number; y: number; z: number };
+    duration?: number;
+    arc?: number;
+    targetId?: string;
+    stationId?: string;
+    recipientId?: string;
+  }): number[];
+  drainFinished(): {
+    id: number;
+    actorId: string;
+    item: string;
+    kind: "pickup" | "drop";
+    targetId?: string;
+    stationId?: string;
+    recipientId?: string;
+    position: { x: number; y: number; z: number };
+  }[];
+  advance(seconds: number, options?: { paused?: boolean }): void;
+  view(): Record<string, any>[];
+  pending(actorId: string, item: string): number;
+  bounce(actorId: string): number;
+}
+export function carryArc(
+  from: { x: number; y: number; z: number },
+  to: { x: number; y: number; z: number },
+  progress: number,
+  options?: { height?: number },
+): { x: number; y: number; z: number };
+export function carryItemHeight(item: string): number;
+export function carryStackOffset(
+  items: Record<string, number>,
+  slot: number,
+): { x: number; y: number; z: number };
+export function createCarryVisuals(
+  THREE: any,
+  options?: { look?: any; batch?: boolean; frustum?: any; gradientMap?: any },
+): {
+  root: any;
+  sync(options: Record<string, any>): void;
+  snapshot(): { objects: number; flights: number; held: number };
+  dispose(): void;
+};
+export interface StationVisit extends NavigationPoint {
+  id: string;
+  action?: "pick" | "drop";
+  item?: string;
+  ready: boolean;
+  progress: number;
+}
+export class StationContact {
+  constructor(options?: {
+    radius?: number;
+    releaseRadius?: number;
+    dwell?: number;
+    interval?: number;
+    maxSpeed?: number;
+    lockDirection?: boolean;
+  });
+  reset(): void;
+  advance(
+    seconds: number,
+    actor: NavigationPoint,
+    stations: (NavigationPoint & {
+      id: string;
+      action?: "pick" | "drop";
+      item?: string;
+    })[],
+    options?: { speed?: number; paused?: boolean },
+  ): StationVisit | null;
+}
+export type MotionValue = number | readonly number[];
+export type MotionEasing =
+  | "linear"
+  | "hold"
+  | "easeIn"
+  | "easeOut"
+  | "easeInOut"
+  | "smoothstep"
+  | "backOut";
+export interface MotionTimeline {
+  readonly durationMs: number;
+  readonly trackIds: readonly string[];
+  sample(timeMs: number): Record<string, number | number[]>;
+}
+export function createMotionTimeline(options: {
+  durationMs: number;
+  tracks?: {
+    id: string;
+    keyframes: { at: number; value: MotionValue; ease?: MotionEasing }[];
+  }[];
+}): MotionTimeline;
+export interface MotionPreference {
+  readonly reduced: boolean;
+  accent(normal: number, reduced?: number): number;
+}
+export function createMotionPreference(
+  environment?: { matchMedia?(query: string): { readonly matches: boolean } },
+  options?: { followSystem?: boolean },
+): MotionPreference;
+export class MotionClock {
+  constructor(options: {
+    durationMs: number;
+    maxDeltaMs?: number;
+    loop?: boolean;
+    rate?: number;
+  });
+  readonly timeMs: number;
+  readonly playing: boolean;
+  play(): void;
+  pause(): void;
+  seek(timeMs: number): number;
+  stepFrames(count: number, fps: number): number;
+  tick(hostTimeMs: number): number;
+  snapshot(): {
+    timeMs: number;
+    durationMs: number;
+    playing: boolean;
+    loop: boolean;
+    rate: number;
+    closed: boolean;
+  };
+  dispose(): void;
+}
+export class DampedSpring {
+  constructor(options?: {
+    value?: number;
+    target?: number;
+    velocity?: number;
+    frequencyHz?: number;
+    dampingRatio?: number;
+    maxDeltaMs?: number;
+    restDelta?: number;
+    restSpeed?: number;
+  });
+  readonly value: number;
+  readonly velocity: number;
+  readonly target: number;
+  readonly settled: boolean;
+  setTarget(value: number): void;
+  impulse(velocity: number): void;
+  snap(value?: number): void;
+  advance(deltaMs: number): number;
+  snapshot(): {
+    value: number;
+    target: number;
+    velocity: number;
+    settled: boolean;
+    closed: boolean;
+  };
+  dispose(): void;
+}
+export interface InteractionFeedbackEvent {
+  kind:
+    | "take"
+    | "receive"
+    | "produce"
+    | "serve"
+    | "cash"
+    | "upgrade"
+    | "blocked"
+    | "target";
+  targetId: string;
+  x: number;
+  y?: number;
+  z: number;
+  strength?: number;
+}
+export class InteractionFeedback {
+  constructor(options?: { maxTargets?: number; maxBursts?: number });
+  emit(event: InteractionFeedbackEvent): number;
+  advance(seconds: number, options?: { paused?: boolean }): void;
+  view(id: string): { kind: string | null; bump: number; intensity: number };
+  snapshot(): Record<string, any>;
+  clear(): void;
+  dispose(): void;
+}
+export function createInteractionFeedbackVisuals(
+  THREE: any,
+  options?: { maxBursts?: number; particlesPerBurst?: number },
+): {
+  root: any;
+  update(state: any, camera: any): void;
+  snapshot(): Record<string, any>;
+  dispose(): void;
+};
+export function prepareStaticSceneAsset(options: {
+  id: string;
+  parts: {
+    positions: number[];
+    normals: number[];
+    indices: number[];
+    color: number[];
+  }[];
+  source: {
+    uri: string;
+    revision: string;
+    license: string;
+    attribution: string;
+  };
+  metersPerUnit?: number;
+  upAxis?: "y" | "z";
+  palette?: number[][];
+  anchors?: Record<string, number[]>;
+  maxTriangles?: number;
+  maxVertices?: number;
+}): Record<string, any>;
+export interface FrameCost {
+  samples: number;
+  p50: number | null;
+  p95: number | null;
+  max: number | null;
+}
+export class FrameMonitor {
+  constructor(options?: {
+    size?: number;
+    quality?: {
+      observe(x: object): unknown;
+      resetSampling(): void;
+      snapshot(): unknown;
+    };
+    now?: () => number;
+  });
+  input(key: string, at?: number): void;
+  applied(key: string): void;
+  cancel(key: string): void;
+  reset(): void;
+  record(row: {
+    start: number;
+    updated: number;
+    beforeDraw: number;
+    end: number;
+    active: boolean;
+    fps: number;
+  }): void;
+  snapshot(): {
+    frames: number;
+    pending: number;
+    dropped: number;
+    ms: Record<
+      "update" | "draw" | "total" | "interval" | "inputToDraw",
+      FrameCost
+    >;
+    quality?: unknown;
+  };
+}
+export class ActionBuffer<T = boolean> {
+  constructor(options?: { windowMs?: number; capacity?: number });
+  advance(dtMs: number): void;
+  push(key: string, value?: T): boolean;
+  take(key: string, ready?: boolean): T | undefined;
+  cancel(key: string): boolean;
+  clear(): void;
+}
+export class ResidentCache<T = unknown> {
+  constructor(options: {
+    maxBytes: number;
+    destroy?: (value: T) => void;
+    onError?: (error: unknown) => void;
+  });
+  acquire(
+    key: string | number,
+    bytes: number,
+    make: () => T,
+  ): { value: T; release(): boolean } | null;
+  trim(target?: number): number;
+  dispose(): void;
+  snapshot(): Record<string, number>;
+}
+export interface SweepPoint {
+  x: number;
+  y: number;
+}
+export interface SweepContact {
+  t: number;
+  nx: number;
+  ny: number;
+  depth: number;
+  id: string | number;
+  part: number;
+  bounce: number;
+}
+export class SweepWorld {
+  constructor(options?: { cellSize?: number; maxCells?: number });
+  set(
+    id: string | number,
+    segments: {
+      a: SweepPoint;
+      b?: SweepPoint;
+      radius?: number;
+      bounce?: number;
+    }[],
+  ): void;
+  remove(id: string | number): boolean;
+  clear(): void;
+  cast(p: SweepPoint, delta: SweepPoint, radius: number): SweepContact | null;
+  step(
+    body: SweepPoint & { radius: number; vx: number; vy: number },
+    seconds: number,
+    options?: { limit?: number; restitution?: number },
+  ): {
+    contacts: Array<SweepContact & SweepPoint & { at: number; speed: number }>;
+    unconsumed: number;
+  };
+}
+export class PhysicsRelations {
+  constructor(Matter: any, options?: { hz?: number; maxFrameMs?: number });
+  add(...items: any[]): any;
+  pin(id: string, body: any, point: SweepPoint): any;
+  compound(
+    parts: Array<
+      SweepPoint &
+        (
+          | { kind: "disk"; radius: number }
+          | { kind: "box"; width: number; height: number; angle?: number }
+        )
+    >,
+    options?: object,
+  ): any;
+  connect(
+    id: string,
+    a: any,
+    b: any,
+    options?: {
+      length?: number;
+      stiffness?: number;
+      damping?: number;
+      pointA?: SweepPoint;
+      pointB?: SweepPoint;
+    },
+  ): any;
+  release(id: string): boolean;
+  step(ms: number, afterStep?: (ms: number) => boolean | void): void;
+  dispose(): void;
+}
+export interface MountedScene {
+  root: any;
+  anchor(key: string): any;
+  play(name: string, fadeSeconds?: number): void;
+  update(seconds: number): void;
+  contextLost(): void;
+  snapshot(): Record<string, unknown>;
+  dispose(): void;
+}
+export interface SceneOptions {
+  batch?: boolean;
+  cellSize?: number;
+  distances?: number[];
+  maxBufferBytes?: number;
+  maxTextureBytes?: number;
+}
+export function mountSceneAsset(
+  THREE: any,
+  data: object,
+  options?: SceneOptions & { images?: Map<string, unknown> },
+): MountedScene;
+export function openSceneAsset(
+  THREE: any,
+  url: string,
+  options?: SceneOptions & {
+    signal?: AbortSignal;
+    read?: (path: string, options: object) => Promise<Blob>;
+    decodeImage?: (blob: Blob, signal?: AbortSignal) => Promise<unknown>;
+  },
+): Promise<MountedScene>;
+export function createTracers(
+  THREE: any,
+  options?: { capacity?: number; color?: number },
+): {
+  root: any;
+  begin(): void;
+  emit(a: any, b: any, strength?: number): boolean;
+  end(): void;
+  snapshot(): object;
+  dispose(): void;
+};
+
+export class FramePressure {
+  constructor(onChange?: (busy: boolean) => void);
+  hold(reason: string): () => void;
+  sample(
+    ms: number,
+    options?: { fps?: number; drawn?: boolean; idle?: boolean },
+  ): void;
+  snapshot(): {
+    busy: boolean;
+    overBudget: boolean;
+    costMs: number;
+    yields: number;
+    holds: string[];
+  };
+}

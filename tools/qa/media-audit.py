@@ -7,6 +7,10 @@ import importlib.util
 _spec=importlib.util.spec_from_file_location('audio_cuts',Path(__file__).with_name('audio-cuts.py'));_audio=importlib.util.module_from_spec(_spec);_spec.loader.exec_module(_audio)
 binaries,run=_audio.binaries,_audio.run
 
+_content_spec = importlib.util.spec_from_file_location('media_content', Path(__file__).with_name('media_content.py'))
+_content = importlib.util.module_from_spec(_content_spec)
+_content_spec.loader.exec_module(_content)
+
 ImageFile.LOAD_TRUNCATED_IMAGES = False
 TEXT={'.html','.js','.mjs','.css','.svg','.json','.txt','.xml'}
 PICTURES={'.png':'PNG','.jpg':'JPEG','.jpeg':'JPEG','.webp':'WEBP','.gif':'GIF'}
@@ -42,6 +46,7 @@ def inspect(file,root,ff,probe):
         elif ext in {'.m4a','.mp4','.mp3','.wav'}:
             q=json.loads(run([probe,'-v','error','-show_streams','-show_format','-of','json',file]))
             streams=q.get('streams',[]);audio=[s for s in streams if s['codec_type']=='audio'];video=[s for s in streams if s['codec_type']=='video' and not s.get('disposition',{}).get('attached_pic')]
+            _content.reject_av1(streams, fail)
             container=q['format']['format_name'].split(',');row['actual']={'container':container,'streams':[{k:s[k] for k in ('codec_type','codec_name','profile','sample_rate','channels','pix_fmt') if k in s} for s in streams]}
             if ext=='.mp3' and ('mp3' not in container or not audio or any(s['codec_name']!='mp3' for s in audio)): raise ValueError('MP3 container and Layer III audio required')
             if ext=='.wav' and ('wav' not in container or not audio): raise ValueError('Actual RIFF/WAVE audio required')
@@ -55,7 +60,7 @@ def inspect(file,root,ff,probe):
     except Exception as error: fail('FILE_ENCODING_MISMATCH',str(error))
     row['passed']=not any(f['severity']=='error' for f in row['findings']);return row
 
-def audit(root,out):
+def audit(root,out,scan_images=False):
     root=Path(root).resolve();out=Path(out).resolve()
     if out==root or out.is_relative_to(root): raise ValueError('Report must be outside runtime')
     ff,probe=binaries();files=[]
@@ -66,8 +71,16 @@ def audit(root,out):
             elif entry.is_file(): files.append(entry)
     walk(root)
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool: rows=list(pool.map(lambda file:inspect(file,root,ff,probe),files))
-    report={'schema':1,'root':str(root),'passed':all(r['passed'] for r in rows),'files':rows,'findings':[f for r in rows for f in r['findings']],'scope':'Every upload file: UTF-8 text; image frames/font tables decoded; audio/video container, streams and full decode. JS/CSS semantics and native browser playback are separate checks. No license directory is excluded.'}
+    if scan_images:
+        scratch = out.parent / '.tmp'
+        scratch.mkdir(parents=True, exist_ok=True)
+        scanner = _content.ContentScanner(probe, run, scratch)
+        for file, row in zip(files, rows):
+            if row['passed']:
+                scanner.inspect(file, row)
+    report={'schema':1,'contentAudit':{'av1':'blocked','imageScan':scan_images,
+        'frames':sum(image['frames'] for r in rows for image in r.get('imageChecks',[]))},'root':str(root),'passed':all(r['passed'] for r in rows),'files':rows,'findings':[f for r in rows for f in r['findings']],'scope':'Every upload file: UTF-8 text; image frames/font tables decoded; audio/video container, streams and full decode. JS/CSS semantics and native browser playback are separate checks. No license directory is excluded.'}
     out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');return report
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--runtime',required=True);p.add_argument('--out',required=True);args=p.parse_args();q=audit(args.runtime,args.out);print(json.dumps({'passed':q['passed'],'files':len(q['files']),'findings':q['findings'],'report':args.out},ensure_ascii=False));raise SystemExit(0 if q['passed'] else 1)
+    p=argparse.ArgumentParser();p.add_argument('--runtime',required=True);p.add_argument('--out',required=True);p.add_argument('--scan-images',action='store_true');args=p.parse_args();q=audit(args.runtime,args.out,args.scan_images);print(json.dumps({'passed':q['passed'],'files':len(q['files']),'findings':q['findings'][:20],'report':args.out},ensure_ascii=False));raise SystemExit(0 if q['passed'] else 1)

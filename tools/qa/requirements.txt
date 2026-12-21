@@ -1,3 +1,4 @@
 Pillow==13.0.0
 numpy>=2.2,<3
+-r ocr-requirements.txt
 fonttools[woff]>=4.60,<5

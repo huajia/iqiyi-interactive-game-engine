@@ -1,6 +1,6 @@
 {
   "name": "shenquan-dahuanggou",
-  "version": "0.5.1",
+  "version": "1.0.0",
   "private": true,
   "description": "神犬大黄狗 · 支持爱奇艺互动影游和浏览器小游戏的独立 JavaScript 开源引擎",
   "type": "module",
@@ -36,7 +36,7 @@
     "pretest": "node tools/prepare-work.mjs",
     "workflow": "node tools/engine.mjs",
     "qa": "node tools/qa/cli.mjs run --project examples/island/project.json",
-    "test:tools": "node --test tests/qa-audio.optional.mjs tests/qa-media-loop.optional.mjs tests/menu-art-tool.optional.mjs tests/strong-zip.optional.mjs tests/package-roundtrip.optional.mjs tests/protected-audio.optional.mjs tests/platform-capability-pack.optional.mjs",
+    "test:tools": "node --test tests/qa-audio.optional.mjs tests/qa-media-loop.optional.mjs tests/menu-art-tool.optional.mjs tests/strong-zip.optional.mjs tests/package-roundtrip.optional.mjs tests/protected-audio.optional.mjs tests/platform-capability-pack.optional.mjs tests/media-content.optional.mjs",
     "test:browser": "node --test tests/qa-browser.optional.mjs tests/release-update-browser.optional.mjs tests/island-release.optional.mjs tests/startup-optimizations.optional.mjs tests/classic-module.optional.mjs tests/startup-probe.optional.mjs tests/render-surface.optional.mjs tests/interactive-preview.optional.mjs tests/host-container.optional.mjs tests/official-preview.optional.mjs tests/lantern.optional.mjs",
     "deps:check": "node tools/check-dependencies.mjs",
     "path-studio": "python tools/path-studio/server.py",
@@ -47,7 +47,10 @@
     "build:lantern": "node tools/engine.mjs preview --project examples/lantern/project.json",
     "view:lantern": "node tools/preview.mjs --project examples/lantern/project.json",
     "qa:lantern": "node tools/qa/cli.mjs run --project examples/lantern/project.json",
-    "actor": "node tools/paper-actor.mjs"
+    "actor": "node tools/paper-actor.mjs",
+    "audit:media": "node tools/qa/media-audit.mjs",
+    "test:media": "node --test tests/media-content.optional.mjs",
+    "models:compile": "node tools/asset-plan.mjs"
   },
   "devDependencies": {
     "@noble/ciphers": "2.4.0",
@@ -55,6 +58,7 @@
     "axe-core": "4.14.1",
     "esbuild": "0.28.2",
     "fast-check": "4.10.3",
+    "matter-js": "0.20.0",
     "pixi.js": "8.23.0",
     "playwright": "1.62.1",
     "prettier": "3.6.2",

@@ -2,6 +2,9 @@
 // the next frame or start a second loop. Paused/static views draw on invalidation.
 export class FrameHost {
   constructor({
+    monitor,
+    pressure,
+    now = () => performance.now(),
     update = () => {},
     draw = () => {},
     policy = () => ({ fps: 60, animated: true }),
@@ -12,6 +15,9 @@ export class FrameHost {
     clearTimer = (id) => clearTimeout(id),
   } = {}) {
     Object.assign(this, {
+      monitor,
+      pressure,
+      now,
       update,
       draw,
       policy,
@@ -54,12 +60,14 @@ export class FrameHost {
     this.id = null;
     if (!this.running || this.closed) return;
     try {
+      const started = this.pressure || this.monitor ? this.now() : 0;
       try {
         this.update(time);
         this.counts.updates++;
       } catch (e) {
         this.report("update", e);
       }
+      const updated = this.monitor ? this.now() : 0;
       const {
         fps = 60,
         animated = true,
@@ -76,17 +84,39 @@ export class FrameHost {
         this.lastDraw === null ||
         this.dirty ||
         (animated && time - this.lastDraw >= 1000 / Math.max(1, fps) - 0.5);
+      let drawn = false;
       if (!covered && due) {
         this.dirty = false;
         this.lastDraw = time;
+        const beforeDraw = this.monitor ? this.now() : 0;
         try {
-          this.draw(time);
-          this.counts.draws++;
+          drawn = this.draw(time) !== false;
+          if (drawn) this.counts.draws++;
+          else this.counts.skipped++;
         } catch (e) {
           this.dirty = true;
           this.report("draw", e);
         }
+        if (drawn && this.monitor)
+          try {
+            this.monitor.record({
+              start: started,
+              updated,
+              beforeDraw,
+              end: this.now(),
+              active: animated,
+              fps,
+            });
+          } catch (e) {
+            this.report("monitor", e);
+          }
       } else this.counts.skipped++;
+      if (this.pressure)
+        this.pressure.sample(this.now() - started, {
+          fps,
+          drawn,
+          idle: !animated || covered,
+        });
     } catch (e) {
       this.report("policy", e);
     } finally {
@@ -119,6 +149,7 @@ export class FrameHost {
   }
   stop() {
     this.running = false;
+    this.monitor?.reset();
     if (this.idleTimer !== null) this.clearTimer(this.idleTimer);
     this.idleTimer = null;
     if (this.id !== null) this.cancel(this.id);
@@ -128,6 +159,7 @@ export class FrameHost {
   snapshot() {
     return {
       ...this.counts,
+      ...(this.monitor ? { performance: this.monitor.snapshot() } : {}),
       running: this.running,
       faults: [...this.faults.values()].map((f) => ({ ...f })),
     };

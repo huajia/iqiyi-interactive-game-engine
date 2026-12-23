@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "catalogSha256": "9b60b2e62f18ab2ccb5c3284ab130d82fb7ed9b532b7366bc4ad61eddbcafce0",
+  "catalogSha256": "eb0a58936d014724bf0bec12eb67bf33699fa179d7196e4730b03b68ffdbb775",
   "documents": [
     {
       "path": "docs/release-1.0.md",
@@ -85,6 +85,78 @@
           "level": 2,
           "start": 79,
           "end": 84
+        }
+      ]
+    },
+    {
+      "path": "docs/landscape.md",
+      "group": "运行与适配",
+      "summary": "可选原生横屏请求、旋转兜底、触控逆坐标与右上角宿主菜单避让。",
+      "keywords": [
+        "横屏",
+        "旋转",
+        "触控",
+        "安全区",
+        "官方菜单"
+      ],
+      "sections": [
+        {
+          "title": "原生横屏、旋转兜底与宿主菜单避让",
+          "level": 1,
+          "start": 1,
+          "end": 85
+        },
+        {
+          "title": "按需启用横屏",
+          "level": 2,
+          "start": 3,
+          "end": 10
+        },
+        {
+          "title": "接入现有画布与帧循环",
+          "level": 2,
+          "start": 11,
+          "end": 59
+        },
+        {
+          "title": "避开右上角深色菜单",
+          "level": 2,
+          "start": 60,
+          "end": 79
+        },
+        {
+          "title": "验证与限制",
+          "level": 2,
+          "start": 80,
+          "end": 85
+        }
+      ],
+      "sha256": "46a7c879fd9ff7b0b26887406bcd7e9abcc9eaa100a605947a6098422f15c04c",
+      "lines": 85,
+      "locations": [
+        {
+          "title": "按需启用横屏",
+          "level": 2,
+          "start": 3,
+          "end": 10
+        },
+        {
+          "title": "接入现有画布与帧循环",
+          "level": 2,
+          "start": 11,
+          "end": 59
+        },
+        {
+          "title": "避开右上角深色菜单",
+          "level": 2,
+          "start": 60,
+          "end": 79
+        },
+        {
+          "title": "验证与限制",
+          "level": 2,
+          "start": 80,
+          "end": 85
         }
       ]
     },
@@ -657,131 +729,131 @@
           "title": "能力地图与边界",
           "level": 1,
           "start": 1,
-          "end": 141
+          "end": 143
         },
         {
           "title": "如何判断能力属于哪一层",
           "level": 2,
-          "start": 5,
-          "end": 11
+          "start": 7,
+          "end": 13
         },
         {
           "title": "全部运行时模块",
           "level": 2,
-          "start": 12,
-          "end": 125
+          "start": 14,
+          "end": 127
         },
         {
           "title": "影游与角色",
           "level": 3,
-          "start": 14,
-          "end": 17
+          "start": 16,
+          "end": 19
         },
         {
           "title": "调度、生命周期与短局状态",
           "level": 3,
-          "start": 18,
-          "end": 27
+          "start": 20,
+          "end": 29
         },
         {
           "title": "资源与共享租约",
           "level": 3,
-          "start": 28,
-          "end": 37
+          "start": 30,
+          "end": 39
         },
         {
           "title": "插件与外部渲染器",
           "level": 3,
-          "start": 38,
-          "end": 45
+          "start": 40,
+          "end": 47
         },
         {
           "title": "绘制、贴图与画质",
           "level": 3,
-          "start": 46,
-          "end": 55
+          "start": 48,
+          "end": 57
         },
         {
           "title": "空间、地形与遮挡",
           "level": 3,
-          "start": 56,
-          "end": 63
+          "start": 58,
+          "end": 65
         },
         {
           "title": "骨骼、形变、动作与接触",
           "level": 3,
-          "start": 64,
-          "end": 71
+          "start": 66,
+          "end": 73
         },
         {
           "title": "物理与规则原语",
           "level": 3,
-          "start": 72,
-          "end": 79
+          "start": 74,
+          "end": 81
         },
         {
           "title": "输入、坐标与演示",
           "level": 3,
-          "start": 80,
-          "end": 87
+          "start": 82,
+          "end": 89
         },
         {
           "title": "存档、宿主与运营接口",
           "level": 3,
-          "start": 88,
-          "end": 95
+          "start": 90,
+          "end": 97
         },
         {
           "title": "页面内协作计算",
           "level": 3,
-          "start": 96,
-          "end": 103
+          "start": 98,
+          "end": 105
         },
         {
           "title": "环境与视觉反馈",
           "level": 3,
-          "start": 104,
-          "end": 111
+          "start": 106,
+          "end": 113
         },
         {
           "title": "玩法与生态模型",
           "level": 3,
-          "start": 112,
-          "end": 119
+          "start": 114,
+          "end": 121
         },
         {
           "title": "内容数据与更新",
           "level": 3,
-          "start": 120,
-          "end": 125
+          "start": 122,
+          "end": 127
         },
         {
           "title": "对几个容易低估或高估的点",
           "level": 2,
-          "start": 126,
-          "end": 135
+          "start": 128,
+          "end": 137
         },
         {
           "title": "工具与验证在哪里",
           "level": 2,
-          "start": 136,
-          "end": 141
+          "start": 138,
+          "end": 143
         }
       ],
-      "sha256": "2f2d0304927ad0e5ccbe4e457a8cbd59241c576f6099d0d244aee920d65a2ea3",
-      "lines": 141,
+      "sha256": "0c82dfd2c7cdc0627cd4913ed1f2d367df69fedcdd923352f7fcb63011be244a",
+      "lines": 143,
       "locations": [
         {
           "title": "全部运行时模块",
           "level": 2,
-          "start": 12,
-          "end": 125
+          "start": 14,
+          "end": 127
         },
         {
           "title": "对几个容易低估或高估的点",
           "level": 2,
-          "start": 126,
-          "end": 135
+          "start": 128,
+          "end": 137
         }
       ]
     },

@@ -2,6 +2,8 @@
 
 核心源码 src/ 共 117 个运行时 .mjs 模块，另有类型入口 index.d.ts。本页按源码归类，每个模块都能直接打开；数量不是成熟度评分，也不把未提取的项目方案算成已经具备的通用能力。
 
+横屏作品可选用 [landscape-viewport](../src/landscape-viewport.mjs) 和 [host-menu-layout](../src/host-menu-layout.mjs)：请求原生横屏、按实际视口提供旋转兜底，并统一触控和宿主菜单避让坐标。接入方式与测试边界见[横屏指南](landscape.md)。
+
 ## 如何判断能力属于哪一层
 
 - 核心模块：调度、资源、输入、几何、状态与规则，按需引用。

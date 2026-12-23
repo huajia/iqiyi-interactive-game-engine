@@ -975,3 +975,67 @@ export class FramePressure {
     holds: string[];
   };
 }
+
+export interface LandscapeView {
+  landscape: boolean;
+  turn: 0 | 1;
+  width: number;
+  height: number;
+  native: "unavailable" | "pending" | "unconfirmed" | "portrait" | "landscape";
+  hostCapsule: boolean;
+}
+export interface LandscapeBridge {
+  hasBridge(): boolean;
+  call(
+    group: string,
+    method: string,
+    params: { orientation: "landscape" | "auto" },
+  ): Promise<unknown>;
+}
+export interface LandscapeDrag {
+  active: boolean;
+  x: number;
+  y: number;
+  originX: number;
+  originY: number;
+  offsetX: number;
+  offsetY: number;
+}
+export interface ViewportRect {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+export function createLandscapeViewport(options: {
+  main: HTMLElement;
+  surface?: Element;
+  landscape?: boolean;
+  viewport?: () => { width: number; height: number };
+  touch?: () => boolean;
+  changed?: (state: LandscapeView) => void;
+}): {
+  view(): LandscapeView;
+  resize(): LandscapeView;
+  connect(bridge: LandscapeBridge | null): void;
+  setLandscape(enabled: boolean): void;
+  point(clientX: number, clientY: number): { x: number; y: number };
+  clientPoint(x: number, y: number): { x: number; y: number };
+  vector(x: number, y: number): { x: number; y: number };
+  rect(rect: Pick<DOMRect, "left" | "top" | "width" | "height">): ViewportRect;
+  drag<T extends LandscapeDrag>(raw: T): T;
+  dispose(): void;
+};
+export function hostMenuLayout(
+  width: number,
+  height: number,
+  options?: {
+    enabled?: boolean;
+    turn?: 0 | 1;
+    minWidth?: number;
+    menuHeight?: number;
+    widthRatio?: number;
+    insetTop?: number;
+    insetRight?: number;
+  },
+): ViewportRect & { reserved: ViewportRect | null };

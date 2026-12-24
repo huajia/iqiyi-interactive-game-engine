@@ -175,7 +175,7 @@ npm run actor -- work/my-actor.svg examples/lantern/flat.png
 
 | 文档与路径 | 摘要：何时看 | 快速定位 | 检索词 |
 |---|---|---|---|
-| [dependency-licenses.json](docs/dependency-licenses.json) | 已锁 npm 开发依赖的版本、来源和许可证清单 | L1–743 | MIT、MPL、依赖、授权 |
+| [dependency-licenses.json](docs/dependency-licenses.json) | 已锁 npm 开发依赖的版本、来源和许可证清单 | L1–759 | MIT、MPL、依赖、授权 |
 
 ### 开发经验
 

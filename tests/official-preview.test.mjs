@@ -37,7 +37,11 @@ test("preview input is a byte-preserving in-memory ZIP and does not touch runtim
         .subarray(offset + 30, offset + 30 + nameLength)
         .toString(),
       start = offset + 30 + nameLength + extra,
-      data = inflateRawSync(result.bytes.subarray(start, start + size));
+      stored = result.bytes.subarray(start, start + size),
+      data =
+        result.bytes.readUInt16LE(offset + 8) === 0
+          ? stored
+          : inflateRawSync(stored);
     assert.deepEqual(data, fs.readFileSync(path.join(root, name)));
     assert.equal(crc32(data), result.bytes.readUInt32LE(offset + 14));
     offset = start + size;

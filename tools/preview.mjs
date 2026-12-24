@@ -18,11 +18,7 @@ import {
 } from "./official-preview-runtime.mjs";
 import { previewInput } from "./qa/preview-input.mjs";
 
-const previewLimits = {
-  maxUnpackedBytes: 50_000_000,
-  maxFiles: 500,
-  maxBytes: 20_000_000,
-};
+const previewLimits = packagePolicy.official;
 const mime = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
@@ -376,6 +372,8 @@ export function createPreviewServer({
           "/styles.css": "styles.css",
           "/official": "official.html",
           "/official.mjs": "official.mjs",
+          "/host-menu.mjs": "host-menu.mjs",
+          "/host-menu-layout.mjs": "../../src/host-menu-layout.mjs",
         };
         if (!uiFiles[url.pathname]) {
           res.writeHead(404).end();

@@ -40,3 +40,7 @@ The original Lantern Letter demo, its character drawings and the generated examp
 The scene adapter accepts the caller's Three.js instance. Geometry simplification uses the meshoptimizer module supplied by the pinned Three.js development dependency. Physics tests use Matter.js 0.20.0. The authoring tools and tests reference these packages without copying the libraries into this repository.
 
 Local image inspection uses RapidOCR 3.3.1 with the bundled PP-OCRv4 detector and recognizer, ONNX Runtime and resvg-py. Install them separately using the QA requirements. Model weights, native binaries and downloaded fonts are not distributed in the engine archive. Check the installed packages and model notices for their own licenses.
+
+## PixiJS Workbench 8.24.0
+
+The official iQIYI Workbench build is retained byte for byte under `vendor/pixi-workbench/pixi.js`, with the complete upstream notices in `LICENSES.txt` and URL/hash provenance in `source.json`. PixiJS and the bundled components retain the licenses listed there. The optional build adapter selects the existing main-thread image decoder instead of bitmap workers and makes equivalent regex/string replacement transformations for the platform build. The vendored original file is unchanged. The previous npm Pixi 8.23 dependency is no longer used.

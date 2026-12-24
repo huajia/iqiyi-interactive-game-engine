@@ -1,3 +1,7 @@
+import {
+  readPixiWorkbench,
+  pixiWorkbenchRevision,
+} from "./pixi-workbench-build.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -196,7 +200,6 @@ function checkNpmDependencies(root, groups) {
           "acorn",
           "vite",
           "three",
-          "pixi.js",
           "@noble/ciphers",
         ];
       if (g === "qa") return ["axe-core", "fast-check", "playwright"];
@@ -220,6 +223,24 @@ function checkNpmDependencies(root, groups) {
         expected,
         actual,
         repair: "npm ci --ignore-scripts",
+      });
+  }
+  if (groups.includes("build")) {
+    let passed = true;
+    try {
+      readPixiWorkbench(path.join(root, "vendor/pixi-workbench"));
+    } catch {
+      passed = false;
+    }
+    checked.push({
+      name: "pixi-workbench",
+      expected: pixiWorkbenchRevision.version,
+      passed,
+    });
+    if (!passed)
+      issues.push({
+        code: "VENDORED_PIXI_HASH_MISMATCH",
+        name: "pixi-workbench",
       });
   }
   return {

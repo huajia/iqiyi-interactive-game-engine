@@ -2,6 +2,15 @@
 
 **用 JavaScript 制作爱奇艺互动影游和浏览器小游戏。** 引擎能记住玩家的选择，提前加载下一场，在切场前显示选择的结果，还能逐帧检查视频压缩后的画质。项目由社区独立开发，与爱奇艺官方无隶属关系。
 
+## 1.1 更新了什么
+
+- 新增“横屏 · 宿主菜单遮挡”预览与 QA，检查右上角菜单覆盖和触控。
+- 同步新版[官方预览组件](docs/official-preview.md)，本地预览仍无需登录或上传。
+- 接入 [PixiJS 8.24.0 工场版](docs/pixi-workbench.md)，移除旧版 npm 依赖和动态函数适配代码。
+- ZIP 上限提高到 80 MiB，解压后上限为 200 MiB，最多 2000 个文件；预览、审计与打包统一校验。
+
+[阅读 1.1 版本汇报](docs/release-1.1.md) · [下载 1.1 独立引擎 ZIP](https://github.com/huajia/iqiyi-interactive-game-engine/releases/download/v1.1.0/shenquan-dahuanggou-engine-1.1.0.zip) · [查看 1.1 Release](https://github.com/huajia/iqiyi-interactive-game-engine/releases/tag/v1.1.0)
+
 ## 1.0 更新了什么
 
 1.0 把建模、动作、碰撞和打包检查整理成可单独接入的构件。项目仍然可以沿用原来的 JavaScript、Canvas 或 WebGL 渲染方式。
@@ -115,6 +124,7 @@ npm run actor -- work/my-actor.svg examples/lantern/flat.png
 
 | 文档与路径 | 摘要：何时看 | 快速定位 | 检索词 |
 |---|---|---|---|
+| [release-1.1.md](docs/release-1.1.md) | 官方预览与 80 MiB 上传限制、横屏菜单遮挡 QA、PixiJS 8.24.0 工场版及迁移和下载。 | `官方预览和上传限制` L5–16；`横屏菜单遮挡 QA` L17–24；`PixiJS 迁移` L25–30；`下载和验证` L31–36 | 1.1、Release、80 MiB、200 MiB、2000、横屏、宿主菜单、Pixi |
 | [release-1.0.md](docs/release-1.0.md) | 1.0 的交付内容、升级步骤、批量模型制作、图片文字与 AV1 视频检查及测试边界。 | `这一版交付了什么` L7–17；`下载与升级` L18–29；`批量制作与运行` L30–54；`图片文字和视频编码检查` L55–78；`验收与限制` L79–84 | 1.0、升级、引擎包、OCR、AV1、GLB、帧耗时 |
 
 ### 运行与适配
@@ -136,12 +146,12 @@ npm run actor -- work/my-actor.svg examples/lantern/flat.png
 |---|---|---|---|
 | [video-quality.md](docs/video-quality.md) | 逐帧比较可见画面，定位低分时刻，核对音轨和最终 ZIP 大小。 | `准备清单` L5–24；`运行与读分` L25–40；`接入自动验收` L41–48 | 画质、VMAF、SSIM、FFmpeg、ZIP、video-quality |
 | [sculta.md](docs/sculta.md) | 接入 wrong-nebula 的 Sculta，用信标示例导出模型、预览图和网格。 | `安装和试跑` L5–16；`在制作脚本中调用` L17–37；`跟进上游更新` L38–43 | Sculta、3D、建模、GLB、网格 |
-| [official-preview.md](docs/official-preview.md) | 官方网页预览组件、ZIP校验和Service Worker在本地运行，无须登录上传，自动QA与iPhone/iPad横竖屏。 | `使用` L3–19；`实际复用的代码` L20–32；`自动 QA` L33–52；`范围` L53–58 | 官方预览、本地预览、Service Worker、ZIP、iPhone、iPad、QA |
+| [official-preview.md](docs/official-preview.md) | 官方网页预览组件、ZIP校验和Service Worker在本地运行，无须登录上传，自动QA与iPhone/iPad横竖屏。 | `使用` L7–23；`实际复用的代码` L24–36；`自动 QA` L43–62；`范围` L63–68 | 官方预览、本地预览、Service Worker、ZIP、iPhone、iPad、QA |
 | [platform-capability-warnings.md](docs/platform-capability-warnings.md) | 爱奇艺目标能力范围与IndexedDB启动读取预警，包外报告及源码位置，保留通用浏览器目标。 | `何时启用` L3–16；`IndexedDB启动风险` L17–26；`报告与范围` L27–37 | IndexedDB、权限、启动卡顿、预警、warnings、iqiyi |
 | [startup-performance.md](docs/startup-performance.md) | 引擎启动分段诊断、重复尺寸过滤、起始画质、分批准备、位图快照与经典脚本按需加载。 | `公共引擎更新` L3–22；`经典脚本按需加载` L23–45；`开发侧启动采集` L46–63；`验证边界` L64–69 | 启动、首屏、FCP、长任务、initialLevel、分片、位图、取消 |
 | [content-data-and-updates.md](docs/content-data-and-updates.md) | 文字与声音AES封装、Vite资源版本清单、安全更新提示与小岛真实接入。 | `文字与声音数据` L3–30；`内容地址与更新检测` L31–56 | AES、Base64、版本、缓存、声音、台词、release.json、Vite、资源更新 |
 | [toolbox.md](docs/toolbox.md) | 路径工坊、QA、文案、音频循环、素材处理、构建审计与ZIP压缩 | `安装与可选依赖` L5–23；`音频裁切与循环` L56–113；`路径工坊与 SVG 绑骨` L114–123 | QA、循环音、音频、路径工坊、压缩 |
-| [tools.md](docs/tools.md) | 资源租约、静态 Pixi、字体子集与开发检查 | `Pixi 静态实现` L24–47；`字体子集与缺字` L48–68 | Pixi、字体、插件 |
+| [tools.md](docs/tools.md) | 资源租约、静态 Pixi、字体子集与开发检查 | `PixiJS 8.24.0 工场版` L24–27；`字体子集与缺字` L28–48 | Pixi、字体、插件 |
 
 ### 能力与边界
 
@@ -165,7 +175,7 @@ npm run actor -- work/my-actor.svg examples/lantern/flat.png
 
 | 文档与路径 | 摘要：何时看 | 快速定位 | 检索词 |
 |---|---|---|---|
-| [dependency-licenses.json](docs/dependency-licenses.json) | 已锁 npm 开发依赖的版本、来源和许可证清单 | L1–855 | MIT、MPL、依赖、授权 |
+| [dependency-licenses.json](docs/dependency-licenses.json) | 已锁 npm 开发依赖的版本、来源和许可证清单 | L1–743 | MIT、MPL、依赖、授权 |
 
 ### 开发经验
 
@@ -178,6 +188,12 @@ npm run actor -- work/my-actor.svg examples/lantern/flat.png
 | [图集与自适应画质.md](docs/experience/图集与自适应画质.md) | 图集与自适应画质：项目中的问题、处理方法和验证边界 | L1–88 | 经验、开发、图集与自适应画质 |
 | [透视贴片与合成缓存.md](docs/experience/透视贴片与合成缓存.md) | 透视贴片与合成缓存：项目中的问题、处理方法和验证边界 | L1–37 | 经验、开发、透视贴片与合成缓存 |
 | [加密与压缩边界.md](docs/experience/加密与压缩边界.md) | 加密与压缩边界：项目中的问题、处理方法和验证边界 | L1–53 | 经验、开发、加密与压缩边界 |
+
+### 开发工具
+
+| 文档与路径 | 摘要：何时看 | 快速定位 | 检索词 |
+|---|---|---|---|
+| [pixi-workbench.md](docs/pixi-workbench.md) | PixiJS 8.24.0 工场版的本地来源、构建、单帧调度、旧版迁移与平台验收。 | `构建接入` L5–44；`从旧版迁移` L45–51；`平台处理与验证` L52–62 | Pixi、WorkbenchPixi、8.24.0、pixiWorkbenchPlugin、CSP、Worker、FrameHost |
 
 ## 搜索与维护
 

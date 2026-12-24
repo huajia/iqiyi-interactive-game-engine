@@ -171,7 +171,7 @@ export async function runQuality(
       hostContainers:
         options.hostContainers ??
         (config.target === "iqiyi"
-          ? ["official-preview", "official-device"]
+          ? ["official-preview", "official-device", "official-landscape"]
           : ["direct"]),
       browser: launch,
       layout: options.layout,

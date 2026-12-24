@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "id": "iqiyi-package-snapshot-20261115",
+  "id": "iqiyi-package-snapshot-20261224",
   "source": {
     "url": "https://pages.iqiyi.com/up/interactive-app.html#s2-3",
     "packageUrl": "https://pages.iqiyi.com/up/interactive-app.html#s2-2",
@@ -10,7 +10,7 @@
   "official": {
     "archiveExtension": ".zip",
     "entry": "index.html",
-    "maxBytes": 20000000,
+    "maxBytes": 83886080,
     "allowedExtensions": [
       ".html",
       ".js",
@@ -31,7 +31,23 @@
       ".txt",
       ".xml"
     ],
-    "maxFiles": 500
+    "maxFiles": 2000,
+    "maxUnpackedBytes": 209715200,
+    "sizeLimitSource": {
+      "url": "https://creator.iqiyi.com/static/js/createAppEntry-0641dba5.js",
+      "sha256": "e048fc73ef4183bb83fc9c9c1d1591134e67ecd68893b302ad5fbe858ea2121f",
+      "retrievedOn": "2026-12-24",
+      "zipMiB": 80,
+      "unpackedMiB": 200,
+      "authority": "Current official creator constants: 80*1024*1024 ZIP bytes and 200*1024*1024 extracted bytes. User explicitly requested the 80M ZIP upgrade."
+    },
+    "unpackedLimitAuthority": "2026-12-24 official creator constants supersede the earlier user-relayed 50m limit: 200*1024*1024 bytes; root v remains outside ZIP.",
+    "fileCountSource": {
+      "url": "https://creator.iqiyi.com/static/js/index-e20d40a3.js",
+      "sha256": "274b15e40f4d695c3df8f866d36f537b158d5b4d2cab4a9c9283fd0718fe3d23",
+      "retrievedOn": "2026-12-24",
+      "authority": "Official decoder constant ze=2e3, shared by upload validation and preview normalization."
+    }
   },
   "project": {
     "imageText": ["game", "¥", "￥", "$"],

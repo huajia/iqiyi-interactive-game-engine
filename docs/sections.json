@@ -1,7 +1,82 @@
 {
   "schema": 1,
-  "catalogSha256": "eb0a58936d014724bf0bec12eb67bf33699fa179d7196e4730b03b68ffdbb775",
+  "catalogSha256": "f21707f8213ececa4170f0de585f03ef92b86b367e2d7a58fd89c771479fffce",
   "documents": [
+    {
+      "path": "docs/release-1.1.md",
+      "group": "版本汇报",
+      "summary": "官方预览与 80 MiB 上传限制、横屏菜单遮挡 QA、PixiJS 8.24.0 工场版及迁移和下载。",
+      "keywords": [
+        "1.1",
+        "Release",
+        "80 MiB",
+        "200 MiB",
+        "2000",
+        "横屏",
+        "宿主菜单",
+        "Pixi"
+      ],
+      "sections": [
+        {
+          "title": "1.1 · 官方预览、横屏 QA 与 PixiJS 工场版",
+          "level": 1,
+          "start": 1,
+          "end": 36
+        },
+        {
+          "title": "官方预览和上传限制",
+          "level": 2,
+          "start": 5,
+          "end": 16
+        },
+        {
+          "title": "横屏菜单遮挡 QA",
+          "level": 2,
+          "start": 17,
+          "end": 24
+        },
+        {
+          "title": "PixiJS 迁移",
+          "level": 2,
+          "start": 25,
+          "end": 30
+        },
+        {
+          "title": "下载和验证",
+          "level": 2,
+          "start": 31,
+          "end": 36
+        }
+      ],
+      "sha256": "7fe3d16e33456c59598653a40e5db7549374f05249e030511e1b8a6b5a9e7e0d",
+      "lines": 36,
+      "locations": [
+        {
+          "title": "官方预览和上传限制",
+          "level": 2,
+          "start": 5,
+          "end": 16
+        },
+        {
+          "title": "横屏菜单遮挡 QA",
+          "level": 2,
+          "start": 17,
+          "end": 24
+        },
+        {
+          "title": "PixiJS 迁移",
+          "level": 2,
+          "start": 25,
+          "end": 30
+        },
+        {
+          "title": "下载和验证",
+          "level": 2,
+          "start": 31,
+          "end": 36
+        }
+      ]
+    },
     {
       "path": "docs/release-1.0.md",
       "group": "版本汇报",
@@ -356,7 +431,7 @@
         "ZIP",
         "video-quality"
       ],
-      "sha256": "31b2f577754b3e59fcf9fc6cea9f0caf9b918f859a978e5939e2d922810ace8f",
+      "sha256": "d41406f091abf23180af3bec991f95de3413f1c0a96bf4bb160aeb4727eab9c9",
       "lines": 48,
       "locations": [
         {
@@ -448,31 +523,43 @@
           "title": "官方预览代码在本地运行",
           "level": 1,
           "start": 1,
-          "end": 58
+          "end": 68
+        },
+        {
+          "title": "2026-12-24 平台更新",
+          "level": 2,
+          "start": 3,
+          "end": 6
         },
         {
           "title": "使用",
           "level": 2,
-          "start": 3,
-          "end": 19
+          "start": 7,
+          "end": 23
         },
         {
           "title": "实际复用的代码",
           "level": 2,
-          "start": 20,
-          "end": 32
+          "start": 24,
+          "end": 36
+        },
+        {
+          "title": "横屏宿主菜单遮挡",
+          "level": 2,
+          "start": 37,
+          "end": 42
         },
         {
           "title": "自动 QA",
           "level": 2,
-          "start": 33,
-          "end": 52
+          "start": 43,
+          "end": 62
         },
         {
           "title": "范围",
           "level": 2,
-          "start": 53,
-          "end": 58
+          "start": 63,
+          "end": 68
         }
       ],
       "keywords": [
@@ -484,32 +571,32 @@
         "iPad",
         "QA"
       ],
-      "sha256": "c42ff6984fcad676c3374032cfab4ee6e916a279f135623b2e35b15919a1bf28",
-      "lines": 58,
+      "sha256": "6ad97ba69b57949a37b596f8155c61e7c48c0887b5c2268467aefe637938c08e",
+      "lines": 68,
       "locations": [
         {
           "title": "使用",
           "level": 2,
-          "start": 3,
-          "end": 19
+          "start": 7,
+          "end": 23
         },
         {
           "title": "实际复用的代码",
           "level": 2,
-          "start": 20,
-          "end": 32
+          "start": 24,
+          "end": 36
         },
         {
           "title": "自动 QA",
           "level": 2,
-          "start": 33,
-          "end": 52
+          "start": 43,
+          "end": 62
         },
         {
           "title": "范围",
           "level": 2,
-          "start": 53,
-          "end": 58
+          "start": 63,
+          "end": 68
         }
       ]
     },
@@ -1013,7 +1100,7 @@
           "title": "工具与适配器",
           "level": 1,
           "start": 1,
-          "end": 95
+          "end": 74
         },
         {
           "title": "资源与插件",
@@ -1022,44 +1109,44 @@
           "end": 23
         },
         {
-          "title": "Pixi 静态实现",
+          "title": "PixiJS 8.24.0 工场版",
           "level": 2,
           "start": 24,
-          "end": 47
+          "end": 27
         },
         {
           "title": "字体子集与缺字",
           "level": 2,
-          "start": 48,
-          "end": 68
+          "start": 28,
+          "end": 48
         },
         {
           "title": "开发与发布检查",
           "level": 2,
-          "start": 69,
-          "end": 74
+          "start": 49,
+          "end": 54
         },
         {
           "title": "页面内协作任务与平台限制",
           "level": 2,
-          "start": 75,
-          "end": 95
+          "start": 55,
+          "end": 74
         }
       ],
-      "sha256": "7cae7f05a4a5a13d4751fabe0aa5e5cda066df49a8cec7b916b15d13b9ea7cf9",
-      "lines": 95,
+      "sha256": "bd44aa17fd7c2c1e931d2f97ad827d0cd354399a925fd6d5bce851bdef044f1e",
+      "lines": 74,
       "locations": [
         {
-          "title": "Pixi 静态实现",
+          "title": "PixiJS 8.24.0 工场版",
           "level": 2,
           "start": 24,
-          "end": 47
+          "end": 27
         },
         {
           "title": "字体子集与缺字",
           "level": 2,
-          "start": 48,
-          "end": 68
+          "start": 28,
+          "end": 48
         }
       ]
     },
@@ -1156,8 +1243,8 @@
         "授权"
       ],
       "sections": [],
-      "sha256": "4a038a794014c67946743bb9451f0a343e092d17a5534ce674c5a774a252ac8c",
-      "lines": 855,
+      "sha256": "dfc1f2936ee1f8151aef6cddc4f677f9defbc09705644941ded6041d6f94e063",
+      "lines": 743,
       "locations": []
     },
     {
@@ -1522,6 +1609,68 @@
       "sha256": "d079127577d5a18a3593ce63cabae254d3066dd1f517959d61acab0fdaeb7512",
       "lines": 53,
       "locations": []
+    },
+    {
+      "path": "docs/pixi-workbench.md",
+      "summary": "PixiJS 8.24.0 工场版的本地来源、构建、单帧调度、旧版迁移与平台验收。",
+      "keywords": [
+        "Pixi",
+        "WorkbenchPixi",
+        "8.24.0",
+        "pixiWorkbenchPlugin",
+        "CSP",
+        "Worker",
+        "FrameHost"
+      ],
+      "sections": [
+        {
+          "title": "PixiJS 8.24.0 工场版",
+          "level": 1,
+          "start": 1,
+          "end": 62
+        },
+        {
+          "title": "构建接入",
+          "level": 2,
+          "start": 5,
+          "end": 44
+        },
+        {
+          "title": "从旧版迁移",
+          "level": 2,
+          "start": 45,
+          "end": 51
+        },
+        {
+          "title": "平台处理与验证",
+          "level": 2,
+          "start": 52,
+          "end": 62
+        }
+      ],
+      "group": "开发工具",
+      "sha256": "ada7b701d2fda5bbae33cd08419e9598932b8463f7bef5d34945ee4189119f29",
+      "lines": 62,
+      "locations": [
+        {
+          "title": "构建接入",
+          "level": 2,
+          "start": 5,
+          "end": 44
+        },
+        {
+          "title": "从旧版迁移",
+          "level": 2,
+          "start": 45,
+          "end": 51
+        },
+        {
+          "title": "平台处理与验证",
+          "level": 2,
+          "start": 52,
+          "end": 62
+        }
+      ]
     }
   ]
 }

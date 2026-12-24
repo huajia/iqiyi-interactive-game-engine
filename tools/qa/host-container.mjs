@@ -1,3 +1,4 @@
+import { hostMenuLayout } from "../../src/host-menu-layout.mjs";
 // Development-only hosting envelopes, never imported by an uploaded work.
 export const hostContainerProfiles = Object.freeze({
   "official-preview": {
@@ -18,6 +19,18 @@ export const hostContainerProfiles = Object.freeze({
     official: true,
     device: true,
     topBarPx: 64,
+    sandbox: "allow-scripts allow-same-origin allow-popups allow-forms",
+    source: "https://creator.iqiyi.com/interactive-app/catalog/create",
+  },
+  "official-landscape": {
+    id: "official-landscape",
+    title: "横屏 · 宿主菜单遮挡",
+    kind: "iframe",
+    official: true,
+    device: true,
+    landscapeOnly: true,
+    menuOcclusion: true,
+    topBarPx: 0,
     sandbox: "allow-scripts allow-same-origin allow-popups allow-forms",
     source: "https://creator.iqiyi.com/interactive-app/catalog/create",
   },
@@ -106,6 +119,15 @@ export function hostGeometry(profile, viewport) {
     },
     topBarPx: top,
     bottomBarPx: bottom,
+    ...(profile.menuOcclusion
+      ? {
+          hostMenuOcclusion: {
+            reserved: hostMenuLayout(width, height).reserved,
+            scope:
+              "Conservative shared host-menu reservation, not measured native-client dimensions",
+          },
+        }
+      : {}),
   };
 }
 export function hostShellHtml(profile, geometry, entry) {

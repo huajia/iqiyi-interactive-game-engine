@@ -3,8 +3,11 @@ import {
   officialValidation,
   fromEntries,
 } from "/official-runtime/entry.js";
+import { mountHostMenuOcclusion } from "./host-menu.mjs";
 const params = new URLSearchParams(location.search),
   host = document.querySelector("#official-root");
+const menuOcclusion = params.get("occlusion") === "host-menu";
+let hostMenuOcclusion = null;
 // The site's pingback directive is analytics, not a preview dependency.
 window.Vue.directive("pingback", {});
 if (params.has("width")) {
@@ -22,6 +25,11 @@ if (params.has("width")) {
   const style = document.createElement("style");
   style.textContent = `.app-preview-phone{width:${width}px!important;height:${height}px!important}`;
   document.head.append(style);
+  if (menuOcclusion) {
+    style.textContent +=
+      " .app-preview-phone__header{display:none!important}.app-preview-phone__iframe{top:0!important;height:100%!important}";
+    hostMenuOcclusion = mountHostMenuOcclusion(width, height);
+  }
 }
 const messages = [];
 const emit = (type, data) =>
@@ -106,6 +114,7 @@ try {
       module: manifest.entry,
       sourceHashes: manifest.sources,
       zipSha256: response.headers.get("X-Preview-Sha256"),
+      hostMenuOcclusion,
     }),
   );
 } catch (error) {

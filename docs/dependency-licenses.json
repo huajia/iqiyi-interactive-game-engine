@@ -3,22 +3,6 @@
   "scope": "npm lock inventory; installed dependencies retain their own licenses",
   "packages": [
     {
-      "name": "@emnapi/core",
-      "version": "2.0.0-beta.2",
-      "license": "MIT",
-      "development": true,
-      "optional": true,
-      "source": "https://registry.npmjs.org/@emnapi/core/-/core-2.0.0-beta.2.tgz"
-    },
-    {
-      "name": "@emnapi/runtime",
-      "version": "2.0.0-beta.2",
-      "license": "MIT",
-      "development": true,
-      "optional": true,
-      "source": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-2.0.0-beta.2.tgz"
-    },
-    {
       "name": "@emnapi/wasi-threads",
       "version": "2.2.0",
       "license": "MIT",
@@ -443,30 +427,6 @@
       "source": "https://registry.npmjs.org/@tybys/wasm-util/-/wasm-util-0.10.5.tgz"
     },
     {
-      "name": "@types/earcut",
-      "version": "3.0.0",
-      "license": "MIT",
-      "development": true,
-      "optional": false,
-      "source": "https://registry.npmjs.org/@types/earcut/-/earcut-3.0.0.tgz"
-    },
-    {
-      "name": "@webgpu/types",
-      "version": "0.1.74",
-      "license": "BSD-3-Clause",
-      "development": true,
-      "optional": false,
-      "source": "https://registry.npmjs.org/@webgpu/types/-/types-0.1.74.tgz"
-    },
-    {
-      "name": "@xmldom/xmldom",
-      "version": "0.8.15",
-      "license": "MIT",
-      "development": true,
-      "optional": false,
-      "source": "https://registry.npmjs.org/@xmldom/xmldom/-/xmldom-0.8.15.tgz"
-    },
-    {
       "name": "acorn",
       "version": "8.19.0",
       "license": "MIT",
@@ -491,14 +451,6 @@
       "source": "https://registry.npmjs.org/buffer-from/-/buffer-from-1.1.2.tgz"
     },
     {
-      "name": "colord",
-      "version": "2.14.1",
-      "license": "MIT",
-      "development": true,
-      "optional": false,
-      "source": "https://registry.npmjs.org/colord/-/colord-2.14.1.tgz"
-    },
-    {
       "name": "commander",
       "version": "2.20.3",
       "license": "MIT",
@@ -515,28 +467,12 @@
       "source": "https://registry.npmjs.org/detect-libc/-/detect-libc-2.1.2.tgz"
     },
     {
-      "name": "earcut",
-      "version": "3.2.4",
-      "license": "ISC",
-      "development": true,
-      "optional": false,
-      "source": "https://registry.npmjs.org/earcut/-/earcut-3.2.4.tgz"
-    },
-    {
       "name": "esbuild",
       "version": "0.28.2",
       "license": "MIT",
       "development": true,
       "optional": false,
       "source": "https://registry.npmjs.org/esbuild/-/esbuild-0.28.2.tgz"
-    },
-    {
-      "name": "eventemitter3",
-      "version": "5.0.4",
-      "license": "MIT",
-      "development": true,
-      "optional": false,
-      "source": "https://registry.npmjs.org/eventemitter3/-/eventemitter3-5.0.4.tgz"
     },
     {
       "name": "fast-check",
@@ -561,30 +497,6 @@
       "development": true,
       "optional": true,
       "source": "https://registry.npmjs.org/fsevents/-/fsevents-2.3.2.tgz"
-    },
-    {
-      "name": "gifuct-js",
-      "version": "2.1.2",
-      "license": "MIT",
-      "development": true,
-      "optional": false,
-      "source": "https://registry.npmjs.org/gifuct-js/-/gifuct-js-2.1.2.tgz"
-    },
-    {
-      "name": "ismobilejs",
-      "version": "1.1.1",
-      "license": "MIT",
-      "development": true,
-      "optional": false,
-      "source": "https://registry.npmjs.org/ismobilejs/-/ismobilejs-1.1.1.tgz"
-    },
-    {
-      "name": "js-binary-schema-parser",
-      "version": "2.0.3",
-      "license": "MIT",
-      "development": true,
-      "optional": false,
-      "source": "https://registry.npmjs.org/js-binary-schema-parser/-/js-binary-schema-parser-2.0.3.tgz"
     },
     {
       "name": "lightningcss",
@@ -691,14 +603,6 @@
       "source": "https://registry.npmjs.org/nanoid/-/nanoid-3.3.20.tgz"
     },
     {
-      "name": "parse-svg-path",
-      "version": "0.2.0",
-      "license": "MIT",
-      "development": true,
-      "optional": false,
-      "source": "https://registry.npmjs.org/parse-svg-path/-/parse-svg-path-0.2.0.tgz"
-    },
-    {
       "name": "picocolors",
       "version": "1.1.1",
       "license": "ISC",
@@ -713,14 +617,6 @@
       "development": true,
       "optional": false,
       "source": "https://registry.npmjs.org/picomatch/-/picomatch-4.0.7.tgz"
-    },
-    {
-      "name": "pixi.js",
-      "version": "8.23.0",
-      "license": "MIT",
-      "development": true,
-      "optional": false,
-      "source": "https://registry.npmjs.org/pixi.js/-/pixi.js-8.23.0.tgz"
     },
     {
       "name": "playwright",
@@ -809,14 +705,6 @@
       "development": true,
       "optional": false,
       "source": "https://registry.npmjs.org/three/-/three-0.187.0.tgz"
-    },
-    {
-      "name": "tiny-lru",
-      "version": "11.4.7",
-      "license": "BSD-3-Clause",
-      "development": true,
-      "optional": false,
-      "source": "https://registry.npmjs.org/tiny-lru/-/tiny-lru-11.4.7.tgz"
     },
     {
       "name": "tinyglobby",

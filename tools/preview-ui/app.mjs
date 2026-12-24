@@ -31,6 +31,7 @@ const params = new URLSearchParams(location.search),
 const entryQuery = params.get("entryQuery")?.startsWith("?")
   ? params.get("entryQuery")
   : "";
+if (state.mode === "official-landscape") state.orientation = "landscape";
 const hostOverrides = previewHostOverrides(params);
 for (const groupName of ["iPhone", "iPad"]) {
   const group = document.createElement("optgroup");
@@ -63,6 +64,7 @@ $("#app").value = state.app;
 const labels = {
   "official-preview": "官方预览组件",
   "official-device": "官方组件 · 设备适配",
+  "official-landscape": "横屏 · 宿主菜单遮挡",
   direct: "直接打开",
   "iqiyi-share": "顶部占位压力检查",
   "creator-preview": "窄框压力检查",
@@ -86,6 +88,7 @@ for (const mode of config.modes.filter(
   button.onclick = () => {
     if (state.mode !== mode.id) {
       state.mode = mode.id;
+      if (mode.id === "official-landscape") state.orientation = "landscape";
       load();
     }
   };
@@ -100,11 +103,13 @@ function geometry() {
     height = fixed ? 650 : size.height,
     top =
       hostOverrides.topBarPx ??
-      (fixed || state.mode === "official-device"
-        ? 64
-        : state.mode === "iqiyi-share"
-          ? Math.round((width * 56) / 375)
-          : 0),
+      (state.mode === "official-landscape"
+        ? 0
+        : fixed || state.mode === "official-device"
+          ? 64
+          : state.mode === "iqiyi-share"
+            ? Math.round((width * 56) / 375)
+            : 0),
     bottom = hostOverrides.bottomBarPx ?? 0;
   return {
     width,
@@ -154,6 +159,8 @@ function clear() {
   renderErrors();
 }
 function load() {
+  if (state.mode === "official-landscape")
+    for (const key of Object.keys(hostOverrides)) delete hostOverrides[key];
   const g = geometry();
   clear();
   $("#status").textContent = "正在打开应用…";
@@ -167,13 +174,16 @@ function load() {
     "aria-pressed",
     String(state.orientation === "landscape"),
   );
-  $("#mode-note").textContent = state.mode.startsWith("official-")
-    ? "使用官方校验、解压、Service Worker 和预览组件；设备模式仅调整组件宽高。"
-    : state.mode === "creator-preview" || state.mode === "official-preview"
-      ? "后台固定为300 × 586；选择设备或方向后切换到分享预览。"
-      : state.mode === "iqiyi-share"
-        ? "保留顶部邀请栏，检查非全屏时的实际画面。"
-        : "按逻辑尺寸排版；预览缩放不改变作品内容区。";
+  $("#mode-note").textContent =
+    state.mode === "official-landscape"
+      ? "横屏全画幅；右上角按共用宿主菜单避让区显示遮挡并拦截触控。尺寸为保守布局策略，需另验真机。"
+      : state.mode.startsWith("official-")
+        ? "使用官方校验、解压、Service Worker 和预览组件；设备模式仅调整组件宽高。"
+        : state.mode === "creator-preview" || state.mode === "official-preview"
+          ? "后台固定为300 × 586；选择设备或方向后切换到分享预览。"
+          : state.mode === "iqiyi-share"
+            ? "保留顶部邀请栏，检查非全屏时的实际画面。"
+            : "按逻辑尺寸排版；预览缩放不改变作品内容区。";
   for (const button of $("#modes").children)
     button.setAttribute(
       "aria-pressed",
@@ -185,7 +195,10 @@ function load() {
       new URLSearchParams({
         app: state.app,
         entryQuery,
-        ...(state.mode === "official-device"
+        ...(state.mode === "official-landscape"
+          ? { occlusion: "host-menu" }
+          : {}),
+        ...(["official-device", "official-landscape"].includes(state.mode)
           ? { width: g.width, height: g.height }
           : {}),
       })
@@ -226,10 +239,10 @@ async function checkPackage() {
     if (sequence !== checkSequence) return;
     $("#bytes").textContent =
       "解压 " +
-      (report.unpackedBytes / 1e6).toFixed(2) +
+      (report.unpackedBytes / 1048576).toFixed(2) +
       " / " +
-      report.maxUnpackedBytes / 1e6 +
-      " MB";
+      report.maxUnpackedBytes / 1048576 +
+      " MiB";
     $("#bytes").classList.toggle(
       "bad",
       report.unpackedBytes > report.maxUnpackedBytes,
@@ -283,6 +296,8 @@ addEventListener("message", (event) => {
 });
 function chooseOrientation(orientation) {
   state.orientation = orientation;
+  if (state.mode === "official-landscape" && orientation === "portrait")
+    state.mode = "official-device";
   if (state.mode === "creator-preview" || state.mode === "official-preview")
     state.mode = "official-device";
   load();

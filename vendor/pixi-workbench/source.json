@@ -1,0 +1,10 @@
+{
+  "version": "8.24.0",
+  "url": "https://static.iqiyi.com/lequ/pixi/8.24.0.js",
+  "guide": "https://play.iqiyi.com/pixi-824-guide-2a4010a2/index.html?v=2",
+  "sha256": "642e7ed76311ccc424fe991de81086b3c6785a518a9139bfb8d90b077acd74c1",
+  "licenseSha256": "2c27c725e2d48045002352e09d5233e1ad531c5166bcf35f5a9e7c151e30517c",
+  "licenseUrl": "https://play.iqiyi.com/pixi-824-guide-2a4010a2/LICENSES.txt",
+  "retrievedOn": "2026-12-24",
+  "localChanges": "None. Official JavaScript and complete license notices retained byte for byte."
+}

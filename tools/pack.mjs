@@ -159,6 +159,11 @@ if (zip.length !== structural.zipBytes)
   throw Error("ZIP size differs from the structural audit");
 if (zip.length > packagePolicy.official.maxBytes)
   throw Error("ZIP exceeds limit");
+if (
+  files.reduce((total, file) => total + file.data.length, 0) >
+  packagePolicy.official.maxUnpackedBytes
+)
+  throw Error("Unpacked files exceed limit");
 fs.mkdirSync(path.dirname(target), { recursive: true });
 fs.writeFileSync(target, zip);
 

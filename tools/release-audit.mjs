@@ -35,6 +35,7 @@ export const browserPolicy = {
   official: {
     ...packagePolicy.official,
     maxBytes: Number.MAX_SAFE_INTEGER,
+    maxUnpackedBytes: Number.MAX_SAFE_INTEGER,
     maxFiles: 65535,
     allowedExtensions: [...packagePolicy.official.allowedExtensions, ".mjs"],
   },
@@ -245,6 +246,19 @@ export function auditRelease(
     }
   }
   issues.push(...updateIssues);
+  if (unpackedBytes > policy.official.maxUnpackedBytes)
+    add(
+      "UNPACKED_SIZE_LIMIT",
+      archiveName ?? root,
+      "Unpacked " +
+        unpackedBytes +
+        " bytes > " +
+        policy.official.maxUnpackedBytes,
+      {
+        actualBytes: unpackedBytes,
+        limitBytes: policy.official.maxUnpackedBytes,
+      },
+    );
   if (zipBytes > policy.official.maxBytes)
     add(
       "SIZE_LIMIT",
@@ -272,6 +286,8 @@ export function auditRelease(
     zipBytes,
     maxZipBytes: policy.official.maxBytes,
     unpackedBytes,
+    maxUnpackedBytes: policy.official.maxUnpackedBytes,
+    unpackedRemainingBytes: policy.official.maxUnpackedBytes - unpackedBytes,
     fileCount: files.length,
     fileHashes,
     formats,

@@ -73,6 +73,18 @@ test("upstream preview component, validator, ZIP decoder and SW run locally with
       crypto.createHash("sha256").update(Buffer.from(worker)).digest("hex"),
       manifest.sources.find((s) => s.url.endsWith("/sw-zip-preview.js")).sha256,
     );
+    const metadata = await panel.locator("body").evaluate(async () => {
+      const { officialValidation } = await import("/official-runtime/entry.js");
+      const messages = [],
+        validator = {
+          ...officialValidation,
+          $toast: { error: (message) => messages.push(message) },
+        };
+      return [20 * 1024 * 1024 + 1, 80 * 1024 * 1024, 80 * 1024 * 1024 + 1].map(
+        (size) => validator.validateZipMeta({ name: "preview.zip", size }),
+      );
+    });
+    assert.deepEqual(metadata, [true, true, false]);
     assert.deepEqual(external, []);
     assert.deepEqual(errors, []);
     fs.writeFileSync(path.join(f.runtime, "unexpected.mjs"), "");
@@ -93,12 +105,12 @@ test("upstream preview component, validator, ZIP decoder and SW run locally with
       const outcomes = [];
       for (const entries of [
         Object.fromEntries(
-          Array.from({ length: 501 }, (_, i) => [
+          Array.from({ length: 2001 }, (_, i) => [
             i + ".txt",
             new Uint8Array(1),
           ]),
         ),
-        { "index.html": new Uint8Array(50 * 1024 * 1024 + 1) },
+        { "index.html": new Uint8Array(200 * 1024 * 1024 + 1) },
       ]) {
         try {
           await fromEntries(entries);
@@ -109,8 +121,8 @@ test("upstream preview component, validator, ZIP decoder and SW run locally with
       }
       return outcomes;
     });
-    assert.match(limits[0], /500/);
-    assert.match(limits[1], /50MB/);
+    assert.match(limits[0], /2000/);
+    assert.match(limits[1], /200MB/);
   } finally {
     await browser.close();
     await server.close();

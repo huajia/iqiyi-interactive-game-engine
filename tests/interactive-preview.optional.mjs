@@ -121,12 +121,12 @@ test("interactive preview reads live files, supports byte ranges and keeps instr
     assert.equal((await fetch(base + "unknown")).status, 404);
     const bytes = inspectPreviewPackage(f.runtime);
     assert.equal(bytes.fileCount, 3);
-    assert.equal(bytes.maxUnpackedBytes, 50_000_000);
+    assert.equal(bytes.maxUnpackedBytes, 209_715_200);
     assert.equal(bytes.zipBytes, null);
     fs.writeFileSync(path.join(f.runtime, "bulk.txt"), "");
     fs.truncateSync(
       path.join(f.runtime, "bulk.txt"),
-      50_000_000 - bytes.unpackedBytes,
+      209_715_200 - bytes.unpackedBytes,
     );
     assert.equal(
       inspectPreviewPackage(f.runtime).issues.some(
@@ -136,7 +136,7 @@ test("interactive preview reads live files, supports byte ranges and keeps instr
     );
     fs.truncateSync(
       path.join(f.runtime, "bulk.txt"),
-      50_000_001 - bytes.unpackedBytes,
+      209_715_201 - bytes.unpackedBytes,
     );
     assert.ok(
       inspectPreviewPackage(f.runtime).issues.some(

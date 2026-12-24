@@ -5,6 +5,8 @@
 *.md text eol=lf
 *.py text eol=lf
 *.webp binary
+vendor/pixi-workbench/pixi.js -text
+vendor/pixi-workbench/LICENSES.txt -text
 /work export-ignore
 /node_modules export-ignore
 /dist export-ignore

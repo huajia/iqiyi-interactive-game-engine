@@ -21,29 +21,9 @@ const blob = await lease.ready;
 
 插件的 `install(context, scope)` 取得宿主上下文，用 `scope.own(fn)` 登记清理；`register(registry)` 通过 `provide(id, capability, value)` 注册能力。不要在插件里另开 RAF。主模块提供 TypeScript 声明，其他算法模块仍以源码导出和 JSDoc 为准。
 
-## Pixi 静态实现
+## PixiJS 8.24.0 工场版
 
-使用 npm 安装的 PixiJS 8.23.0。构建时引入 `tools/pixi-static-build.mjs` 的 `pixiStaticPlugin({packageRoot})`，项目入口先引入 `pixi.js/unsafe-eval`。这个名称来自上游目录，内部提供不生成动态函数的解释实现。适配器验证版本，并要求上游初始化真实参与构建。
-
-```js
-import "pixi.js/unsafe-eval";
-import { WebGLRenderer, Container } from "pixi.js";
-import {
-  FrameHost,
-  PluginRegistry,
-  pixiRendererPlugin,
-} from "../src/index.mjs";
-const renderer = new WebGLRenderer();
-await renderer.init({ width: 390, height: 844 });
-const stage = new Container();
-const plugins = new PluginRegistry();
-plugins.install(pixiRendererPlugin({ renderer, stage, ownsRenderer: true }));
-const host = new FrameHost({ draw: () => plugins.get("renderer").draw() });
-host.start();
-// 销毁时先 host.dispose()，再 plugins.dispose()。
-```
-
-示例小岛使用 Little City/Three；不会为了演示插件而叠加第二个 Pixi 画布。Pixi 构建测试可单独运行 `node --test tests/pixi-static.test.mjs`。
+现用爱奇艺提供的工场版，构建插件为 `pixiWorkbenchPlugin()`，不再依赖 npm 的 Pixi 8.23 或 `unsafe-eval` 初始化。渲染继续交给现有唯一 `FrameHost`。见[新版接入与迁移](pixi-workbench.md)。
 
 ## 字体子集与缺字
 
@@ -89,6 +69,5 @@ task.postMessage({ type: "prepare" });
 控制器提供 `start({setMessageHandler,postMessage,setTimeout,clearTimeout,cooperative})`，登记处理器并可返回清理函数。输入与输出遵守结构化克隆；调用方仍需控制任务预算与消息量。
 
 构建完成后运行 `npm run platform:check`：最终 JS、HTML/SVG/XML 内的 Worker / SharedWorker 创建和 Service Worker 注册都会报“目标平台不支持 Worker”，动态函数也会报错；包括可静态追踪的别名和未执行分支。页面内协作任务、普通回调、注释与字符串不会因出现 Worker 字样而误报。
-
 
 完整开发流程与新增工具见[开发工具箱](toolbox.md)，包括路径工坊、QA、文案、音频裁切/循环及 ZIP 强压缩。全部运行时模块见[能力地图](capabilities.md)。

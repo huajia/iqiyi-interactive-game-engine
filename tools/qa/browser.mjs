@@ -1,3 +1,4 @@
+import { inspectHostOcclusion } from "./host-occlusion.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import http from "node:http";
@@ -177,6 +178,7 @@ export async function browserQuality({
     instance = await pw.chromium.launch({ headless: true, ...browser });
     for (const viewport of viewports)
       for (const host of hosts) {
+        if (host.landscapeOnly && viewport.width <= viewport.height) continue;
         const geometry = hostGeometry(
             host,
             previewPage &&
@@ -457,6 +459,21 @@ export async function browserQuality({
                 String(checkpoints.length).padStart(2, "0") +
                 ".png";
             visual.findings.push(...canvas.findings);
+            if (geometry.hostMenuOcclusion) {
+              visual.hostMenuOcclusion = await page.evaluate(
+                inspectHostOcclusion,
+                geometry.hostMenuOcclusion,
+              );
+              for (const control of visual.hostMenuOcclusion.blockedControls)
+                visual.findings.push(
+                  issue(
+                    "HOST_MENU_OCCLUSION",
+                    "error",
+                    "Interactive control overlaps the simulated host menu",
+                    { control, reserved: geometry.hostMenuOcclusion.reserved },
+                  ),
+                );
+            }
             await outerPage.screenshot({
               path: path.join(reportDir, filename),
             });
@@ -587,7 +604,7 @@ export async function browserQuality({
             hostContainer: {
               ...host,
               geometry,
-              simulation: !host.official,
+              simulation: !host.official || !!host.menuOcclusion,
               officialPreviewCodeUsed: !!host.official,
             },
             environment,
@@ -616,7 +633,7 @@ export async function browserQuality({
             hostContainer: {
               ...host,
               geometry,
-              simulation: !host.official,
+              simulation: !host.official || !!host.menuOcclusion,
               officialPreviewCodeUsed: !!officialPreview,
             },
             environment,

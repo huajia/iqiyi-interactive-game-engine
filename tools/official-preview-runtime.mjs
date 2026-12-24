@@ -7,8 +7,8 @@ import { qaDependency } from "./qa/dependencies.mjs";
 const upstream = "https://creator.iqiyi.com/";
 export const officialPreviewRevision = Object.freeze({
   page: upstream + "interactive-app/catalog/create",
-  module: upstream + "static/js/index-0b0773cd.js",
-  css: upstream + "static/css/index-7d186376.css",
+  module: upstream + "static/js/index-e20d40a3.js",
+  css: upstream + "static/css/index-3cf358ef.css",
   worker: upstream + "sw-zip-preview.js",
   vue: "https://static.iqiyi.com/vue@2.5.22/dist/vue.js",
   icons: "https://static-s.iqiyi.com/lequ/20261020/iqiyihao-icon-20261020.js",
@@ -16,23 +16,23 @@ export const officialPreviewRevision = Object.freeze({
   scopeId: "data-v-f90a8140",
 });
 export const officialRuntimeDirectory = fileURLToPath(
-  new URL("../work/official-preview-runtime/", import.meta.url),
+  new URL("../work/official-preview-runtime/20261224/", import.meta.url),
 );
 const sha = (bytes) => crypto.createHash("sha256").update(bytes).digest("hex");
 const upstreamHashes = Object.freeze({
-  "index-0b0773cd.js":
-    "7b757c8e10205af92bfc2c893da4c9a06af49ae188d881b0a49af1b5e7323c5d",
-  "createAppEntry-bc0d941f.js":
-    "f6547699b7e52f7c1e5f1ed9e1ae9766728b26ae63d5c3fb02ea40f219c29974",
-  "escape-7b805b2f.js":
-    "6f7c4577729d0cc1a9ea1d1a6ad078f1e3952b65727752dc01b88bf524c8b31c",
-  "main-0f9fd990.js":
-    "046dd3ddc01e032de61d20c9188b50ba720cb30010dec94475d2467ee73de1fa",
+  "index-e20d40a3.js":
+    "274b15e40f4d695c3df8f866d36f537b158d5b4d2cab4a9c9283fd0718fe3d23",
+  "createAppEntry-0641dba5.js":
+    "e048fc73ef4183bb83fc9c9c1d1591134e67ecd68893b302ad5fbe858ea2121f",
+  "escape-ecedbeb8.js":
+    "fe069d0c1f42da29cbf7f1d884c4da245fa70b044f822d94046220b9b2d5d917",
+  "main-f2e9941a.js":
+    "415bf196e5a212bb2ffa488c3cd5915595dea4a22cd36b96fcb6fd103df9fcd7",
   "sw-zip-preview.js":
     "21fb270e4f5f5892c5c16ecaf780f697bf97674fc3568413f0c7e5b9f5a10531",
   "vue.js": "8b8327f7aa4f27ce563006c015760d9fdcd0c89acfb8e489a2c06f33f8453e31",
-  "index-7d186376.css":
-    "9869c223181abe03c43fb8ae278c13a78eeecefe9143d6a9e22a4fd5a571cb95",
+  "index-3cf358ef.css":
+    "5e2955e146aeb8ac60de070d9324aaf9794ad08af99aec9affb4eb9d848b93ec",
   "iqiyihao-icon-20261020.js":
     "1314632499ac4bc98123d51bd54fe42b8ed6534371d657f7ae346beee7e725df",
   "interactive-top.png":
@@ -314,7 +314,7 @@ export async function syncOfficialPreview({
   const main = await load(officialPreviewRevision.module);
   // This revision is intentionally explicit: an upstream update must be reviewed
   // rather than guessed and silently replaced with an in-house implementation.
-  for (const name of ["At", "Hr", "ao", "Qn", "Xn"]) {
+  for (const name of ["Nt", "_s", "Uo", "Do", "Fo"]) {
     if (!main.definitions.has(name))
       throw Error("Official preview revision changed: " + name);
     await select(main, name);
@@ -388,8 +388,8 @@ export async function syncOfficialPreview({
     "export const officialValidation={" +
       validation.map((p) => main.source.slice(p.start, p.end)).join(",") +
       "};",
-    `export const OfficialPreviewPanel={...ao,render:Qn,staticRenderFns:Xn,_scopeId:${JSON.stringify(officialPreviewRevision.scopeId)}};`,
-    "export {At as fromEntries,Hr as fromFile};",
+    `export const OfficialPreviewPanel={...Uo,render:Do,staticRenderFns:Fo,_scopeId:${JSON.stringify(officialPreviewRevision.scopeId)}};`,
+    "export {Nt as fromEntries,_s as fromFile};",
   );
   const extracted = [];
   for (const m of modules.values()) {

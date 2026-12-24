@@ -162,8 +162,11 @@ test(
       });
       const navigation = page.waitForURL(
         (url) => url.searchParams.get("release") === nextId,
+        { waitUntil: "commit", timeout: 45000 },
       );
-      await page.locator("#update-reload").click();
+      // Navigation commit and the real application-ready marker are separate
+      // assertions. Do not let click() wait for unrelated page load resources.
+      await page.locator("#update-reload").click({ noWaitAfter: true });
       await navigation;
       await page
         .locator("#garden[data-ready=true]")

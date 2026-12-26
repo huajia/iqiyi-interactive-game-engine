@@ -1690,96 +1690,96 @@
           "title": "AI 游戏开发入口",
           "level": 1,
           "start": 1,
-          "end": 186
+          "end": 188
         },
         {
           "title": "先决定玩家要做什么",
           "level": 2,
           "start": 3,
-          "end": 12
+          "end": 14
         },
         {
           "title": "先看一条选型建议",
           "level": 2,
-          "start": 13,
-          "end": 18
+          "start": 15,
+          "end": 20
         },
         {
           "title": "一个任务用一个功能块",
           "level": 2,
-          "start": 19,
-          "end": 27
+          "start": 21,
+          "end": 29
         },
         {
           "title": "写玩法只从一个入口开始",
           "level": 2,
-          "start": 28,
-          "end": 55
+          "start": 30,
+          "end": 57
         },
         {
           "title": "手机上先让动作说话",
           "level": 2,
-          "start": 56,
-          "end": 78
+          "start": 58,
+          "end": 80
         },
         {
           "title": "让一次操作留下可核对的结果",
           "level": 2,
-          "start": 79,
-          "end": 88
+          "start": 81,
+          "end": 90
         },
         {
           "title": "桃豆对话与短期记忆",
           "level": 2,
-          "start": 89,
-          "end": 109
+          "start": 91,
+          "end": 111
         },
         {
           "title": "按改动选择证据",
           "level": 2,
-          "start": 110,
-          "end": 138
+          "start": 112,
+          "end": 140
         },
         {
           "title": "让当前 AI 或指定 CLI 复核",
           "level": 3,
-          "start": 133,
-          "end": 138
+          "start": 135,
+          "end": 140
         },
         {
           "title": "影游衔接与打包",
           "level": 2,
-          "start": 139,
-          "end": 159
+          "start": 141,
+          "end": 161
         },
         {
           "title": "需要时再打开的能力",
           "level": 2,
-          "start": 160,
-          "end": 186
+          "start": 162,
+          "end": 188
         },
         {
           "title": "外部引擎只选静态模块",
           "level": 3,
-          "start": 172,
-          "end": 186
+          "start": 174,
+          "end": 188
         }
       ],
       "group": "开发工具",
-      "sha256": "8a0c2b1bf9dfc2e2f539fa35d35eeddbfaee7f46619eb739e120d6b772a3307c",
-      "lines": 186,
+      "sha256": "4595397ec4d433533378860855df485072ff3c77cfaf76b432e4e3225048f780",
+      "lines": 188,
       "locations": [
         {
           "title": "一个任务用一个功能块",
           "level": 2,
-          "start": 19,
-          "end": 27
+          "start": 21,
+          "end": 29
         },
         {
           "title": "按改动选择证据",
           "level": 2,
-          "start": 110,
-          "end": 138
+          "start": 112,
+          "end": 140
         }
       ]
     }

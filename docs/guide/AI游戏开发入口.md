@@ -10,6 +10,8 @@
 
 用同一开局只改一个动作，之后做同样的操作，比较后来可选的行动或世界反馈。在 qa/play.mjs 导出 `contrasts=[{left:'救援',right:'绕行',key:'可用路线'}]`。两条 cases 使用同一个 seed 和相同步数，只改一处 send、value 或 move，并在后续行动、等待或重开后分别对最后一步的同一业务字段写 expect。运行 text QA，报告保留决定步与两边的实际值。如果差别只在分数，继续问这笔分数后来能换来什么。测试能证明所测状态发生了改变，乐趣与可感知性仍需实玩。
 
+如果所有组合都可玩，且能用单项数值比较，可在 qa/play.mjs 再导出 `choiceGrid`。例如 `export function choiceGrid(){return {metric:'到达人数',choices:[['桥','船'],['救援','抢修']],score:actions=>simulate(actions).arrivals}}`。每条路线从同一初态调用作品自己的规则，固定随机种子，返回越大越好的有限数值。text QA 最多枚举 65536 条组合，固定其他操作逐个检查。noEffect 指这一处对该指标完全没影响，alwaysBest 包含并列，strictlyBest 是每组都严格领先，neverBest 是从没拿到最高。报告供设计复核，不据此判定缺陷。分支会改变可选操作时用 contrasts，不要伪造不可达组合。
+
 ## 先看一条选型建议
 
 doctor 的 advice 会显示现有依赖、优先入口和第一次验证。由 AI 结合作品决定，不自动安装、换引擎或要求开发者预选。已有 Three、Pixi 或其他渲染器先核实它实际负责的场景。新作品从最关键动作开始。原生画布负责简单交互，顺播优先原生视频，图层多看 Pixi，复杂 2D 场景可选 Phaser。3D 需求再核对 PlayCanvas、Babylon.js 或既有 LayaAir 工程所需的具体模块。标签只是线索，不能代替成本比较。

@@ -22,7 +22,7 @@ san:三散 sang:桑 shang:上商尚赏 shan:山杉珊善闪陕 shao:韶绍少哨
 ta:塔踏塌 tai:台泰太苔汰 tan:潭滩檀坛谭 tang:塘唐棠堂汤糖 tao:桃涛陶萄 te:特 teng:藤腾 ti:梯体提 tian:田天甜添恬 tiao:条跳 tie:铁贴 ting:庭亭汀听停 tong:桐童同铜通统 tu:土兔途图 tuan:团屯 tun:屯
 wa:瓦娃 wai:外 wan:湾晚万弯宛婉皖 wang:望王网旺往 wei:微蔚卫威魏巍维唯未 wen:温文闻问雯 weng:翁 wo:沃卧窝 wu:雾五吴梧舞无乌物
 xi:西溪曦汐夕希栖喜熙锡 xia:夏霞峡下厦侠 xian:仙鲜闲弦县咸贤现 xiang:乡香湘向祥想巷 xiao:小晓霄笑萧潇校 xie:谢斜协鞋 xin:新心欣鑫信馨辛 xing:星杏行兴形幸 xiong:熊雄 xiu:秀绣修岫 xu:旭徐许虚序絮栩 xuan:玄轩悬萱旋 xue:雪学薛 xun:寻旬巡熏
-ya:雅崖鸦芽亚牙 yan:烟岩燕雁盐言研延艳颜严 yang:阳洋杨扬 yao:瑶遥摇曜尧耀 ye:野夜叶也 yi:一依伊宜逸忆翼仪邑意亦沂 yin:银音荫隐印饮寅 ying:影莺樱迎映英萤盈营 yong:永勇涌咏 you:幽游有悠又友右 yu:雨玉语鱼羽渔余宇屿预 yuan:原源园远元缘圆院愿 yue:月越岳悦乐跃 yun:云韵运允
+ya:雅崖鸦芽亚牙 yan:烟岩燕雁盐言研延艳颜严 yang:阳洋杨扬 yao:瑶遥摇曜尧耀 ye:野夜叶也 yi:一依伊宜逸忆翼仪邑意亦沂 yin:银音荫隐印饮寅 ying:影莺樱迎映英萤盈营 yong:永勇涌咏 you:幽游有悠又友右 yu:雨玉语鱼羽渔余宇屿预 yuan:原源园远缘圆院愿 yue:月越岳悦乐跃 yun:云韵运允
 zai:在再载 zan:赞簪 zao:早枣造 ze:泽则责 zeng:增赠 zha:栅闸 zhai:寨宅翟 zhan:站栈展湛 zhang:樟章长张 zhao:朝照赵昭 zhe:浙辙哲 zhen:镇珍真桢震枕 zheng:正郑征筝整 zhi:枝知之芝纸志织直 zhong:中钟众忠 zhou:洲舟州周昼粥 zhu:竹朱珠筑祝住主 zhuang:庄壮妆状 zhun:准 zhuo:卓灼拙浊 zi:紫子籽字梓姿 zong:棕宗踪 zou:邹走 zu:祖足族 zuo:座左作坐
 `
     .trim()

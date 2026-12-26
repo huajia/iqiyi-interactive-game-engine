@@ -43,3 +43,40 @@ test('late native reply cannot mutate cancelled turns or release another sender'
   release({code:0,data:{text:'过期'}});
   await new Promise(res=>setImmediate(res));assert.equal(s.snapshot().turn,0);assert.equal(s.busy,false);s.dispose();
 });
+
+test('one call offers alternatives, only a live selection commits once',async()=>{
+  const {options,calls}=fixture({'role.speak':()=>({code:0,data:{text:'第一条路 ||| 第二条路'}})});
+  const actor=createRoleScene(options);
+  const first=await actor.draft(input);
+  assert.equal(first.status,'draft');assert.equal(actor.snapshot().turn,0);
+  first.discard();assert.equal(first.select(0).status,'cancelled');
+  const old=await actor.draft(input),fresh=await actor.draft(input);
+  assert.equal(old.select(1).status,'cancelled');
+  assert.equal(fresh.select(2).status,'rejected');
+  const chosen=fresh.select(1);
+  assert.equal(chosen.text,'第二条路');
+  assert.equal(chosen.turn,actor.snapshot().turn);
+  assert.equal(chosen.entryId,actor.snapshot().lines[0].id);
+  assert.equal(fresh.select(0).status,'cancelled');
+  assert.equal(actor.snapshot().turn,1);
+  assert.equal(actor.snapshot().lines[0].reply,'第二条路');
+  assert.equal(calls.filter(k=>k==='role.speak').length,3);
+  const c=new AbortController(),last=await actor.draft({...input,signal:c.signal});
+  c.abort();assert.equal(last.select(0).status,'cancelled');actor.dispose();
+});
+test('cancel during pure validation never reaches the persistence boundary',async()=>{
+  const {options}=fixture({'role.speak':()=>({code:0,data:{text:'甲：取信\n乙：还信'}})});
+  const controller=new AbortController();let release,writes=0;
+  const actor=createRoleScene({...options,accept:()=>new Promise(r=>release=r)});
+  const work=actor.draft({...input,signal:controller.signal});
+  await new Promise(r=>setImmediate(r));controller.abort();release(true);
+  const result=await work;
+  if(result.status==='draft'&&result.select(0).status==='accepted')writes++;
+  assert.equal(result.status,'cancelled');assert.equal(actor.snapshot().turn,0);assert.equal(writes,0);actor.dispose();
+});
+test('broken or equivalent alternatives never commit',async()=>{
+  const {readRolePair}=await import('../src/taodou-scene.mjs');
+  for(const text of ['唯一一条','甲 ||| 甲。','甲|||乙|||丙','["甲",null]','空||| '])assert.equal(readRolePair(text),null);
+  assert.deepEqual(readRolePair('{"choices":["取信","还信"]}'),['取信','还信']);
+  assert.deepEqual(readRolePair('甲：取信\n乙：还信'),['取信','还信']);
+});

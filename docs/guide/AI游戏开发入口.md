@@ -84,6 +84,8 @@ on: {inspect(g){ g.go('inside') }}
 
 ## 桃豆对话与短期记忆
 
+选稿看 [一次生成两份备选](../../examples/role-draft.mjs)。普通对话用 reply，分支选稿用 draft。accept 只能做纯校验，禁止在校验回调里写存档、发奖励或改变进度。取消无法撤销调用方已经做出的外部改动。draft 的候选等玩家选定才提交。select 成功返回 accepted 后，turn 和 snapshot().turn 都是数字轮次。用作用域与 entryId 做去重键，一次性保存选中内容、进度和收益。退修用 discard，取消或迟到、格式不符、重复点击都不产生新结算。
+
 项目负责取得官方 Bridge、当前账号与分支的匿名隔离键，以及用户选中的 {id,name}。使用本地目录推荐角色前用 TaodouRoles.list 核对当时可用结果。每次进入角色场景新建实例。切账号、换角色、离开分支时 dispose。桃豆仅在对应平台环境可用，模拟回复不进入成品。
 
 ```js

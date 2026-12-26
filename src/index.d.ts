@@ -1049,8 +1049,11 @@ export function createTavern(config:RoleContext&{keep?:number;maxFacts?:number},
   commit(token:{id:string;pe:string},opts:{reply:string;remember?:object[];drop?:string[];privateTurn?:boolean}):string;
   forget(source:string):void;snapshot():RoleMemory;dispose():void};
 export function createRoleScene(config:RoleContext&{bridge:ConstructorParameters<typeof TaodouRoles>[0];role:{id:string;name:string};saved?:RoleMemory;accept?:(text:string)=>boolean|Promise<boolean>}):{
+  draft(opts:{input:string;scene:string;stage?:string;topics?:string[];recall?:string[];maxTokens?:number;signal?:AbortSignal}):Promise<
+    {status:'draft';choices:readonly [string,string];select(index:0|1):{status:'accepted';turn:number;entryId:string;text:string}|{status:'cancelled'|'rejected'};discard():void}|
+    {status:'cancelled'|'busy'|'unavailable'|'rejected'|'edit';reason?:string}>;
   readonly busy:boolean;reply(opts:{input:string;scene:string;stage?:string;topics?:string[];recall?:string[];maxTokens?:number;voice?:boolean;signal?:AbortSignal}):Promise<
-    {status:'accepted';turn:string;text:string;audioUrl?:string}|{status:'cancelled'|'busy'|'unavailable'|'rejected'|'edit';reason?:string}>;
+    {status:'accepted';turn:number;entryId:string;text:string;audioUrl?:string}|{status:'cancelled'|'busy'|'unavailable'|'rejected'|'edit';reason?:string}>;
   cancel():void;forget(source:string):void;snapshot():RoleMemory;dispose():void};
 export interface TaodouCard {
   roleId:string; roleName:string; qVersionImage:string; briefDesc:string;

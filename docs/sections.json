@@ -1690,7 +1690,7 @@
           "title": "AI 游戏开发入口",
           "level": 1,
           "start": 1,
-          "end": 180
+          "end": 182
         },
         {
           "title": "先决定玩家要做什么",
@@ -1732,42 +1732,42 @@
           "title": "桃豆对话与短期记忆",
           "level": 2,
           "start": 85,
-          "end": 103
+          "end": 105
         },
         {
           "title": "按改动选择证据",
           "level": 2,
-          "start": 104,
-          "end": 132
+          "start": 106,
+          "end": 134
         },
         {
           "title": "让当前 AI 或指定 CLI 复核",
           "level": 3,
-          "start": 127,
-          "end": 132
+          "start": 129,
+          "end": 134
         },
         {
           "title": "影游衔接与打包",
           "level": 2,
-          "start": 133,
-          "end": 153
+          "start": 135,
+          "end": 155
         },
         {
           "title": "需要时再打开的能力",
           "level": 2,
-          "start": 154,
-          "end": 180
+          "start": 156,
+          "end": 182
         },
         {
           "title": "外部引擎只选静态模块",
           "level": 3,
-          "start": 166,
-          "end": 180
+          "start": 168,
+          "end": 182
         }
       ],
       "group": "开发工具",
-      "sha256": "7289adb1ea5fadf44800f79593c8a505f150d22394996c5e9056c1210d9cb380",
-      "lines": 180,
+      "sha256": "8fb96b8c2385f8e3a0122c94ab39d41f996a5b23840131f45eebcf3303dc6bac",
+      "lines": 182,
       "locations": [
         {
           "title": "一个任务用一个功能块",
@@ -1778,8 +1778,8 @@
         {
           "title": "按改动选择证据",
           "level": 2,
-          "start": 104,
-          "end": 132
+          "start": 106,
+          "end": 134
         }
       ]
     }

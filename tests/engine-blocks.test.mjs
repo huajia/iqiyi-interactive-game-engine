@@ -11,7 +11,7 @@ test('select one workflow and expand only that workflow',()=>{
     ['扫码手机试玩','phone'],['文字导出润色','copy'],['导出对白','copy'],['文本试玩','qa'],
     ['模型节点绑定','bindings','model'],['骨骼挂点','bindings','rig'],['玩法节点','bindings','logic'],
     ['音频剪辑','sound-edit'],['视频衔接测试','cuts'],['视频压缩','media-build'],
-    ['手机横屏双指','touch'],['大地图','map'],['输入法','keyboard'],['桃豆对话','role']
+    ['手机横屏双指','touch'],['大地图','map'],['输入法','keyboard'],['桃豆对话','role'],['桃豆两段候选选中记入正史涨粉改稿复测','role-draft']
   ]){
     const brief=engineBrief({},focus);
     assert.equal(brief.topic,topic,focus);

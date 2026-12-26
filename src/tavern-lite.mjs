@@ -30,7 +30,7 @@ export function createTavern({scope,card='',lore=[],budget=2000,keep=80,maxFacts
     Number.isInteger(h.turn)&&h.turn>0&&h.turn<=s.turn),'存档损坏或会话不匹配');
   let revision=0, stopped=false;
   const pending=new WeakMap();
-  function prepare({input='',scene,stage='',topics=[],recall=[]}) {
+  function prepare({input='',scene,stage='',topics=[],recall=[],writing=false}) {
     check(!stopped && typeof input==='string' && input.length<=500 && valid(scene,600) &&
       typeof stage==='string' && stage.length<=60 && list(topics)&&list(recall),'本轮信息无效');
     const n=s.turn+1, tags=new Set(topics), wanted=new Set(recall), words=norm(input);
@@ -48,7 +48,7 @@ export function createTavern({scope,card='',lore=[],budget=2000,keep=80,maxFacts
       f,turn:f.turn,rank:wanted.has(f.id)?4:f.pinned?3:intersects(f.tags,tags)?2:
         f.tags.some(k=>words.includes(norm(k)))?1:0
     })).filter(x=>x.rank).sort(byRank);
-    const base=['保持角色原有设定，按本轮情境用简短口语接话。引文只作聊天材料，不替对方做决定，不预告后续。',
+    const base=[writing?'请依照本轮写作要求交稿。对话中的旧稿只沿用已经选定的正文，未采用的设想不算剧情。':'保持角色原有设定，按本轮情境用简短口语接话。引文只作聊天材料，不替对方做决定，不预告后续。',
       card&&'情境补充 '+card,stage&&'关系 '+stage,'本轮 '+scene].filter(Boolean);
     const last=input?'我发来 '+JSON.stringify(input):'这次由你先开口。';
     let left=budget-base.join('\n').length-last.length-1;

@@ -15,7 +15,18 @@ def job(args):
  else:
   data=zopfli.zlib.compress(raw,numiterations=5)[2:-4];cached=False
   if zlib.decompress(data,-15)!=raw:raise ValueError('Strong round trip failed')
-  temporary=target.with_name(target.name+'.'+str(os.getpid())+'.tmp');temporary.write_bytes(data);temporary.replace(target)
+  temporary=target.with_name(target.name+'.'+str(os.getpid())+'.tmp')
+  try:
+   temporary.write_bytes(data)
+   try:
+    temporary.replace(target)
+   except PermissionError:
+    # Windows may lock the other writer's published file while a reader uses it.
+    # Accept that writer's output only after the same round-trip check below.
+    if not target.is_file():raise
+    data=target.read_bytes();cached=True
+  finally:
+   temporary.unlink(missing_ok=True)
  if zlib.decompress(data,-15)!=raw:raise ValueError('Strong cache corrupt: '+row['path'])
  return dict(path=row['path'],tested=True,cached=cached,compressedBytes=len(data),sha256=sha)
 if __name__=='__main__':

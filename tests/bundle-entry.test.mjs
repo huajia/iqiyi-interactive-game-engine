@@ -45,10 +45,14 @@ test('bundle works from a separate dependency-free directory and never overwrite
    assert.equal(out.status,0,out.stderr);return JSON.parse(out.stdout);
  };
  assert.equal(briefFromProject('game').start,'node "'+engine.split(path.sep).join('/')+'" bundle --starter quick');
+ const phone=briefFromProject('game').phone;
+ assert.ok(phone.startsWith('node "')&&fs.existsSync(phone.split('"')[1]));
+ assert.match(phone,/quick\/index\.html primary=lit primary=wait$/);
  const check=briefFromProject('role-draft').test;
  assert.ok(check.startsWith('node "')&&fs.existsSync(check.split('"')[1]));
  const demo=await bundleEntry(['--starter','quick'],root);
  assert.equal(demo.open,'quick/index.html');
+ assert.equal(demo.phone,'node examples/phone-check.mjs "quick/index.html" primary=lit primary=wait');
  const brief=engineBrief({},'bundle',true);
  assert.equal(fs.readFileSync(path.join(root,demo.edit),'utf8'),brief.source);
  assert.equal(fs.readFileSync(path.join(root,demo.open),'utf8'),brief.html);

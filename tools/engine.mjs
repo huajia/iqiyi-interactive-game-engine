@@ -176,6 +176,7 @@ export async function bundleEntry(args,root=process.cwd()){
     }
     return {mode:'bundle',bytes:Buffer.byteLength(next),qa:'not-run',release:false,
       output:relative+'/app.js',open:relative+'/index.html',edit:relative+'/main.mjs',
+      phone:'node examples/phone-check.mjs "'+relative+'/index.html"'+(update?'':' primary=lit primary=wait'),
       refresh:'node tools/engine.mjs bundle --refresh "'+relative+'"'};
 
   }
@@ -207,9 +208,9 @@ export function formatReport(value,ascii=process.platform==='win32'&&!process.st
   // The CLI runs in the calling project. Keep project paths relative, but locate the engine scripts.
   if((value?.mode==='bundle'||value?.mode==='doctor'&&['bundle','role-draft'].includes(value.topic))&&path.dirname(own)!==process.cwd()){
     const root=path.dirname(own).split(path.sep).join('/');
-    const resolveCommands=t=>typeof t==='string'?t.replace(/node (tools\/engine\.mjs|examples\/role-draft-check\.mjs)/g,(_,file)=>'node "' + root + '/' + file + '"'):t;
+    const resolveCommands=t=>typeof t==='string'?t.replace(/node (tools\/engine\.mjs|examples\/(?:phone|role-draft)-check\.mjs)/g,(_,file)=>'node "' + root + '/' + file + '"'):t;
     value={...value};
-    for(const k of ['start','refresh','entry','check','test'])if(value[k])value[k]=resolveCommands(value[k]);
+    for(const k of ['start','refresh','entry','check','test','phone'])if(value[k])value[k]=resolveCommands(value[k]);
   }
   const json=JSON.stringify(value,null,2);
   return ascii?json.replace(/[^\x00-\x7f]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0')):json;

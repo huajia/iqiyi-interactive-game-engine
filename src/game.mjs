@@ -1,4 +1,5 @@
 import {createPlaySession} from './play-session.mjs';
+import {createMotionPreference} from './motion-preference.mjs';
 import {SceneScope} from './scene-scope.mjs';
 import {bindDualControls,controlLayout} from './dual-controls.mjs';
 import {createFeedbackTrack} from './feedback-track.mjs';
@@ -19,7 +20,7 @@ export function createGame({nodes={},initial,states,canvas,ctx,viewport,controls
   if(art)life.own(art.dispose);
   const stage=viewport??canvas?.closest?.('[data-display-turn]')?.displayViewport;
   const win=canvas?.ownerDocument?.defaultView;
-  const reduced=win?.matchMedia?.('(prefers-reduced-motion: reduce)');
+  const motion=createMotionPreference(win??{}, {followSystem:true});
   let targets=[],shown=null;
   const active=()=>state?.hud??{};
   function refresh(){
@@ -46,8 +47,8 @@ export function createGame({nodes={},initial,states,canvas,ctx,viewport,controls
     const avoid=targets.map(t=>({x:t.x-t.w/2,y:t.y-t.h/2,width:t.w,height:t.h}));
     if(layout.reserved)avoid.push(layout.reserved);
     if(ui.avoid)avoid.push(...ui.avoid(api));
-    impacts.draw(ctx,api.ms,{width:layout.width,height:layout.height,avoid,reduced:reduced?.matches,colors:ui.colors});
-    drawPhoneUI(ctx,targets,{art,palette:ui.palette,paintIcon:ui.paintIcon,input:controls,gesture:shown,ms:(idle-(state.hintAfter??4))*1000,reduced:reduced?.matches});
+    impacts.draw(ctx,api.ms,{width:layout.width,height:layout.height,avoid,reduced:motion.reduced,colors:ui.colors});
+    drawPhoneUI(ctx,targets,{art,palette:ui.palette,paintIcon:ui.paintIcon,input:controls,gesture:shown,ms:(idle-(state.hintAfter??4))*1000,reduced:motion.reduced});
     ctx.restore();
     return value;
   }

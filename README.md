@@ -19,6 +19,7 @@ PATH 指工程的 project.json。第一条只查建议，不写文件。默认�
 在试玩目录运行 `node ../engine/tools/engine.mjs bundle --starter quick`，将引擎路径换成实际位置。双击 quick/index.html，点主按键切换场景。生成的 quick/main.mjs 可直接改，已有同名目录不会被覆盖。
 
 - 试玩目录无需安装依赖。复用引擎已有的构建工具。新示例改完 main.mjs 后执行返回的 refresh 命令，例如 `node ../engine/tools/engine.mjs bundle --refresh quick`。保留 HTML，构建成功后才替换未手改的示例脚本。旧示例或其他工程用 `bundle src/main.mjs dist/next.js` 另存脚本，再更新页面地址。只处理 JavaScript，未复制素材或执行发布 QA。
+- 按返回的 `phone` 命令跑离线触摸预演。引擎需已安装开发依赖，并有 Playwright Chromium 或 Chrome。新示例用 `node ../engine/examples/phone-check.mjs quick/index.html primary=lit primary=wait`。改玩法后把参数换成自己的“控件 ID=点击后场景”，只给页面路径就查看首屏控件。脚本按 390×844 和 844×390 分别重开，逐步截到 work/phone-*。适用于首个画布全屏、使用 createGame 手机控件的静态页面。发布前仍需运行项目 QA。
 - 入口中可写 `import {createGame} from '@engine/game'`。此短写由 bundle 解析到 src/game.mjs。用 `doctor --focus bundle --expand` 直接看示例代码。
 - 任务用具体动作描述，例如 `doctor --focus "桃豆选稿和涨粉"`，本地验证运行 `node examples/role-draft-check.mjs`。Windows 自动化工具读取 doctor 原始 JSON 即可，避免经旧终端再次转码。
 

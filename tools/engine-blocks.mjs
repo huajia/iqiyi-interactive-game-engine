@@ -87,7 +87,8 @@ export function selectBlock(task,expand=false){
     }
   }
   const quick=topic==='bundle'?{start:'node tools/engine.mjs bundle --starter quick',open:'quick/index.html',edit:'quick/main.mjs',
-    refresh:'node tools/engine.mjs bundle --refresh quick',related:['--focus role-draft','--focus design','--focus qa'],
+    refresh:'node tools/engine.mjs bundle --refresh quick',phone:'node examples/phone-check.mjs quick/index.html primary=lit primary=wait',
+    related:['--focus role-draft','--focus design','--focus qa'],
     ...(expand?{source:starter.entry,html:starter.page,rules:'examples/play-session/rules.mjs',test:'examples/play-session/play.mjs'}:{})}
     :topic==='role-draft'?{test:'node examples/role-draft-check.mjs',offline:'mock',module:'src/taodou-scene.mjs',starter:'--focus game'}:{};
   return {topic,block,variant,entry,...quick,check,...(expand?{steps}:{more:'--expand'})};

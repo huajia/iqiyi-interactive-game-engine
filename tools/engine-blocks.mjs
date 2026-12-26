@@ -3,8 +3,8 @@ const qa='node tools/qa/cli.mjs ';
 const test='node tools/engine.mjs qa --project PATH --focus ';
 const blocks=[
   ['role-draft',/桃豆|taodou|角色对话|选段|选稿|两段候选|候选稿|正史|涨粉/i,
-    '角色对话与选稿','createRoleScene → draft → select 或 discard','先看 examples/role-draft.mjs。accept 只校验，const result = draft.select(0) 返回 accepted 后才存档并结算。',
-    ['普通对话用 reply。两段候选用一次 draft({input,scene})，显示 choices 让玩家选。','只在 draft 上选一次。result.turn 是轮次，result.entryId 是记录编号。退修用 draft.discard()。','看 examples/role-draft.mjs。运行 node --test tests/role-scene.test.mjs 验证迟到、取消和重复采用。']],
+    '角色对话与选稿','createRoleScene → draft → select 或 discard','先跑 node examples/role-draft-check.mjs。accept 只校验，draft.select(0) 返回 accepted 后才存档并结算。',
+    ['普通对话用 reply。两段候选用一次 draft({input,scene})，显示 choices 让玩家选。','只在 draft 上选一次。result.turn 是轮次，result.entryId 是记录编号。退修用 draft.discard()。','采用模板看 examples/role-draft.mjs。用账号、故事分支、角色隔离存档，失败只重存同条记录。运行 node --test tests/role-scene.test.mjs 验证迟到、取消和重复采用。']],
   ['reward',/金币|奖励飞|飞行特效|到账|收益飞|拾取反馈/,
     '奖励反馈','g.fx.push({id,kind:"flight",at:g.ms,x,y,amount})','用唯一结算事件驱动画面，重播不发第二笔奖励。',
     ['先在玩法里结算并记录实际到账。绘制时从 g.fx.sample(g.ms,target) 取位置、大小和透明度。','旋转后重新测量目标。回退时间前清理特效，暂停时冻结游戏时钟。','用 text 验证重复领取和回访，用 visual 验证飞行轨迹和遮挡。']],

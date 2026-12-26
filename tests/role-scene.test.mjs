@@ -80,3 +80,8 @@ test('broken or equivalent alternatives never commit',async()=>{
   assert.deepEqual(readRolePair('{"choices":["取信","还信"]}'),['取信','还信']);
   assert.deepEqual(readRolePair('甲：取信\n乙：还信'),['取信','还信']);
 });
+
+test('executable example resumes only the selected version and applies one reward per record', async () => {
+  const {checkDraft}=await import('../examples/role-draft-check.mjs');
+  assert.deepEqual(await checkDraft(),{calls:3,turns:2,saves:2,fans:10});
+});

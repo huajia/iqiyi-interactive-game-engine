@@ -33,6 +33,7 @@ function infer(focus){
   return result;
 }
 export function engineBrief({quality,ready,dependencyCheck}={},focus='',expand=false){
+  if(/^(当前任务|任务|task|TASK|当前需求|你的任务)$/.test(focus.trim()))return {mode:'doctor',topic:'start',replace:'--focus <actual task>',examples:['--focus design','--focus role-draft','--focus bundle','--focus ui','--focus qa'],powershell:'| ConvertFrom-Json'};
   const block=selectBlock(focus,expand);
   if(block)return {mode:'doctor',ready,...(ready===false?{blocker:dependencyCheck?.issues?.slice(0,2)}:{}),...block};
   const [topic,,heading,tip]=topicFor(focus,quality);

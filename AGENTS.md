@@ -1,6 +1,6 @@
 # Working on this repository
 
-Start with `node tools/engine.mjs doctor --focus "task"`. Add `--project PATH` where available. Expand just the selected block with `--expand`. Keep project-specific artwork, gameplay and platform rules outside the shared modules. Use one FrameHost and renderer per dynamic main canvas; adapters do not start their own animation loop.
+Use a concrete action, e.g. `node tools/engine.mjs doctor --focus "role-draft"`. For a separate static trial, use `--focus bundle --expand`. For a runnable example use `node tools/engine.mjs bundle --starter quick`. For automated Windows pipes read the original JSON without transcoding. Add `--project PATH` where available. Expand just the selected block with `--expand`. Keep project-specific artwork, gameplay and platform rules outside the shared modules. Use one FrameHost and renderer per dynamic main canvas; adapters do not start their own animation loop.
 
 Run `npm test` and `npm run build` after code changes. Run `npm run docs:index` after changing indexed documentation; ordinary development is not blocked by stale indexes, but `npm run docs:check` and release checks are strict. Do not edit vendor files without recording the upstream version and local changes.
 

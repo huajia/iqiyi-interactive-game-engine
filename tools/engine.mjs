@@ -126,10 +126,49 @@ function substitute(args, deps) {
     });
   });
 }
+
+// For an isolated prototype with no project.json. Full preview/release still run their audits and QA.
+export async function bundleEntry(args,root=process.cwd()){
+  const [input,output,...extra]=args;
+  if(input==='--starter'){
+    if(extra.length||!/^[a-zA-Z0-9_-]{1,64}$/.test(output??''))throw Error('Use bundle --starter NEW_FOLDER');
+    root=fs.realpathSync(root);
+    const dir=within(root,output);
+    const {starter}=await import('./engine-blocks.mjs');
+    fs.mkdirSync(dir);
+    fs.writeFileSync(path.join(dir,'main.mjs'),starter.entry,{flag:'wx'});
+    const result=await bundleEntry(['main.mjs','app.js'],dir);
+    fs.writeFileSync(path.join(dir,'index.html'),starter.page,{flag:'wx'});
+    return {...result,output:output+'/app.js',open:output+'/index.html',edit:output+'/main.mjs'};
+  }
+  if(!input||!output||extra.length||!/[.]m?js$/i.test(input)||!/[.]js$/i.test(output))
+    throw Error('Use bundle src/main.mjs dist/app.js');
+  root=fs.realpathSync(root);
+  const entry=within(root,input),dest=within(root,output);
+  let parent=path.dirname(dest);
+  while(!fs.existsSync(parent))parent=path.dirname(parent);
+  const rel=path.relative(root,fs.realpathSync(parent));
+  if(rel==='..'||rel.startsWith('..'+path.sep)||path.isAbsolute(rel))throw Error('Output must remain inside project');
+  if(fs.existsSync(dest))throw Error('Choose a new output file, already exists: '+output);
+  const deps=dependencies(root);
+  const [esbuild,terser]=substitute(['{esbuild}','{terser}'],deps).map(name=>require(name));
+  const {compactRuntime}=await import('./modern-build.mjs');
+  const modules={name:'engine-modules',setup(build){
+    build.onResolve({filter:/^@engine\/[a-z0-9-]+$/},args=>({path:path.resolve(own,'../src',args.path.slice(8)+'.mjs')}));
+  }};
+  const {code}=await compactRuntime({esbuild,terser,root,entryPoint:entry,plugins:[modules],targets:['chrome110','safari15.4'],profile:{iterativePreview:true}});
+  fs.mkdirSync(path.dirname(dest),{recursive:true});
+  fs.writeFileSync(dest,code,{flag:'wx'});
+  return {mode:'bundle',output,bytes:Buffer.byteLength(code),qa:'not-run',release:false};
+}
+export function formatReport(value,ascii=process.platform==='win32'&&!process.stdout.isTTY){
+  const json=JSON.stringify(value,null,2);
+  return ascii?json.replace(/[^\x00-\x7f]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0')):json;
+}
 export async function runEngine(
   argv,
   {
-    print = (value) => console.log(JSON.stringify(value, null, 2)),
+    print = (value) => console.log(formatReport(value,argv[0]==='doctor'?undefined:false)),
     spawn = spawnSync,
   } = {},
 ) {
@@ -137,11 +176,12 @@ export async function runEngine(
   if (mode === "help" || mode === "--help") {
     print({
       usage:
-        "node tools/engine.mjs doctor [--project PATH] [--focus TASK] [--expand | --full] | MODE --project PATH [--dry-run] [--focus TASK] [--milestone FILE] [--plan VIDEO_PLAN]",
+        "node tools/engine.mjs bundle --starter quick | bundle src/main.mjs dist/app.js | doctor [--project PATH] [--focus TASK] [--expand | --full] | MODE --project PATH [--dry-run] [--focus TASK] [--milestone FILE] [--plan VIDEO_PLAN]",
       modes,
     });
     return;
   }
+  if(mode==='bundle')return print(await bundleEntry(args));
   if (!Object.hasOwn(modes, mode)) throw Error("Unknown mode: " + mode);
   let documentation = null;
   if (

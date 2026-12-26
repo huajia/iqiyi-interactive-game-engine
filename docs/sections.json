@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "catalogSha256": "358192b5606263ddc8d0d5a0f347d2c56db1f0b46072005df433fb12c44984e6",
+  "catalogSha256": "223358c84e7957d334e883139ccf2b380e05af06c5675fec6ddfe02b945e2884",
   "documents": [
     {
       "path": "docs/release-1.1.md",

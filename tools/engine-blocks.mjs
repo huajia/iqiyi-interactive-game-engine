@@ -1,7 +1,29 @@
 // One task selects a complete sequence. Public entries contain no project history.
 const qa='node tools/qa/cli.mjs ';
 const test='node tools/engine.mjs qa --project PATH --focus ';
+export const starter={
+  entry:`import {createGame} from '@engine/game'
+const canvas = document.querySelector('canvas')
+const ctx = canvas.getContext('2d')
+createGame({
+  canvas, ctx, initial:'wait', controls:true,
+  states:{wait:{on:{primary:g=>g.go('lit')}},lit:{on:{primary:g=>g.go('wait')}}},
+  draw(g){
+    ctx.fillStyle = g.state==='lit' ? '#c97d45' : '#142735'
+    ctx.fillRect(0,0,g.layout.width,g.layout.height)
+    canvas.dataset.scene=g.state
+  }
+})
+`,
+  page:`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}canvas{display:block;width:100vw;height:100dvh;touch-action:none}</style>
+<canvas></canvas><script src="./app.js"></script>
+`
+};
 const blocks=[
+  ['bundle',/^bundle$|esbuild|terser|单脚本|单文件试玩|静态试玩|免安装构建/i,
+    '静态试玩','node tools/engine.mjs bundle src/main.mjs dist/app.js','在工程根运行，使用引擎已有构建依赖。只生成新的浏览器脚本，不含页面、资源和 QA。',
+    ['入口写 import {createGame} from "@engine/game"，按模块文件名导入，省略 .mjs。','用引擎 CLI 的实际路径调用，给出未占用的输出文件名。HTML 用相对地址加载这个脚本。','出包前补 project.json 并执行 preview 和验收。']],
   ['role-draft',/桃豆|taodou|角色对话|选段|选稿|两段候选|候选稿|正史|涨粉/i,
     '角色对话与选稿','createRoleScene → draft → select 或 discard','先跑 node examples/role-draft-check.mjs。accept 只校验，draft.select(0) 返回 accepted 后才存档并结算。',
     ['普通对话用 reply。两段候选用一次 draft({input,scene})，显示 choices 让玩家选。','只在 draft 上选一次。result.turn 是轮次，result.entryId 是记录编号。退修用 draft.discard()。','采用模板看 examples/role-draft.mjs。用账号、故事分支、角色隔离存档，失败只重存同条记录。运行 node --test tests/role-scene.test.mjs 验证迟到、取消和重复采用。']],
@@ -64,5 +86,6 @@ export function selectBlock(task,expand=false){
       steps=['src/rig-2d.mjs 的骨骼使用唯一 id 和 bind:[x,y]，只能有一个根。','声明 sockets:[{id,bone,offset:[x,y]}]，从同一次 sample 取坐标和矩阵。','切换姿态时核对画面边缘与碰撞点。'];
     }
   }
-  return {topic,block,variant,entry,check,...(expand?{steps}:{more:'--expand'})};
+  const quick=topic==='bundle'?{start:'node tools/engine.mjs bundle --starter quick',open:'quick/index.html',...(expand?{source:starter.entry,html:starter.page}:{})}:{};
+  return {topic,block,variant,entry,...quick,check,...(expand?{steps}:{more:'--expand'})};
 }

@@ -29,6 +29,8 @@ doctor 的 advice 会显示现有依赖、优先入口和第一次验证。由 A
 
 ## 写玩法只从一个入口开始
 
+新工程先查 `node tools/engine.mjs doctor --focus game`。在项目目录按返回命令生成可双击的页面，替换命令中的引擎路径，允许使用 `work/quick` 这样的新子目录。加 `--expand` 可直接拿到入口代码与 HTML。示例目录仅提供模块，规则测试在 [play.mjs](../../examples/play-session/play.mjs)，示例页面由构建命令生成。
+
 直接看 [可运行的规则](../../examples/play-session/rules.mjs) 和 [画面](../../examples/play-session/entry.mjs)。原生画布由 createGame 管理帧、暂停、可见性、分辨率预算，按配置接音频、双指和下载调度。节点可以是游戏数据、场景对象或视图。不同作品没有统一皮肤。
 
 ```js

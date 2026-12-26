@@ -49,6 +49,7 @@ export function engineBrief({quality,ready,dependencyCheck}={},focus='',expand=f
     const compute=/compute|webgpu|并行计算/i.test(focus)?infer(focus).compute:advice.compute;
     result.advice={...advice,compute};
   }
+  if(topic==='role')result.pair='--focus role-draft';
   result.tip=tip;
   result.read=manual+'#L'+line;
   if(expand)result.section=section.trim();

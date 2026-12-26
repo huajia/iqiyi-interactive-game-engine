@@ -131,15 +131,24 @@ function substitute(args, deps) {
 export async function bundleEntry(args,root=process.cwd()){
   const [input,output,...extra]=args;
   if(input==='--starter'){
-    if(extra.length||!/^[a-zA-Z0-9_-]{1,64}$/.test(output??''))throw Error('Use bundle --starter NEW_FOLDER');
+    const parts=(output??'').replaceAll('\\','/').replace(/^\.\//,'').split('/');
+    if(extra.length||parts.some(p=>!/^[-\p{L}\p{M}\p{N}_][\p{L}\p{M}\p{N}_ -]{0,63}$/u.test(p)||p.endsWith(' ')))
+      throw Error('Use bundle --starter NEW_FOLDER (e.g. work/quick, relative to the project)');
     root=fs.realpathSync(root);
-    const dir=within(root,output);
+    let dir=root;
+    for(const part of parts.slice(0,-1)){
+      dir=within(root,path.join(dir,part));
+      if(!fs.existsSync(dir))fs.mkdirSync(dir);
+      if(!fs.lstatSync(dir).isDirectory())throw Error('Use a real project directory for starter files');
+    }
+    const relative=parts.join('/');
+    dir=within(root,relative);
     const {starter}=await import('./engine-blocks.mjs');
     fs.mkdirSync(dir);
     fs.writeFileSync(path.join(dir,'main.mjs'),starter.entry,{flag:'wx'});
     const result=await bundleEntry(['main.mjs','app.js'],dir);
     fs.writeFileSync(path.join(dir,'index.html'),starter.page,{flag:'wx'});
-    return {...result,output:output+'/app.js',open:output+'/index.html',edit:output+'/main.mjs'};
+    return {...result,output:relative+'/app.js',open:relative+'/index.html',edit:relative+'/main.mjs'};
   }
   if(!input||!output||extra.length||!/[.]m?js$/i.test(input)||!/[.]js$/i.test(output))
     throw Error('Use bundle src/main.mjs dist/app.js');
@@ -162,6 +171,13 @@ export async function bundleEntry(args,root=process.cwd()){
   return {mode:'bundle',output,bytes:Buffer.byteLength(code),qa:'not-run',release:false};
 }
 export function formatReport(value,ascii=process.platform==='win32'&&!process.stdout.isTTY){
+  // The CLI runs in the calling project. Keep project paths relative, but locate the engine scripts.
+  if(value?.mode==='doctor'&&['bundle','role-draft'].includes(value.topic)&&path.dirname(own)!==process.cwd()){
+    const root=path.dirname(own).split(path.sep).join('/');
+    const resolveCommands=t=>typeof t==='string'?t.replace(/node (tools\/engine\.mjs|examples\/role-draft-check\.mjs)/g,(_,file)=>'node "' + root + '/' + file + '"'):t;
+    value={...value};
+    for(const k of ['start','entry','check','test'])if(value[k])value[k]=resolveCommands(value[k]);
+  }
   const json=JSON.stringify(value,null,2);
   return ascii?json.replace(/[^\x00-\x7f]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0')):json;
 }

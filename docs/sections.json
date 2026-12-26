@@ -1690,7 +1690,7 @@
           "title": "AI 游戏开发入口",
           "level": 1,
           "start": 1,
-          "end": 188
+          "end": 190
         },
         {
           "title": "先决定玩家要做什么",
@@ -1714,60 +1714,60 @@
           "title": "写玩法只从一个入口开始",
           "level": 2,
           "start": 30,
-          "end": 57
+          "end": 59
         },
         {
           "title": "手机上先让动作说话",
           "level": 2,
-          "start": 58,
-          "end": 80
+          "start": 60,
+          "end": 82
         },
         {
           "title": "让一次操作留下可核对的结果",
           "level": 2,
-          "start": 81,
-          "end": 90
+          "start": 83,
+          "end": 92
         },
         {
           "title": "桃豆对话与短期记忆",
           "level": 2,
-          "start": 91,
-          "end": 111
+          "start": 93,
+          "end": 113
         },
         {
           "title": "按改动选择证据",
           "level": 2,
-          "start": 112,
-          "end": 140
+          "start": 114,
+          "end": 142
         },
         {
           "title": "让当前 AI 或指定 CLI 复核",
           "level": 3,
-          "start": 135,
-          "end": 140
+          "start": 137,
+          "end": 142
         },
         {
           "title": "影游衔接与打包",
           "level": 2,
-          "start": 141,
-          "end": 161
+          "start": 143,
+          "end": 163
         },
         {
           "title": "需要时再打开的能力",
           "level": 2,
-          "start": 162,
-          "end": 188
+          "start": 164,
+          "end": 190
         },
         {
           "title": "外部引擎只选静态模块",
           "level": 3,
-          "start": 174,
-          "end": 188
+          "start": 176,
+          "end": 190
         }
       ],
       "group": "开发工具",
-      "sha256": "4595397ec4d433533378860855df485072ff3c77cfaf76b432e4e3225048f780",
-      "lines": 188,
+      "sha256": "426fcfab7e85bdd2390ed402dce17ac76bef6339bebd21a9ce0a37e42ca1facc",
+      "lines": 190,
       "locations": [
         {
           "title": "一个任务用一个功能块",
@@ -1778,8 +1778,8 @@
         {
           "title": "按改动选择证据",
           "level": 2,
-          "start": 112,
-          "end": 140
+          "start": 114,
+          "end": 142
         }
       ]
     }

@@ -21,10 +21,10 @@ createGame({
 `
 };
 const blocks=[
-  ['bundle',/^bundle$|esbuild|terser|单脚本|单文件试玩|静态试玩|免安装构建/i,
-    '静态试玩','node tools/engine.mjs bundle src/main.mjs dist/app.js','在工程根运行，使用引擎已有构建依赖。只生成新的浏览器脚本，不含页面、资源和 QA。',
+  ['bundle',/^(?:bundle|game|new game|游戏|做游戏|游戏开发|新建游戏|游戏起步|游戏原型|开发游戏|做个游戏)$|esbuild|terser|单脚本|单文件试玩|静态试玩|免安装构建/i,
+    '静态试玩','node tools/engine.mjs bundle src/main.mjs dist/app.js','start 生成示例页面和脚本，entry 只构建新脚本。两者都不执行发布 QA。',
     ['入口写 import {createGame} from "@engine/game"，按模块文件名导入，省略 .mjs。','用引擎 CLI 的实际路径调用，给出未占用的输出文件名。HTML 用相对地址加载这个脚本。','出包前补 project.json 并执行 preview 和验收。']],
-  ['role-draft',/桃豆|taodou|角色对话|选段|选稿|两段候选|候选稿|正史|涨粉/i,
+  ['role-draft',/桃豆|taodou|角色对话|选段|选稿|双稿|两稿|两段候选|候选稿|正史|涨粉/i,
     '角色对话与选稿','createRoleScene → draft → select 或 discard','先跑 node examples/role-draft-check.mjs。accept 只校验，draft.select(0) 返回 accepted 后才存档并结算。',
     ['普通对话用 reply。两段候选用一次 draft({input,scene})，显示 choices 让玩家选。','只在 draft 上选一次。result.turn 是轮次，result.entryId 是记录编号。退修用 draft.discard()。','采用模板看 examples/role-draft.mjs。用账号、故事分支、角色隔离存档，失败只重存同条记录。运行 node --test tests/role-scene.test.mjs 验证迟到、取消和重复采用。']],
   ['reward',/金币|奖励飞|飞行特效|到账|收益飞|拾取反馈/,
@@ -68,7 +68,7 @@ const blocks=[
 ];
 export function selectBlock(task,expand=false){
   const selected=blocks.find(([id,match])=>id===task||(id!=='role-draft'||
-    /选[段稿]|候选|正史|涨粉|改稿|采用|退修|重写|draft/i.test(task))&&match.test(task));
+    /选[段稿]|双稿|两稿|候选|正史|涨粉|改稿|采用|退修|重写|draft/i.test(task))&&match.test(task));
   if(!selected)return;
   let [topic,,block,entry,check,steps]=selected;
   let variant;
@@ -86,6 +86,9 @@ export function selectBlock(task,expand=false){
       steps=['src/rig-2d.mjs 的骨骼使用唯一 id 和 bind:[x,y]，只能有一个根。','声明 sockets:[{id,bone,offset:[x,y]}]，从同一次 sample 取坐标和矩阵。','切换姿态时核对画面边缘与碰撞点。'];
     }
   }
-  const quick=topic==='bundle'?{start:'node tools/engine.mjs bundle --starter quick',open:'quick/index.html',...(expand?{source:starter.entry,html:starter.page}:{})}:{};
+  const quick=topic==='bundle'?{start:'node tools/engine.mjs bundle --starter quick',open:'quick/index.html',edit:'quick/main.mjs',
+    related:['--focus role-draft','--focus design','--focus qa'],
+    ...(expand?{source:starter.entry,html:starter.page,rules:'examples/play-session/rules.mjs',test:'examples/play-session/play.mjs'}:{})}
+    :topic==='role-draft'?{test:'node examples/role-draft-check.mjs',offline:'mock',module:'src/taodou-scene.mjs',starter:'--focus game'}:{};
   return {topic,block,variant,entry,...quick,check,...(expand?{steps}:{more:'--expand'})};
 }

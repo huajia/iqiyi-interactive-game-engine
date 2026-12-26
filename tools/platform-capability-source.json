@@ -10,5 +10,16 @@
   ],
   "storagePrimaryGuidance": "17.9.2+以Native Storage作为主存储，不要再把localStorage当主存储。",
   "captureGuidance": "Camera/Microphone.requestAccess returns permission, not a MediaStream. The page explicitly allows getUserMedia after grant.",
-  "userCorrection": "IndexedDB allowed; avoid startup reads and do not block play on missing/blocked/failed/pending storage."
+  "userCorrection": "IndexedDB allowed; avoid startup reads and do not block play on missing/blocked/failed/pending storage.",
+  "roleSupplement": {
+    "url": "https://pages.iqiyi.com/up/interactive-app.html#s3-19",
+    "login": "https://pages.iqiyi.com/up/interactive-app.html#s3-10",
+    "retrievedAt": "2026-12-18",
+    "sha256": "6911f471678ba6fbe8ab4491e1eaa17eacba0cf6867b7864cac143c7db3330ae",
+    "methods": [
+      "role.list",
+      "role.get",
+      "role.speak"
+    ]
+  }
 }

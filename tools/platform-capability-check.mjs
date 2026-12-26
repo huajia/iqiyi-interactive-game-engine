@@ -93,6 +93,7 @@ export function capabilitySummary(warnings) {
     policyId: capabilityPolicy.id,
     policySource: capabilityPolicy.source,
     sourceSha256: capabilityPolicy.sourceSha256,
+    roleSupplement: capabilityPolicy.roleSupplement,
     warningCount: warnings.length,
     requiresReview: warnings.length > 0,
     byCode,

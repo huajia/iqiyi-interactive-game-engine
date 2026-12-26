@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "orientation": "landscape",
+  "ready": {"selector":"canvas","attribute":"data-scene","equals":"move"},
+  "steps": [
+    {"name":"靠近","from":[0.12,0.82],"to":[0.37,0.82],"ms":1200,"expect":{"selector":"canvas","attribute":"data-scene","equals":"strike"}},
+    {"name":"击打","tap":[0.92,0.82],"expect":{"selector":"canvas","attribute":"data-scene","equals":"reward"}},
+    {"name":"暂停","tap":[0.03,0.06],"expect":{"selector":"canvas","attribute":"data-paused","equals":"true"}},
+    {"name":"继续","tap":[0.03,0.06],"expect":{"selector":"canvas","attribute":"data-paused","equals":"false"}}
+  ]
+}

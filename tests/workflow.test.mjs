@@ -4,7 +4,7 @@ import { runEngine, readProject } from "../tools/engine.mjs";
 test("island workflow has explicit browser policy and dry-run never executes adapters", async () => {
   const file = "examples/island/project.json",
     rows = [];
-  await runEngine(["doctor", "--project", file], {
+  await runEngine(["doctor", "--full", "--project", file], {
     print: (r) => rows.push(r),
   });
   const report = rows.at(-1);

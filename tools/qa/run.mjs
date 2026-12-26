@@ -48,11 +48,24 @@ export function renderQualityHtml(report) {
 }
 export async function runQuality(
   projectFile,
-  { browserName = "chromium" } = {},
+  { browserName = "chromium", focus = "auto" } = {},
 ) {
   const { root, config } = readProject(projectFile);
-  if (!config.qa?.config)
-    throw Error("Declare qa.config in the project workflow");
+  const { reviewCuts } = await import("./review-cuts.mjs");
+  if (focus === "cuts") return reviewCuts(root, config, true);
+  const { chooseQA, textRoute, runText } = await import("./play-text.mjs");
+  const mode = chooseQA(focus, !!textRoute(root, config));
+  if (mode === "text") return runText(root, config);
+  const logic = mode === "both" ? await runText(root, config) : null;
+  const { automaticQA, summarize } = await import("./automatic.mjs");
+  const automatic = summarize(await automaticQA({ root, config, full: true }));
+  const cuts = reviewCuts(root, config);
+  const route = config.qa?.config ? await runConfigured(projectFile, browserName) : null;
+  return { mode, passed: automatic.passed && ![logic, cuts, route].some(r => r && !r.passed),
+    automatic, logic, cuts, route, report: route?.report ?? automatic.report };
+}
+async function runConfigured(projectFile, browserName) {
+  const { root, config } = readProject(projectFile);
   const options = JSON.parse(
       fs.readFileSync(projectPath(root, config.qa.config), "utf8"),
     ),

@@ -17,6 +17,7 @@ export async function qaCli(argv) {
       usage: "node tools/qa/cli.mjs COMMAND --project PROJECT.json [OPTIONS]",
       commands: [
         "run",
+        "copy",
         "text-export",
         "text-plan",
         "audio",
@@ -36,6 +37,7 @@ export async function qaCli(argv) {
         "--edited",
         "--plan",
         "--browser",
+        "--focus",
       ].includes(args[i]) ||
       options[args[i]] ||
       !args[i + 1] ||
@@ -47,6 +49,7 @@ export async function qaCli(argv) {
   if (!options["--project"]) throw Error("--project workflow file is required");
   if (command === "run")
     return runQuality(options["--project"], {
+      focus: options["--focus"] ?? "auto",
       browserName: options["--browser"] ?? "chromium",
     });
   const { root, config } = readProject(options["--project"]),
@@ -65,6 +68,10 @@ export async function qaCli(argv) {
   const runtime = projectPath(root, config.runtime);
   if (out === runtime || out.startsWith(runtime + path.sep))
     throw Error("QA artifacts must stay outside upload runtime");
+  if(command==='copy'){
+    const {copyReview}=await import('./copy-workflow.mjs');
+    return copyReview({root,config,qa,edited:options['--edited']});
+  }
   if (command === "text-export") {
     const catalog = exportText(root, {
       sources: qa.textSources ?? ["src", "index.html"],
@@ -141,7 +148,7 @@ export async function qaCli(argv) {
     return JSON.parse(result.stdout.trim());
   }
   throw Error(
-    "Commands: run, text-export, text-plan, audio, audio-loop, media-audit",
+    "Commands: run, copy, text-export, text-plan, audio, audio-loop, media-audit",
   );
 }
 if (

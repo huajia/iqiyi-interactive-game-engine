@@ -4,6 +4,7 @@ export function createLandscapeViewport({
   main,
   surface = main,
   landscape = false,
+  naturalOrientation = "auto",
   viewport = () => ({
     width: globalThis.innerWidth,
     height: globalThis.innerHeight,
@@ -13,6 +14,8 @@ export function createLandscapeViewport({
 } = {}) {
   if (!main?.style || typeof surface?.getBoundingClientRect !== "function")
     throw new TypeError("A playfield and input surface are required");
+  if (!["auto", "portrait"].includes(naturalOrientation))
+    throw new TypeError("Invalid natural orientation");
   const keys = ["width", "height", "transformOrigin", "transform"];
   const original = Object.fromEntries(
     keys.map((key) => [key, main.style[key]]),
@@ -65,7 +68,7 @@ export function createLandscapeViewport({
   }
   function request() {
     if (closed || !bridge?.hasBridge()) return;
-    const orientation = enabled ? "landscape" : "auto";
+    const orientation = enabled ? "landscape" : naturalOrientation;
     if (requested === orientation) return;
     requested = orientation;
     native = "pending";

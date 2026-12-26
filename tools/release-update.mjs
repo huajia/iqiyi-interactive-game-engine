@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { prepareAsset } from "./prepare-media.mjs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -39,7 +40,8 @@ export function planVersionedAssets({
     }
     if (!stat.isFile()) throw Error("Invalid versioned resource");
     const source = path.relative(root, file).replaceAll("\\", "/"),
-      bytes = fs.readFileSync(file),
+      original = fs.readFileSync(file),
+      bytes = prepareAsset(file, { bytes: original, work: inside(root, "work/.tmp") }),
       hash = sha(bytes),
       ext = path.posix.extname(source),
       output = source.slice(0, -ext.length) + "." + hash.slice(0, 16) + ext;
@@ -47,7 +49,8 @@ export function planVersionedAssets({
       throw Error("Invalid or colliding versioned resource");
     names.add(output);
     map[source] = output;
-    files.push({ source, file: output, bytes: bytes.length, sha256: hash });
+    files.push({ source, file: output, bytes: bytes.length, sha256: hash,
+      ...(bytes === original ? {} : {sourceSha256: sha(original)}) });
   }
   for (const name of include) walk(inside(root, name));
   return { root, map, files };
@@ -55,7 +58,10 @@ export function planVersionedAssets({
 export function copyVersionedAssets(plan, destination) {
   for (const file of plan.files) {
     const source = inside(plan.root, file.source),
-      bytes = fs.readFileSync(source);
+      original = fs.readFileSync(source);
+    if (sha(original) !== (file.sourceSha256 ?? file.sha256))
+      throw Error("Resource changed during build: " + file.source);
+    const bytes = prepareAsset(source, {bytes: original, work: inside(plan.root, "work/.tmp")});
     if (sha(bytes) !== file.sha256)
       throw Error("Resource changed during build: " + file.source);
     const target = inside(destination, file.file);

@@ -37,3 +37,8 @@ export function qaDependencyPath(name, file) {
   return result;
 }
 export const playwright = () => qaDependency("playwright");
+export function launchChromium(options = {}) {
+  const { chromium } = playwright();
+  const browser = fs.existsSync(chromium.executablePath()) ? {} : { channel: "chrome" };
+  return chromium.launch({ headless: true, ...browser, ...options });
+}

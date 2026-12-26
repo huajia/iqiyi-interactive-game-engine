@@ -5,6 +5,7 @@ export const capabilityPolicy = {
   source: "https://pages.iqiyi.com/up/interactive-app.html",
   retrievedAt: "2026-12-09",
   sourceSha256: source.sha256,
+  roleSupplement: source.roleSupplement,
   // The fetched page hash and excerpts are recorded in the accompanying JSON.
   scope:
     "Static inspection of known browser permission/device entry points and native API calls; not a complete JavaScript sandbox or proof of runtime authorization.",
@@ -70,6 +71,7 @@ export const capabilityPolicy = {
       "chase_list",
       "subscribe_list",
       "sensitive_word.check",
+      ...source.roleSupplement.methods,
     ],
   },
 };

@@ -8,6 +8,7 @@ import {
   printCapabilityWarnings,
 } from "./platform-capability-check.mjs";
 import path from "node:path";
+import { staticRendererPlugin, rendererImportGuard } from "./static-renderer.mjs";
 import crypto from "node:crypto";
 import { encodeZipEntry } from "./zip-entry.mjs";
 import { fileURLToPath } from "node:url";
@@ -55,7 +56,8 @@ export async function compactRuntime({
     supported: { "template-literal": false },
     legalComments: "inline",
     metafile: true,
-    plugins: [fileImports, audio.plugin, ...plugins],
+    plugins: [rendererImportGuard(), fileImports, audio.plugin,
+      ...(profile.renderer ? [staticRendererPlugin(profile.renderer)] : []), ...plugins],
   });
   const original = bundled.outputFiles[0].text;
   const originalIssues = [
@@ -106,11 +108,12 @@ export async function compactRuntime({
   const candidates = [
     { name: "esbuild", code: es.code, eligible: variant.mode === "size" },
   ];
-  for (const [name, text] of [
+  for (const [name, text] of profile.iterativePreview === true ? [["esbuild-terser-preview", es.code]] : [
     ["terser", source],
     ["esbuild-terser", es.code],
   ]) {
-    const result = await terser.minify(text, options);
+    const result = await terser.minify(text, profile.iterativePreview === true
+      ? { ...options, compress: false } : options);
     if (!result.code) throw Error("Empty runtime from " + name);
     candidates.push({ name, code: result.code, eligible: true });
   }

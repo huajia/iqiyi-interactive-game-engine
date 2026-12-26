@@ -26,8 +26,10 @@ export class PluginRegistry {
   dispose(): void;
 }
 export class SceneScope implements Scope {
-  own(cleanup: () => void): () => void;
-  dispose(): void;
+  readonly signal: AbortSignal;
+  listen(target: EventTarget, type: string, listener: EventListener, options?: AddEventListenerOptions | boolean): () => void;
+  own(cleanup: (reason?: unknown) => void): () => void;
+  dispose(reason?: unknown): void;
 }
 export interface ResourceLease<T> {
   ready: Promise<T>;
@@ -1039,3 +1041,150 @@ export function hostMenuLayout(
     insetRight?: number;
   },
 ): ViewportRect & { reserved: ViewportRect | null };
+
+export interface RoleMemory {v:1;scope:string;turn:number;lines:object[];facts:object[];hits:object[]}
+export interface RoleContext {scope:string;card?:string;lore?:object[];budget?:number}
+export function createTavern(config:RoleContext&{keep?:number;maxFacts?:number},saved?:RoleMemory):{
+  prepare(opts:{input?:string;scene:string;stage?:string;topics?:string[];recall?:string[]}):{id:string;pe:string};
+  commit(token:{id:string;pe:string},opts:{reply:string;remember?:object[];drop?:string[];privateTurn?:boolean}):string;
+  forget(source:string):void;snapshot():RoleMemory;dispose():void};
+export function createRoleScene(config:RoleContext&{bridge:ConstructorParameters<typeof TaodouRoles>[0];role:{id:string;name:string};saved?:RoleMemory;accept?:(text:string)=>boolean|Promise<boolean>}):{
+  readonly busy:boolean;reply(opts:{input:string;scene:string;stage?:string;topics?:string[];recall?:string[];maxTokens?:number;voice?:boolean;signal?:AbortSignal}):Promise<
+    {status:'accepted';turn:string;text:string;audioUrl?:string}|{status:'cancelled'|'busy'|'unavailable'|'rejected'|'edit';reason?:string}>;
+  cancel():void;forget(source:string):void;snapshot():RoleMemory;dispose():void};
+export interface TaodouCard {
+  roleId:string; roleName:string; qVersionImage:string; briefDesc:string;
+}
+export interface TaodouPage {
+  current:number; size:number; total:number; pages:number; items:TaodouCard[];
+}
+export interface TaodouPrompt {
+  roleId:string; pe?:string; maxTokens?:number; generateVoice?:boolean;
+}
+export interface TaodouReply { text:string; audioUrl?:string; requestId?:string }
+export interface TaodouOptions {
+  createAudio?:null | ((url:string) => HTMLAudioElement);
+  onRequestId?:(info:{method:string;requestId:string;code:number}) => void;
+}
+export class TaodouRoles {
+  constructor(bridge:{call(group:string, method:string, params:object, options:{timeoutMs:number;signal?:AbortSignal}):Promise<unknown>}, options?:TaodouOptions);
+  readonly busy:boolean;
+  readonly retryAfterMs:number;
+  readonly lastRequestId:string | undefined;
+  isTextOnly(roleId:string):boolean;
+  list(query?:{searchKey?:string;page?:number;size?:number}, options?:{signal?:AbortSignal}):Promise<TaodouPage>;
+  get(roleId:string | readonly string[], options?:{signal?:AbortSignal}):Promise<TaodouCard | TaodouCard[]>;
+  speak(params:TaodouPrompt):Promise<TaodouReply>;
+  send(params:TaodouPrompt):Promise<TaodouReply>;
+  clearContext(roleId?:string):void;
+  stopVoice():void;
+  dispose():void;
+}
+
+export class FixedStep {
+ constructor(options?:{hz?:number;maxSteps?:number});
+ readonly alpha:number; reset():void;
+ advance(deltaMs:number,tick:(seconds:number,index:number)=>boolean|void):{steps:number;alpha:number;droppedMs:number};
+}
+export class AdaptiveDownloads {
+ constructor(options:{apply:(limits:{concurrency:number;backgroundConcurrency:number})=>void;initial?:number;min?:number;max?:number;windowMs?:number});
+ observe(row:object):void;snapshot():object;
+}
+export interface MediaCache {
+ acquire(file:string,options?:{signal?:AbortSignal;priority?:number}):Promise<{url:string;release():void}>;
+ pipeline:{setBackgroundPaused(value:boolean):void};prefetch(files:string[],options?:{priority?:number}):void;
+ snapshot():object;dispose():void;
+}
+export function createMediaCache(index:object,options:{namespace:string;[key:string]:unknown}):MediaCache;
+export function createStagedImages(cache:MediaCache,options?:object):{image(file:string,group:string):HTMLImageElement;ready(group:string,priority?:number):Promise<HTMLImageElement[]>;dispose():void};
+export function createVideoTrack(video:HTMLVideoElement,cache:MediaCache,options?:object):{
+ select(file:string):Promise<boolean>;prefetch(files:string[]):void;play():Promise<boolean>;pause(value?:boolean):void;unlock():void;snapshot():object;dispose():void};
+export type PhonePalette=Partial<Record<'night'|'sun'|'aqua'|'light',string>>;
+export type PhoneButton={face?:'crest'|'plate';id:string;x:number;y:number;icon?:string;label?:string;w?:number;h?:number;spot?:boolean;main?:boolean;disabled?:boolean};
+export type PhoneTarget=PhoneButton&{w:number;h:number;round:boolean;icon:string};
+export type PhoneGesture={kind:'tap'|'hold'|'drag'|'swipe';dx?:number;dy?:number}&({target:string;x?:number;y?:number}|SweepPoint&{target?:string});
+export interface PhoneActions {move?:boolean;primary?:boolean|string;secondary?:boolean|string;pause?:boolean|string;buttons?:PhoneButton[]}
+export type PhoneHUD<N extends object>=Omit<PhoneActions,'buttons'>&{
+  buttons?:PhoneButton[]|((g:Game<N>)=>PhoneButton[]);
+  hint?:PhoneGesture|false|((g:Game<N>)=>PhoneGesture|null);
+};
+export type ImpactKind='damage'|'critical'|'loss'|'heal'|'gain';
+export type ImpactEvent={id:string|number;target:string|number;group:string|number;at:number;before:number;after:number;x:number;y:number;kind?:ImpactKind;direction?:number;label?:string;unit?:string};
+export type ImpactBox={x:number;y:number;width:number;height:number};
+export type ImpactView={width:number;height:number;avoid?:ImpactBox[];reduced?:boolean;colors?:Partial<Record<ImpactKind,string>>};
+export type ImpactSample=SweepPoint&{target:string|number;group:string|number;amount:number;count:number;kind:ImpactKind;text:string;w:number;h:number;size:number;alpha:number};
+export function createImpactNumbers(options?:{capacity?:number;mergeMs?:number;duration?:number}):{
+  record(change:ImpactEvent):boolean;sample(ms:number,view:ImpactView):ImpactSample[];draw(ctx:CanvasRenderingContext2D,ms:number,view:ImpactView):ImpactSample[];clear():void};
+export function phoneTargets(layout:ReturnType<typeof controlLayout>,actions?:PhoneActions):PhoneTarget[];
+export function phoneHit(targets:PhoneTarget[],point:SweepPoint):string|null;
+export function drawGesture(ctx:CanvasRenderingContext2D,gesture:PhoneGesture&SweepPoint,ms:number,options?:{reduced?:boolean;palette?:PhonePalette}):void;
+export function createPhoneArt():{paint(ctx:CanvasRenderingContext2D,target:PhoneTarget,palette:Required<PhonePalette>,pressed:boolean,axis:SweepPoint):void;snapshot():{paints:number;reuses:number;retained:number};dispose():void};
+export interface PhoneStyle {palette?:PhonePalette;paintIcon?:(ctx:CanvasRenderingContext2D,t:PhoneTarget,color:string)=>boolean}
+export function drawPhoneUI(ctx:CanvasRenderingContext2D,targets:PhoneTarget[],options?:PhoneStyle&{ms?:number;input?:PadInput;gesture?:PhoneGesture&SweepPoint;reduced?:boolean;art?:ReturnType<typeof createPhoneArt>}):void;
+export interface GameState<N extends object> {
+  hud?:PhoneHUD<N>;
+  focus?:keyof N & string;hintAfter?:number;
+  enter?:(g:Game<N>,payload?:unknown)=>void;exit?:(g:Game<N>)=>void;
+  update?:(g:Game<N>,seconds:number)=>void;on?:Record<string,(g:Game<N>,value:any)=>void>;
+}
+export interface Game<N extends object> {
+  readonly state:string;readonly paused:boolean;readonly signal:AbortSignal;readonly ms:number;
+  readonly layout?:ReturnType<typeof controlLayout>|{width:number;height:number};
+  readonly session?:ReturnType<typeof createPlaySession>;readonly move:PadInput;
+  readonly impacts:ReturnType<typeof createImpactNumbers>;
+  readonly cue:N[keyof N]|null;readonly fx:ReturnType<typeof createFeedbackTrack>;
+  node<K extends keyof N>(name:K):N[K];go(name:string,payload?:unknown):void;
+  emit(name:string,value?:unknown):boolean;on(name:string,fn:(g:Game<N>,value:any)=>void):()=>boolean;
+  after(seconds:number,fn:(g:Game<N>)=>void):()=>boolean;own(cleanup:()=>void):()=>void;
+  step(dt:number):void;moveTo(x:number,y:number):void;progress():void;pause(value?:boolean):void;
+  invalidate():void;snapshot():object;dispose():void;
+}
+export function createGame<N extends object>(options:{
+  initial:string;states:Record<string,GameState<N>>;nodes?:N;canvas?:HTMLCanvasElement;ctx?:CanvasRenderingContext2D;
+  ui?:false|PhoneStyle&{colors?:ImpactView['colors'];avoid?:(g:Game<N>)=>ImpactBox[]};
+  controls?:boolean;external?:boolean;insets?:()=>Partial<Record<'top'|'right'|'bottom'|'left',number>>;
+  viewport?:{view():{width:number;height:number;turn?:number};point(x:number,y:number):SweepPoint};
+  audio?:AudioUnlockOptions;cache?:MediaCache;session?:Parameters<typeof createPlaySession>[0];
+  update?:(g:Game<N>,dt:number)=>void;draw?:(g:Game<N>,alpha:number,detail:number)=>boolean|void;
+}):Game<N>;
+export interface AudioUnlockOptions {
+  context:AudioContext|(()=>AudioContext);document?:Document;enabled?:()=>boolean;
+  onReady?:(ctx:AudioContext)=>void;onError?:(error:unknown)=>void;timeoutMs?:number;
+}
+export function bindAudioUnlock(options:AudioUnlockOptions):{
+  pause(value?:boolean):void;dispose():void;snapshot():{state:string;ready:boolean;pending:boolean;attempts:number;failures:number;last:string|null}};
+export interface RenderSize {width:number;height:number;dpr:number;detail:number;ratio:number;pixelWidth:number;pixelHeight:number}
+export interface RenderSurfaceOptions {
+  view:()=>{width:number;height:number;dpr?:number};ctx?:CanvasRenderingContext2D;
+  resize?:(size:RenderSize)=>void;maxRatio?:number;maxPixels?:number;maxSide?:number;
+}
+export function createRenderBudget(options:RenderSurfaceOptions):{apply(quality:AdaptiveQuality):RenderSize;snapshot():object};
+export type MobileEngine='babylon'|'playcanvas'|'phaser'|'layaair';
+export interface MobileRendererOptions {
+  fps?:number;quality?:AdaptiveQuality;pipeline?:MediaCache['pipeline'];active?:()=>boolean;signal?:AbortSignal;
+  maxPixels?:number;maxRatio?:number;maxSide?:number;view?:RenderSurfaceOptions['view'];
+}
+export type MobileOptions<K extends MobileEngine>=MobileRendererOptions & {onDetail?:(size:K extends 'phaser'?number:RenderSize)=>void};
+export function mobileRendererPlugin<K extends MobileEngine>(kind:K,instance:object,options?:MobileOptions<K>):Plugin;
+export function loadMobileRenderer<K extends MobileEngine,T extends object>(registry:PluginRegistry,kind:K,
+  factories:Partial<Record<MobileEngine,(signal?:AbortSignal)=>Promise<{instance:T;dispose?():void}>>>,options?:MobileOptions<K>):
+  Promise<{instance:T;observer:ReturnType<typeof observePhaser>;dispose():void}>;
+export function observePhaser(game:{events:object},options?:{fps?:number;quality?:AdaptiveQuality;pipeline?:MediaCache['pipeline'];onDetail?:(detail:number)=>void;now?:()=>number;active?:()=>boolean}):{
+  monitor:FrameMonitor;pressure:FramePressure;quality:AdaptiveQuality;dispose():void;snapshot():object};
+export function createPlaySession(options:{audio?:AudioUnlockOptions;surface?:RenderSurfaceOptions;pipeline?:MediaCache['pipeline'];quality?:AdaptiveQuality;step?:{hz?:number;maxSteps?:number};update?:(seconds:number,index:number)=>boolean|void;draw?:(time:number,alpha:number,detail:number)=>boolean|void;policy?:()=>FramePolicy;onPause?:(paused:boolean)=>void;[key:string]:unknown}):{
+ host:FrameHost;sound:ReturnType<typeof bindAudioUnlock>|null;budget:ReturnType<typeof createRenderBudget>|null;monitor:FrameMonitor;pressure:FramePressure;quality:AdaptiveQuality;start():void;invalidate():void;pause(value?:boolean):void;readonly paused:boolean;snapshot():object;dispose():void};
+export function createDecodePool<T>(options:{decode:(key:string,options:{signal:AbortSignal})=>Promise<T>;bytes:(value:T)=>number;maxBytes:number;destroy?:(value:T)=>void;onError?:(error:unknown)=>void}):{
+ acquire(key:string,options?:{signal?:AbortSignal}):{ready:Promise<T>;release():boolean};trim(target?:number):void;snapshot():object;dispose():void};
+export function createPixiLayer(options:{renderer:any;stage:object;invalidate?:()=>void}):{draw(animated?:boolean):boolean;resize(w:number,h:number,resolution?:number):boolean;invalidate():void;snapshot():object;dispose():void};
+export type ActionCircle={x:number;y:number;r:number};
+export function controlLayout(view:{width:number;height:number;turn?:number;hostCapsule?:boolean},insets?:Partial<Record<'top'|'left'|'bottom'|'right',number>>):{
+ width:number;height:number;move:ActionCircle;primary:ActionCircle;secondary:ActionCircle;pause:ActionCircle;size:number;safe:ImpactBox;reserved:ImpactBox|null;allowed(p:SweepPoint):boolean;hit(p:SweepPoint):string|null};
+export interface PadAction extends SweepPoint {role:string;id:number;dx:number;dy:number;at:number;direction:string;strength:number;moved:boolean;cancelled:boolean}
+export interface PadInput extends SweepPoint {actions:PadAction[]}
+export function bindDualControls(element:HTMLElement,options:{layout:()=>ReturnType<typeof controlLayout>;point?:(x:number,y:number)=>SweepPoint;fixed?:boolean;enabled?:()=>boolean;epoch?:()=>unknown;choose?:(p:SweepPoint,l:ReturnType<typeof controlLayout>)=>string|null;validRelease?:(q:PadAction,p:SweepPoint)=>boolean;onPress?:(q:PadAction)=>void;onAction?:(q:PadAction)=>void;onChange?:(v:PadInput)=>void}):{read():PadInput;cancel():void;dispose():void};
+export type TerrainTile={key:string;min:number[];max:number[];count:number;positions:Float32Array;attributes:Record<string,Float32Array>};
+export function partitionTerrain(p:ArrayLike<number>,options?:{span?:number;attributes?:Record<string,{size:number;values:ArrayLike<number>}>}):TerrainTile[];
+export function visibleTerrain(tiles:TerrainTile[],view:{x:number;z:number;y?:number;width:number;height:number;pitch?:number;yaw?:number;margin?:number}):TerrainTile[];
+export function createGuidedPath<T>(steps:Array<{id:string;done:(s:T)=>boolean;focus?:(s:T)=>unknown;after?:number}>):{update(state:T,seconds:number,options?:{progress?:boolean}):null|{id:string;index:number;idle:number;focus:unknown;cue:boolean};reset():void};
+export interface VisualEvent extends SweepPoint {id:string|number;kind?:'hit'|'flight';at:number;duration?:number;amount?:number}
+export function createFeedbackTrack(options?:{capacity?:number}):{push(e:VisualEvent):boolean;sample(now:number,target?:SweepPoint):Array<VisualEvent&{alpha:number;scale:number;u:number}>;clear():void};

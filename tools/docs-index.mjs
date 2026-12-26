@@ -196,7 +196,7 @@ export function buildDocsIndex(root = ownRoot) {
   };
   return {
     issues,
-    readme: lines.join("\n"),
+    readme: catalog.compactIndex ? catalog.readmeIntro.trimEnd() + "\n" : lines.join("\n"),
     sections: JSON.stringify(data, null, 2) + "\n",
   };
 }

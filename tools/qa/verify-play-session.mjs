@@ -1,0 +1,44 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createRequire} from 'node:module';
+import {auditRelease} from '../release-audit.mjs';
+import {compactRuntime} from '../modern-build.mjs';
+import {installDisplay} from '../project-display.mjs';
+import {automaticQA,summarize} from './automatic.mjs';
+const engine=fileURLToPath(new URL('../../',import.meta.url));
+const root=path.join(engine,'work/session-lab'),runtime=path.join(root,'runtime');
+const require=createRequire(import.meta.url);
+const entryPoint=path.join(engine,'examples/play-session/entry.mjs');
+const packed=await compactRuntime({root:engine,entryPoint,targets:['chrome110','safari15.4'],
+  esbuild:require('esbuild'),terser:require('terser'),profile:{mode:'project',id:'session-lab'}});
+fs.mkdirSync(runtime,{recursive:true});fs.mkdirSync(path.join(root,'src'),{recursive:true});
+fs.copyFileSync(entryPoint,path.join(root,'src/entry.mjs'));
+fs.copyFileSync(path.join(engine,'examples/play-session/rules.mjs'),path.join(root,'src/rules.mjs'));
+fs.writeFileSync(path.join(runtime,'app.js'),packed.code);
+fs.writeFileSync(path.join(runtime,'index.html'),'<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>canvas{display:block;width:100%;height:100%}</style></head><body><main><canvas></canvas></main><script src="app.js" defer></script></body></html>');
+const display={orientation:'landscape',stage:'main',native:false};
+installDisplay(runtime,display);
+assert.deepEqual(auditRelease(runtime).issues,[]);
+const config={runtime:'runtime',reports:'reports',target:'browser',display};
+const r=await automaticQA({root,config,full:true,route:path.join(engine,'examples/play-session/route.mjs')});
+console.log(summarize(r),r.findings);
+assert.ok(r.passed);assert.equal(r.route,'completed');
+assert.ok(r.shots.every(s=>Number.isFinite(s.frames[0].screen.pointError)&&s.frames[0].screen.pointError<=.5));
+assert.ok(r.shots.some(s=>s.frames[0].render.samples>8));
+assert.equal(r.shots[0].frames[0].screen.turn,1);
+assert.equal(r.shots[1].frames[0].screen.turn,0);
+assert.ok(r.shots.some(s=>s.frames[0].screen.gestures.includes('drag')));
+assert.ok(r.shots.some(s=>s.frames[0].screen.art[0]?.reuses>3));
+for(const shot of r.shots)for(const b of shot.frames[0].screen.buttons){
+  assert.ok(b.w>=47.95&&b.h>=47.95);
+  assert.deepEqual(b.flags,[],shot.name+' '+b.id);
+}
+fs.mkdirSync(path.join(root,'qa'),{recursive:true});
+fs.copyFileSync(path.join(engine,'examples/play-session/journey.json'),path.join(root,'qa/journey.json'));
+const replay=await automaticQA({root,config,full:true,output:'reports/journey'});
+console.log(summarize(replay),replay.findings);
+assert.ok(replay.passed);assert.equal(replay.route,'completed');
+assert.equal(replay.shots.filter(s=>s.action).length,4);
+assert.ok(replay.startup.milestones['first-playable']>0);

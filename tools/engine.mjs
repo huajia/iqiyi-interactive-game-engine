@@ -1,5 +1,10 @@
 #!/usr/bin/env node
 import fs from "node:fs";
+import { projectDisplay, installDisplay, checkDisplay } from "./project-display.mjs";
+import { prepareBuiltMedia } from "./prepare-media.mjs";
+import { engineBrief } from "./engine-context.mjs";
+import { qualityPlan } from "./qa/quality-plan.mjs";
+import { automaticQA, summarize } from "./qa/automatic.mjs";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { spawnSync } from "node:child_process";
@@ -78,6 +83,7 @@ export function readProject(file) {
   )
     throw Error("Reports and delivery must be outside runtime");
   policyFor(config.target ?? "browser");
+  projectDisplay(config);
   return { configPath, config, root };
 }
 function dependencies(root) {
@@ -131,7 +137,7 @@ export async function runEngine(
   if (mode === "help" || mode === "--help") {
     print({
       usage:
-        "node tools/engine.mjs MODE --project examples/island/project.json [--dry-run] [--milestone FILE] [--plan VIDEO_PLAN]",
+        "node tools/engine.mjs doctor [--project PATH] [--focus TASK] [--expand | --full] | MODE --project PATH [--dry-run] [--focus TASK] [--milestone FILE] [--plan VIDEO_PLAN]",
       modes,
     });
     return;
@@ -173,16 +179,27 @@ export async function runEngine(
         "--milestone",
         "--input",
         "--output",
+        ...(mode === "doctor" ? ["--expand", "--full"] : []),
+        ...(["doctor", "qa"].includes(mode) ? ["--focus"] : []),
         ...(mode === "video-quality" ? ["--plan"] : []),
       ].includes(key) ||
       options[key] !== undefined
     )
       throw Error("Invalid or duplicate option: " + key);
-    if (key === "--dry-run") options[key] = true;
+    if (["--dry-run", "--expand", "--full"].includes(key)) options[key] = true;
     else {
       if (!args[i + 1] || args[i + 1].startsWith("--"))
         throw Error("Missing value for " + key);
       options[key] = args[++i];
+    }
+  }
+  if (mode === "doctor") {
+    const focus = options["--focus"] ?? "", expand = !!options["--expand"];
+    if (options["--full"] && expand) throw Error("Select either --expand or --full");
+    if (!options["--full"]) {
+      if (!options["--project"]) return print(engineBrief({}, focus || "choose", expand));
+      const emit = print;
+      print = value => emit(engineBrief(value, focus, expand));
     }
   }
   if (["archive", "restore"].includes(mode)) {
@@ -213,6 +230,7 @@ export async function runEngine(
       "--project is required; no default project is silently selected",
     );
   const { config, root } = readProject(options["--project"]),
+    display = projectDisplay(config),
     deps = dependencies(root),
     packagePolicy = policyFor(config.target ?? "browser"),
     version = JSON.parse(
@@ -270,14 +288,14 @@ export async function runEngine(
     });
   if (mode === "verify") commands.push({ args: config.testArgs });
   if (mode === "qa") {
-    if (!config.qa?.config) throw Error("Declare qa.config before running QA");
-    within(root, config.qa.config);
+    if (config.qa?.config) within(root, config.qa.config);
     commands.push({
       args: [
         path.join(own, "qa/cli.mjs"),
         "run",
         "--project",
         path.resolve(options["--project"]),
+        ...(options["--focus"] ? ["--focus", options["--focus"]] : []),
       ],
     });
   }
@@ -290,9 +308,10 @@ export async function runEngine(
         path.resolve(options["--milestone"]),
       ],
     });
-  const dependencyCheck = checkDependencies({
+  const automatic = ["preview", "verify", "release"].includes(mode);
+  const dependencyCheck = mode === "qa" && options["--focus"] === "text" ? { passed: true } : checkDependencies({
     root: path.resolve(own, ".."),
-    groups: mode === "qa" ? ["build", "qa"] : ["build"],
+    groups: automatic || mode === "qa" || mode === "doctor" ? ["build", "qa"] : ["build"],
   });
   if (mode !== "doctor" && !options["--dry-run"] && !dependencyCheck.passed)
     throw Error(
@@ -303,6 +322,8 @@ export async function runEngine(
       mode,
       root,
       version,
+      display,
+      quality: qualityPlan({root,config}),
       runtime: within(root, config.runtime),
       node: { version: process.versions.node, executable: process.execPath },
       documentation,
@@ -323,6 +344,7 @@ export async function runEngine(
     print({
       mode,
       root,
+      automaticQA: automatic || mode === "qa",
       commands: commands.map((c) => ({
         executable: process.execPath,
         args: c.args,
@@ -335,6 +357,7 @@ export async function runEngine(
   const temp = within(root, "work/.tmp");
   fs.mkdirSync(temp, { recursive: true });
   const audit = () => {
+    if (display) checkDisplay(within(root, config.runtime), display);
     if (config.target === "iqiyi" && config.officialAudit) {
       const policyFile = path.join(
           within(root, config.reports),
@@ -378,8 +401,14 @@ export async function runEngine(
       report: file,
     });
   };
+  async function inspectBuild() {
+    audit();
+    const report = await automaticQA({ root, config });
+    print({mode: "automatic-qa", ...summarize(report)});
+    if (!report.passed) throw Error("Automatic QA failed: " + report.report);
+  }
   for (let i = 0; i < commands.length; i++) {
-    if (mode === "release" && i === 1) audit();
+    if (mode === "release" && i === 1) await inspectBuild();
     const result = spawn(process.execPath, commands[i].args, {
       cwd: root,
       stdio: "inherit",
@@ -390,8 +419,14 @@ export async function runEngine(
       throw Error(
         "Adapter failed: " + (result.error?.message ?? result.status),
       );
+    if (i === 0 && ["preview", "release"].includes(mode)) {
+      const media = prepareBuiltMedia(within(root, config.runtime), temp);
+      if (media.checked) print({mode: "media", ...media});
+      if (display) installDisplay(within(root, config.runtime), display);
+    }
   }
-  if (["preview", "verify", "audit"].includes(mode)) audit();
+  if (["preview", "verify"].includes(mode)) await inspectBuild();
+  if (mode === "audit") audit();
   print({ mode, completed: true, createsZip: mode === "release" });
 }
 if (

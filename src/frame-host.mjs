@@ -80,12 +80,14 @@ export class FrameHost {
           : 0;
       if (this.wasCovered && !covered) this.dirty = true;
       this.wasCovered = covered;
-      const due =
-        this.lastDraw === null ||
-        this.dirty ||
-        (animated && time - this.lastDraw >= 1000 / Math.max(1, fps) - 0.5);
+      const period = 1000 / Math.max(1, fps);
+      const reset = this.lastDraw === null || this.dirty || this.period !== period || time < this.lastDraw;
+      const due = reset || (animated && time >= this.nextDraw - 0.5);
       let drawn = false;
       if (!covered && due) {
+        // Preserve the fractional remainder on 90/144 Hz. Never burst after a stall.
+        this.nextDraw = (reset || time - this.nextDraw >= period ? time : this.nextDraw) + period;
+        this.period = period;
         this.dirty = false;
         this.lastDraw = time;
         const beforeDraw = this.monitor ? this.now() : 0;

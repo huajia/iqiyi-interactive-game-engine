@@ -16,7 +16,7 @@ const blocks=[
     ['默认当前 AI。明确指定时才调用对应 CLI 和模型。输入本轮 id、证据索引、任务和复测项。','缺陷先复现再修。困惑在操作位置补示意。审美意见按方向取舍，风险补证据。','修复后按原操作重跑，旧构建结论不能替代本轮复测。']],
   ['render',/帧监测|帧负载|启动探针|自适应画质|低端安卓|pixi.{0,5}(重绘|静止)|静帧重绘/i,
     '帧与画质','FrameHost + FrameMonitor → AdaptiveQuality','先定位提交、解码或填充压力。降画质时保留操作响应和模拟步长。',
-    ['一块主画面只由一个循环驱动。Pixi 静止时跳过绘制，状态变化后 invalidate。','冷启动、密集动作、暂停和恢复分段测，核对启动探针和实际提交数。','按真机持续帧时调整降档和恢复阈值。桌面结果不能代替安卓实测。',test+'visual']],
+    ['一块主画面只由一个循环驱动。Pixi 静止时跳过绘制，状态变化后 invalidate。','入口与核心就绪用 performance.mark("iae:entry-executed") 和 performance.mark("iae:core-ready")。可玩时间由实战路线的 ready 验证。','按真机持续帧时调整降档和恢复阈值。桌面结果不能代替安卓实测。',test+'visual']],
   ['phone',/扫码|真机试玩|二维码|局域网试玩|手机试玩|^qr$/i,
     '手机试玩','node tools/phone-preview.mjs interfaces','先跑同一构建的触控 QA，再验真机手感和持续帧时。',
     ['在可信网络上执行 node tools/phone-preview.mjs PATH IP。PATH 是 project.json，IP 是上一步列出的本机局域网地址。','只共享当前预览快照，二维码持有者可读。20 分钟后关闭，可用 Ctrl+C 提前结束。','对照首屏、双指、旋转、后台恢复和连续高负载，不以扫码成功代替实玩。']],

@@ -50,6 +50,13 @@ export function instrumentStartup({ includeFrames = false } = {}) {
   const finish = (adapterReady = false) => {
     if (result) return result;
     const observedUntilMs = performance.now();
+    // Only explicit app marks fill missing phases. The route must still prove playability.
+    for (const row of entries("mark")) {
+      if (!Number.isFinite(row.startTime) || row.startTime < 0 || row.startTime > observedUntilMs) continue;
+      for (const phase of ["entry-executed", "core-ready"]) {
+        if (row.name === "iae:" + phase && milestones[phase] === null) milestones[phase] = row.startTime;
+      }
+    }
     if (observer) {
       collect(observer.takeRecords());
       observer.disconnect();
@@ -108,7 +115,7 @@ export function instrumentStartup({ includeFrames = false } = {}) {
         ...(!supported ? ["longTasks"] : []),
       ],
       scope:
-        "Page navigation only; marks are adapter observation times and may lag actual readiness. " +
+        "Page navigation only; app marks fill missing entry and core times. Adapter observations may lag readiness. " +
         "Frozen before play profiling and layout/axe. FCP does not prove interactivity. " +
         "Resource decodedBodyBytes are HTTP body bytes, not image pixels or GPU memory. " +
         "Zero transfer size may mean cache or unavailable timing. No host preparation or device-performance claim.",

@@ -104,3 +104,17 @@ const work = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   "../work",
 );
+
+test("app timing fills missing phases but cannot claim the first playable action", () => {
+  const window = {addEventListener(){},removeEventListener(){}};
+  window.top = window;
+  const rows = ["entry-executed","entry-executed","core-ready","first-playable"].map((key,i)=>({name:"iae:"+key,startTime:i+1}));
+  rows.unshift({name:"iae:entry-executed",startTime:42});
+  const performance = {now:()=>10,getEntriesByType:type=>type==="mark"?rows:[]};
+  vm.runInNewContext("("+instrumentStartup.toString()+")()",{window,performance});
+  window.__qaMarkStartup("core-ready");
+  const {milestones}=window.__qaFinishStartup(true);
+  assert.equal(milestones["entry-executed"],1);
+  assert.equal(milestones["core-ready"],10);
+  assert.equal(milestones["first-playable"],null);
+});

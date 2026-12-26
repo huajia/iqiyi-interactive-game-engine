@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {isDeepStrictEqual} from 'node:util';
+import {checkContrasts} from './contrasts.mjs';
 import {outside} from './automatic.mjs';
 
 export function chooseQA(focus='auto',available=false){
@@ -16,7 +17,7 @@ export function textRoute(root,config){
   return fs.existsSync(file)?file:null;
 }
 const windows=['instant','round','return'];
-export async function playText({create,cases,loops=[]}){
+export async function playText({create,cases,loops=[],contrasts=[]}){
   if(typeof create!=='function'||!Array.isArray(cases)||!cases.length)throw Error('Expected create(seed) and cases');
   if(!Array.isArray(loops)||loops.some(label=>!windows.includes(label)))throw Error('Unknown loop');
   const runs=[],evidence=[];
@@ -63,7 +64,8 @@ export async function playText({create,cases,loops=[]}){
     finally{game?.dispose();}
   }
   const missing=loops.filter(k=>!evidence.some(e=>e.loop===k));
-  return {mode:'text',passed:!missing.length&&runs.every(r=>r.passed),runs,loops:{evidence,missing},scope:'只测玩法状态与断言，不启动浏览器，不代表触控、画面、音频、性能或真机通过。'};
+  const comparisons=checkContrasts(runs,contrasts);
+  return {mode:'text',passed:!missing.length&&runs.every(r=>r.passed)&&comparisons.every(r=>r.passed),contrasts:comparisons,runs,loops:{evidence,missing},scope:'只测玩法状态与断言，不启动浏览器，不代表触控、画面、音频、性能或真机通过。'};
 }
 export async function runText(root,config){
   const entry=textRoute(root,config);
@@ -72,7 +74,7 @@ export async function runText(root,config){
   const file=outside(root,path.join(config.reports,'text/report.json'),path.resolve(root,config.runtime));
   fs.mkdirSync(path.dirname(file),{recursive:true});
   fs.writeFileSync(file,JSON.stringify(result,null,2)+'\n');
-  return {mode:'text',passed:result.passed,cases:result.runs.length,loops:result.loops,
+  return {mode:'text',passed:result.passed,cases:result.runs.length,loops:result.loops,contrasts:result.contrasts,
     failures:result.runs.filter(r=>!r.passed).map(r=>({name:r.name,seed:r.seed,error:r.error,step:r.steps.at(-1)})),
     scope:result.scope,report:file};
 }

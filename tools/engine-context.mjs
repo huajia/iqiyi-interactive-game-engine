@@ -5,7 +5,7 @@ import {recommendRuntime} from './qa/quality-plan.mjs';
 const manual='docs/guide/AI游戏开发入口.md';
 const topics=[
   ['role',/桃豆|taodou|角色对话|角色记忆|自由聊天|AI聊天|酒馆/i,'桃豆对话','createRoleScene 复用官方桥接，核对角色编号和名称，审核通过后只发一次。仅 accepted 写入记忆和结算。'],
-  ['design',/设定|探讨|讨论|参考|主线|策划/,'先决定玩家','先推演第一分钟、误解和重试。讨论时不开工。'],
+  ['design',/设定|探讨|讨论|参考|主线|策划|玩法深度|游戏架构|设计稿|选择后果|contrasts/i,'先决定玩家','先推演第一分钟、代价和后续机会。用相同开局只改一次操作，验证稍后能做什么。讨论时不开工。'],
   ['ui',/手机按钮|摇杆|手势|按钮|按键|操作示意|控件|触控|热区|手指|\bHUD\b|界面|\bUI\b/i,'手机上','用 hud 定义热区和反馈，hint 只在停滞时示意。用小屏偏心点按、拖出和旋转验证。'],
   ['hit',/命中|飘字|战斗|成长|回访|连击|三个循环|伤害数字/,'让一次操作','g.impacts.record 读取实际差值，按对象与阶段合并。用 instant、round、return 核对适用范围。'],
   ['vendor',/外部引擎|静态模块|phaser|playcanvas|babylon|layaair|eval|上游|别名/i,'外部引擎','只用 mobile-engine 与 profile.renderer，先查所选版本的别名。Pixi 沿用工场版。'],
